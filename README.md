@@ -26,6 +26,7 @@ Each exercise asks for the manager's decisions, or takes them as options (see th
 Expected at the Parts I and II final release v1.0.2: 330 tests, all passing (308 chapter tests, 20
 cross-chapter integration tests in `tests/test_integration_parts1_2.py`, and 2 release tests for the
 Chapter 6 capacity ruling in `tests/test_release_v1_0_2.py`).
+Release v1.0.3 adds 1 test (`tests/test_release_v1_0_3.py`): 331 in all for Parts I and II.
 
 ## Contents
 

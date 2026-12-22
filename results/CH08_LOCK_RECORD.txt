@@ -17,3 +17,11 @@ Not established here: research papers not reopened; final page layout not render
 
 v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
 Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.
+
+v1.0.3 (December 21, 2026), code-only factual correction, author approved: in Chapter 8's
+alternative runs where Frances keeps Plumbline running, the 13:00 client notice said
+"Plumbline narrowed". It now says "Plumbline kept running". maw/sim/kellbrook_ch8.py, one line
+made conditional; new test tests/test_release_v1_0_3.py. Canonical storyline, printed chapter,
+listings and all chapter Word and Markdown files unchanged (fingerprints as v1.0.2). Event logs
+identical for all Chapter 8 runs except the two keep-and-tell-now runs, where only the notice
+text differs. Tests: 331 for Parts I and II.

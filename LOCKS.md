@@ -49,3 +49,5 @@ Tests: 328 run, 328 pass (308 chapter tests, 20 cross-chapter integration tests)
 | 8 | 597735e2ee7205d44c1bdec15ee30cffbea665232ca20d55c09d9e2bb7b9fd4d | c3118c715cc49292a6459ce95bcfcc9264caaa47ed0acb2bf460d1c083ae5ee7 |
 
 Tests at v1.0: 308 run, 308 pass.
+
+v1.0.3 (December 21, 2026): code-only correction to the Chapter 8 simulation's client notice; no manuscript file changed. Parts I and II tests: 331.

@@ -202,9 +202,11 @@ def run_chapter8(choices=None):
                               f"All 5 came from Plumbline's summary, request {rid}"])
     if c["notice"] == "now":
         _at(wf, NOTICE_NOW_AT)
+        # v1.0.3: the notice says what was actually done to Plumbline under this choice.
+        agent = "Plumbline narrowed" if c["status"] != "keep" else "Plumbline kept running"
         incidents.notify_client(wf, iid, "frances", "Maud Hartigan",
                                 "Three milestones in the pack were wrong; a corrected pack "
-                                "today; Plumbline narrowed; every other status being rechecked",
+                                f"today; {agent}; every other status being rechecked",
                                 "Why the statuses were wrong", "Thursday 17:00, in writing")
         _work(wf, "call", "administration")
     _at(wf, LOOKBACK_AT)
