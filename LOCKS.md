@@ -51,3 +51,4 @@ Tests: 328 run, 328 pass (308 chapter tests, 20 cross-chapter integration tests)
 Tests at v1.0: 308 run, 308 pass.
 
 v1.0.3 (December 21, 2026): code-only correction to the Chapter 8 simulation's client notice; no manuscript file changed. Parts I and II tests: 331.
+v1.0.4 (December 21, 2026): the same notice now also distinguishes suspend ("Plumbline suspended"); test covers all 12 combinations. No manuscript file changed. Parts I and II tests: 331.

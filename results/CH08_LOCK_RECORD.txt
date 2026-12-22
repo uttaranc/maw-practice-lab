@@ -25,3 +25,4 @@ made conditional; new test tests/test_release_v1_0_3.py. Canonical storyline, pr
 listings and all chapter Word and Markdown files unchanged (fingerprints as v1.0.2). Event logs
 identical for all Chapter 8 runs except the two keep-and-tell-now runs, where only the notice
 text differs. Tests: 331 for Parts I and II.
+Amended the same evening (author ruling, 10:15 PM): the notice now names the actual decision for all three choices: kept running (keep), narrowed (restrict, canonical, unchanged), suspended (suspend). The test covers all 12 combinations of status, notice timing and restore. Changed variant logs: keep+now and suspend+now (4 runs), notice text only. v1.0.2 and v1.0.3 (pushed as 9ac3da6, tag part2-v1.0.3) preserved; this amendment is patch release part2-v1.0.4. Parts I and II tests: 331.

@@ -26,6 +26,11 @@ class NoticeMatchesTheStatusDecision(unittest.TestCase):
                 self.assertEqual(narrowed, status != "keep")
                 if not narrowed:
                     self.assertNotIn("Plumbline narrowed", text)
+                if status == "suspend":
+                    self.assertNotIn("Plumbline narrowed", text)
                 if notice == "now":
-                    self.assertIn("Plumbline narrowed" if narrowed else "Plumbline kept running",
-                                  text)
+                    said = {"keep": "Plumbline kept running", "restrict": "Plumbline narrowed",
+                            "suspend": "Plumbline suspended"}[status]
+                    self.assertIn(said, text)
+                    self.assertEqual(sum(x in text for x in ("kept running", "Plumbline narrowed",
+                                                             "Plumbline suspended")), 1)
