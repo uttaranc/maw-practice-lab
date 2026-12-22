@@ -1,0 +1,53 @@
+
+1. Week 32, Monday noon
+   The review as she runs it, by agent:
+      Stuck: 0 open items, 0 missed handoffs
+      Agent gleaner: active, mandate v2, 0 stuck, checking by hana, teodor
+      Agent plumbline: active, mandate v1, 0 stuck, checking by hana, platform
+   Workforce view, Week 32 (minutes a week for agent work). Planned: Chapter 3 plan. Projected: the Week 26 decision. Last measured: Week 23, Monday 12:00 to Week 26, Monday 12:00, 3 full weeks (Scorecard Q2, before the Week 26 decision).
+      Person    Planned  Projected  Last measured (of planned)
+      hana          480        361  2108 of 1440
+      platform      480         90  270 of 1440
+      teodor        255        325  505 of 765
+      Hana and Teodor, projected: 686 of 735; projected: team fits, person does not (teodor)
+   Dates (obligations past due):
+      MR-plumbline-W14: Mandate review: plumbline version 1; owner frances; due Week 14; 18 weeks overdue
+      MR-gleaner-W30: Mandate review: gleaner version 2; owner frances; due Week 30; 2 weeks overdue
+      INC001-2: Plumbline stops on any tracker value it has not seen before; owner platform; due Week 31; 1 week overdue
+      INC001-3: Field cases F01 to F06 join Plumbline's test pack; owner teodor; due Week 31; 1 week overdue
+      INC001-4: Harrowmere's project office tells Kellbrook before any tracker field changes; owner edmund; due Week 31; 1 week overdue
+      INC001-5: The evidence check reads what a document says, not only its date; owner hana; due Week 31; 1 week overdue
+
+2. Your decisions, Monday of Week 32
+      D029 Field cases F01 to F06 get protected time this week: Tuesday 10:00 (owner teodor, Week 32)
+      D030 Decide in Week 34 whether any checking moves to Hana (owner frances, Week 34)
+      D031 Hold both overdue mandate reviews in Week 33, outside the fifteen minutes (owner frances, Week 33)
+
+3. What happened, to the Week 34 review (Week 34, Monday 12:00)
+   Measured windows: Week 32 = Week 32, Monday 00:00 to Week 33, Monday 00:00; Week 33 = Week 33, Monday 00:00 to Week 34, Monday 00:00.
+      Person    Planned  Projected 32/33/35  Measured 32/33 (recurring 32/33)
+      hana          480    361   361   451    381   441 (381 / 381)
+      teodor        255    415   325   220    580   490 (490 / 490)
+      platform      480     90    90    90    120    90 (90 / 90)
+      frances         -      -     -     -      0    60 (0 / 0)
+      Hana and Teodor, measured Week 32: 961 of 735; over plan: teodor
+      Hana and Teodor, measured Week 33: 931 of 735; over plan: teodor
+   Preventive actions from INC001:
+      2. platform: Week 32, Tuesday 10:30
+      3. teodor: Week 32, Tuesday 11:30
+      4. edmund: open
+      5. hana: Week 33, Thursday 15:00
+   Mandate reviews: gleaner confirm version 2 (Next review Week 39); plumbline confirm version 1 (Next review Week 39)
+   Week 34 agenda, dates:
+      INC001-4 (edmund): due Week 31, carried 2, escalated
+      D030 (frances): due Week 34, carried 0
+   Week 34 review, review by person, ends in 3 decisions:
+      D035 First review of Gleaner's first afternoon brief (requested 13:00): teodor to hana (owner hana, Week 35)
+      D037 Harrowmere's project office tells Kellbrook before any tracker field changes: a date agreed by Week 35 (owner edmund, Week 35)
+      D038 Teodor's practice brief resumes this week (owner teodor, Week 34)
+   Week 35, an estimate, not measured (recurring Week 33 plus recorded moves): hana 471 of 480, teodor 385 of 255; Hana and Teodor 856 of 735
+   Still open after the review: D035-F measure Weeks 35 and 36, then decide in Week 37 how each person's load comes within plan (owner frances, due Week 37)
+   Gleaner's afternoon briefs with no first review, Weeks 32 and 33: 0 (held, not released); first brief ready on average 171 minutes after its request
+   G1 on what was read: 58 of 60 accepted on first review, of 60 drafted
+
+Frances chose: by person, controls first. Compare your row with hers.

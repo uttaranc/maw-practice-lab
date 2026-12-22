@@ -52,3 +52,13 @@ Tests at v1.0: 308 run, 308 pass.
 
 v1.0.3 (December 21, 2026): code-only correction to the Chapter 8 simulation's client notice; no manuscript file changed. Parts I and II tests: 331.
 v1.0.4 (December 21, 2026): the same notice now also distinguishes suspend ("Plumbline suspended"); test covers all 12 combinations. No manuscript file changed. Parts I and II tests: 331.
+
+v1.0.5 (December 22, 2026): code-only correction; Chapter 4's status change refuses client agents. No manuscript file changed. Parts I and II tests: 332.
+
+## Part III
+
+| Ch | Markdown SHA-256 | Word SHA-256 |
+|---|---|---|
+| 9 | cd4ab79f0eeeb2a62ca865272f13287037de766752684b461e97f67f7e814d2e | 9ddd4f9f031ffcc385acf53d18e7ff0b90beebada3a177b368d649de34f02945 |
+
+Chapter 9 locked at v1.0 (December 21, 2026). Tests: 410 (331 Parts I and II, 79 Chapter 9).

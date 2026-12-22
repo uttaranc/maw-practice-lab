@@ -1,0 +1,12 @@
+CHAPTER 9 LOCK RECORD
+Managing the Agentic Workforce, Chapter 9 "The Hybrid Team Meeting", v1.0
+Locked December 21, 2026, on the author's engineering acceptance review of v0.2 (engineering PASS; reviewer independently ran 410/410, confirmed the packaged and repository Word files identical and all 16 Parts I and II fingerprints unchanged; editorial assessment 9.5/10). First chapter of Part III.
+Acceptance requirements met: C09-01 residual overload; C09-02 sampling cannot bypass authority; C09-03 review format cannot disable mandatory controls; C09-04 follow-up visible in either format; C09-05 correction only after required review; C09-06 "could speed up"; C09-07 research reconciliation (Okhuysen and Bechky p. 463 verified in full text; Star and Strauss limited to the abstract); urgent decisions beyond the three-decision discipline.
+Final wording corrections at lock:
+  C09-08: "a good record will surface sooner or later" -> "a good record can help surface".
+  C09-09: "Hana's 9 spare minutes would be the team's only slack." -> "Hana would have only nine minutes left within her own plan." (test_ch09_prose_figures.py updated to pin the new wording).
+Tests: 410 of 410 pass (331 Parts I and II, 79 Chapter 9). Chapters 1 to 8 byte-identical to the v1.0.2 register.
+Authoritative Word file SHA-256: 9ddd4f9f031ffcc385acf53d18e7ff0b90beebada3a177b368d649de34f02945 (identical to tmp/maw_repo/manuscript/ch09.docx). Markdown SHA-256: cd4ab79f0eeeb2a62ca865272f13287037de766752684b461e97f67f7e814d2e.
+Header: "Chapter 9 v1.0, locked, not for circulation".
+Change control: factual corrections, evidence reconciliation and production only.
+Not established here: full line-by-line reading by the reviewer; final page layout to be checked at integration.
