@@ -1,0 +1,16 @@
+CHAPTER 10 LOCK RECORD
+Managing the Agentic Workforce, Chapter 10 "When Humans and Agents Disagree", v1.0
+Locked December 22, 2026, on the author's acceptance review of v0.2 (editorial 9.5/10; reviewer independently ran 486/486 and confirmed all 18 Chapters 1 to 9 fingerprints), subject to C10-09 and C10-10, both applied here.
+Acceptance requirements met: C10-01 sensitivity vs evidence; C10-02 risk ownership vs authority; C10-03 equal evidentiary standards; C10-04 capacity economics; C10-05 honest alternatives; C10-06 authorized approver; C10-07 evidence count disclosed as a simplification, duplicates counted once; C10-08 inconclusive checks do not settle.
+Final corrections at lock:
+  C10-09: a commitment's approval must cite a recorded variation or renegotiation (kind contract_variation or renegotiation) of the very commitment the risk record names, decided by the named approver; an unrelated record by the right person, a variation of another commitment, the wrong kind of record, or a variation signed by someone else is refused; evidence is checked again when the risk is accepted (_valid_approvals now reads the record). record_risk takes an optional commitment, written on the risk record. Listing 10.2 reprinted (one line: _valid_approvals(wf, item)).
+  C10-10: a fact settles only when the conclusive checks agree on the finding itself (outcome, supported recommendation and result), not only on the outcome.
+  Prose: "citing any renegotiation of a contract" -> "citing the recorded renegotiation of that contract".
+Regression tests (tests/test_conflicts.py): unrelated decision by the correct approver refused; variation of another commitment refused; wrong record kind refused; variation signed by someone else refused; evidence revalidated at acceptance; commitment with no named commitment cannot be approved; the right variation still works; two contradicting checks with different findings stay unresolved; agreeing findings settle.
+Canonical storyline: unchanged (Chapter 10 canonical event-log hash 5dd536d1..., as v0.2); no printed figure changed. R2 and R3 stay unapproved because the record names no one authorized.
+Tests: 495 of 495 pass (332 Parts I and II, 79 Chapter 9, 84 Chapter 10). Chapters 1 to 9 byte-identical to LOCKS.md.
+Prose: 4,491 words (same method as v0.2's 4,490).
+Authoritative Word file SHA-256: 6f06abae1aecce95c3ec33f83cc83d7ef64d163f354f272150421ebcc60c5e9b (identical to tmp/maw_repo/manuscript/ch10.docx). Markdown SHA-256: 701e2879368fa25910fe4782b488ffe9ee9378d717d49ba1d0fa02934f0a2011.
+Header: "Chapter 10 v1.0, locked, not for circulation".
+Production note: in the Disagreement Record table's narrow first column, "recommendations" breaks mid-word; fix at typesetting.
+Change control: factual corrections, evidence reconciliation and production only.

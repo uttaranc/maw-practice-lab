@@ -1,0 +1,14 @@
+CHAPTER 11 LOCK RECORD
+Managing the Agentic Workforce, Chapter 11 "Developing People in an Agentic Workforce", v1.0
+Locked December 22, 2026, on the author's acceptance review of v0.1 (editorial 9.5/10; reviewer independently verified 20/20 Chapters 1 to 10 fingerprints and ran the 16 Chapter 11 tests), subject to C11-06 to C11-08, applied here. Code-free by design.
+Acceptance requirements met: C11-01 checking develops judgment (evaluator vs originator); C11-02 explicit capacity trade-off (735 + 105 = 840 vs 811; Teodor 340 to 235 to 280, 25 over; team 16 over; retained, not brought within capacity); C11-03 performance vs development; C11-04 real responsibility with the boundary Teodor recommends, Frances decides reopening, Maud decides the network; C11-05 overlap audit documented; evaluator-versus-originator distinction retained; no cross-reference to other books.
+Final corrections at lock (identical in md and docx):
+  C11-06: "A practice nobody reviews is not practice..." and "A practice nobody reviews teaches nothing" replaced with "Practice without feedback can reinforce the very mistakes it was intended to correct", acknowledging that people do learn alone; Beane's lesson qualified to "It can stop, or move where nobody supervises it: a risk the study documents, not a certainty"; Key Takeaway "can move with it or stop".
+  C11-07: the allocation is recorded as temporary and reviewed in Week 42, not an expectation that Teodor pays for development with longer days (same for Frances's moved hour); intervention condition: if measured weeks show his agent work running into evenings or further over plan than the estimate, Frances pauses the watch and reads the conditions herself until the Week 42 decision; the research desk's opportunity cost for the 105 minutes stated.
+  C11-08: "four briefs" corrected to five (Weeks 34 to 38), with silence until Frances read this one; the Week 40 report now cites "the weeks before it" (only evidence available when written); Leadership Decision "None of the tasks" changed to "Many of the tasks ... no longer exist in their old form".
+Tests: 511 of 511 pass (332 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11). Chapters 1 to 10 byte-identical to LOCKS.md.
+Prose: 4,494 words (limit 4,500).
+Authoritative Word file SHA-256: 5458e7c882b2087a237f4e192a0ee615e353388e81b05df8512dd5db9950b20f. Markdown SHA-256: 526ffeb02ddda5a8b8e0e441a696bab18012ba041ec3647ea31e40839de5f6e1.
+Header: "Chapter 11 v1.0, locked, not for circulation".
+Change control: factual corrections, evidence reconciliation and production only.
+Not established here: reviewer's independent full-suite run; final typeset layout.

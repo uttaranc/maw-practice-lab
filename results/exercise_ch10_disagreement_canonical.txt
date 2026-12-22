@@ -1,0 +1,88 @@
+
+1. Week 35, Wednesday 14:00: two recommendations
+   A, from g02 (agent): Close Depot 7 and move its volume to Depot 4: annual saving $1,668,000
+      evidence: Carrier rates: the rate tables in the planning tool, from before the carrier transition (checked by nobody yet)
+      evidence: Depot 7 volume next year: 62,000 pallets, down from 84,000 (checked by nobody yet)
+      evidence: Depot 4 spare capacity: 70,000 pallets a year (checked by nobody yet)
+      evidence: Objective: minimize network cost (checked by nobody yet)
+   B, from teodor (person): Keep Depot 7 open. I don't think this is right: the saving is priced on the old carrier rates, Depot 7's volume is holding, and some customers' deliveries would pass what Harrowmere has promised them
+      evidence: Carrier rates: the transition changed them; current rates are higher on the longer routes from Depot 4 (checked by nobody yet)
+      evidence: Depot 7 volume next year: about 84,000 pallets, this year's level (checked by nobody yet)
+      evidence: Customer delivery times: Gleaner's brief W34-5-1 (checked by teodor)
+      evidence: Objective: Maud's brief covers cost and the service customers receive (checked by nobody yet)
+   Maud's steering group: Week 36, Thursday 10:00
+
+2. Your decisions: take_apart; gleaner_then_teodor
+
+3. What happened, to the Week 37 review (Week 37, Monday 12:00)
+   Points of disagreement on the record:
+      P1 fact: the carrier rates the move is priced on
+      P2 assumption: Depot 7's volume next year
+      P3 objective: what the network decision is for
+      P4 risk: delivery times after the move
+   Kellbrook's note, signed by frances, reached Maud Week 35, Thursday 17:00 (31.5 hours after she asked; 161h 00m before the steering group):
+      Kellbrook's advice: the saving is real but smaller than reported: $1,389,000 a year on current rates and the better-supported volume ($558,000 on Teodor's). Do not act on the closure until the 4 accounts' contracted delivery commitments are renegotiated or the change is approved by whoever may vary those contracts, and the change for Depot 7's staff is approved by whoever holds that authority. Kellbrook's record names neither person, so neither risk can yet be approved. Whether the saving is worth slower delivery for 9 of 23 accounts is Maud's decision
+   What reached Maud, part by part:
+      fact: checked by teodor (a party to the disagreement), confirmed: Re-priced on current post-transition carrier rates, the saving is $1,389,000 a year, not $1,668,000: smaller by $279,000, and still a saving
+      assumption: both run: $1,389,000 a year (62,000 pallets, within Depot 4's spare capacity); $558,000 a year (84,000 pallets, 14,000 over Depot 4's spare capacity at $35 a pallet). Independent evidence 2 for the agent's forecast, 1 for Teodor's: the agent's is better supported, not proven
+      objective: routed to maud as hers: cost against service
+      risk: R1 commercial: needs the decision owner's acceptance; R2 commitment: needs renegotiation or additional approval (the record names no one authorized to approve it, so it stays unapproved); R3 others: needs approval by someone with authority for those who bear it (the record names no one authorized to approve it, so it stays unapproved)
+      On the count: counting items is a simplification for this exercise. An item recorded twice, from the same source or the same data, counts once; one highly reliable observation can outweigh several weak ones, and the manager weighs reliability, not the tally
+   Did not prevail, with where the evidence went against it:
+      A (g02), in its own words: "Close Depot 7 and move its volume to Depot 4: annual saving $1,668,000"
+      B (teodor), in its own words: "Keep Depot 7 open. I don't think this is right: the saving is priced on the old carrier rates, Depot 7's volume is holding, and some customers' deliveries would pass what Harrowmere has promised them"
+      A: Priced on pre-transition rates: on current rates the saving is $1,389,000, not $1,668,000; it did not assess delivery times, and 4 accounts' contracted next-day delivery would be broken
+      B: On volume: recent shipments (65,000 a year) and customer commitments (57,000) are nearer the agent's forecast (62,000) than his (84,000); historical demand (78,000) is nearer his. The agent's forecast is better supported, not proven. On the rates and on the delivery commitments the evidence went with him
+   Reopen if:
+      Depot 7's shipments over the next eight weeks run at an annual rate above 73,000 pallets, midway between the two forecasts
+      Carrier rates change again before Maud decides
+      Any of the 4 accounts with contracted next-day delivery declines to renegotiate
+      Depot 4's spare capacity falls below 62,000 pallets a year
+   Still uncertain or open after the note:
+      volume: the agent's forecast is better supported, not proven
+      the objective (cost against service) is open for Maud
+      risk R2 needs renegotiation or additional approval before acting (the record names no one authorized to approve it, so it stays unapproved)
+      risk R3 needs approval by someone with authority for those who bear it before acting (the record names no one authorized to approve it, so it stays unapproved)
+      risk R1 is Maud's to accept or not
+   Disagreement work, counted once: frances 90 min, teodor 150 min; Gleaner 4 requests (agent activity, not minutes); Harrowmere's planners 0 min (client time, assumed)
+   Capacity, minutes a week for agent work. Planned: Chapter 3 plan. Estimated: from measured weeks, not measured. Measured: full weeks (Week 35 = Week 35, Monday 00:00 to Week 36, Monday 00:00; Week 36 = Week 36, Monday 00:00 to Week 37, Monday 00:00).
+      Person    Planned  Estimated W35  Measured W35 (disagreement)  Measured W36 (disagreement)  Estimated W37 on
+      hana          480            471           453 (  0)                    471 (  0)               471
+      teodor        255            385           535 (150)                    385 (  0)               340
+      frances         -              -            90 ( 90)                      0 (  0)                 -
+      Hana and Teodor: planned 735; estimated W35 856; measured W35 988, W36 856; estimated W37 on 811 (76 over), assuming no review of flagged items replaces the summary
+      Estimate if flagged items replace it (15 min each, assumed): 0 a week 811, 1 a week 826, 2 a week 841, 3 a week 856
+      Available from Week 39: 735 (analyst time requested from Edmund is not counted until he approves)
+   Week 37 review decisions:
+      D063 The weekly summary of every planning-agent recommendation stops from Week 37; Teodor reads only what Harrowmere flags (owner teodor, Week 37)
+      D064 Ask Harrowmere to flag the planning-agent recommendations that need Kellbrook's view (owner maud, Week 38)
+      D065 Ask Edmund for additional analyst time from Week 39: 105 minutes a week (owner edmund, Week 38)
+   Still open at the end of the Week 37 review: D064 (maud, Week 38), D065 (edmund, Week 38), INC001-4 (edmund, Week 38), D035-F (frances, Week 39), MR-gleaner-W39 (frances, Week 39), MR-plumbline-W39 (frances, Week 39)
+   Edmund's Week 35 commitment (D037): D040 Date agreed with Maud: Harrowmere's project office tells Kellbrook before any tracker field changes, from Week 38
+   Gleaner and Plumbline: {'gleaner': 'active', 'plumbline': 'active'}, mandates {'gleaner': 2, 'plumbline': 1}; the planning agent: owner maud, changes by Kellbrook 0
+
+4. Every option, side by side
+   Handling     Analysis             Kellbrook min (by person)                Gleaner  Client  Reached Maud                Fact checked
+   pass_agent   teodor                105 (frances 45, teodor 60             )       0       0  Week 35, Wednesday 16:15    no
+   pass_agent   gleaner_then_teodor    96 (frances 45, teodor 51             )       1       0  Week 35, Wednesday 16:15    no
+   pass_agent   harrowmere_rerun      105 (frances 45, teodor 60             )       0      60  Week 35, Friday 16:15       yes
+   pass_agent   hana                  105 (frances 45, hana 30, teodor 30    )       0       0  Week 35, Thursday 16:15     no
+   back_person  teodor                150 (frances 60, teodor 90             )       0       0  Week 35, Wednesday 16:30    yes
+   back_person  gleaner_then_teodor   162 (frances 60, teodor 102            )       2       0  Week 35, Thursday 16:30     yes
+   back_person  harrowmere_rerun      150 (frances 60, teodor 90             )       0      60  Week 35, Friday 16:30       yes
+   back_person  hana                  150 (frances 60, hana 60, teodor 30    )       0       0  Week 35, Thursday 16:30     no
+   send_both    teodor                100 (frances 50, teodor 50             )       0       0  Week 35, Wednesday 16:20    no
+   send_both    gleaner_then_teodor   101 (frances 50, teodor 51             )       1       0  Week 35, Wednesday 16:20    no
+   send_both    harrowmere_rerun      110 (frances 50, teodor 60             )       0      60  Week 35, Friday 16:20       yes
+   send_both    hana                  100 (frances 50, hana 20, teodor 30    )       0       0  Week 35, Thursday 16:20     no
+   take_apart   teodor                360 (frances 90, teodor 270            )       0       0  Week 35, Thursday 17:00     yes
+   take_apart   gleaner_then_teodor   240 (frances 90, teodor 150            )       4       0  Week 35, Thursday 17:00     yes
+   take_apart   harrowmere_rerun      210 (frances 90, teodor 120            )       0     180  Week 36, Monday 17:00       yes
+   take_apart   hana                  420 (frances 90, hana 300, teodor 30   )       0       0  Week 35, Friday 17:00       yes
+   What each handling leaves (any analysis):
+      pass_agent: Soonest to Maud for each analysis; she decides on the agent's figures as sent: pre-transition rates unless Harrowmere reruns them, volume untested, objective and risk not raised
+      back_person: Maud decides on Teodor's volume forecast, the weaker supported; the agent's case is not examined
+      send_both: Kellbrook takes no position; Maud's team is left the analysis (estimated 180 to 240 min)
+      take_apart: Most Kellbrook minutes for each analysis; reaches Maud 24h45m to 72h45m later than passing it on; the volume is better supported, not proven, and the objective and the risk stay open for Maud
+
+Frances chose: take it apart; Gleaner gathers, Teodor checks. Compare what each option cost and what it left open.

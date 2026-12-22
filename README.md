@@ -17,6 +17,7 @@ Requirements: Python 3.11 or later. No other packages, accounts or internet conn
     python -m exercises.ch07_changes       # Chapter 7: an outside change, and restoring authority
     python -m exercises.ch08_incidents     # Chapter 8: when Plumbline gets it wrong
     python -m exercises.ch09_review        # Chapter 9: the hybrid team meeting
+    python -m exercises.ch10_disagreement  # Chapter 10: when humans and agents disagree
 
 Each exercise asks for the manager's decisions, or takes them as options (see the top of each file).
 
@@ -48,3 +49,5 @@ Parts I and II (Chapters 1 to 8) frozen at v1.0.2, the integrated final release 
 historical baselines). See `LOCKS.md` for fingerprints.
 
 Chapter 9 (Part III) locked at v1.0: 410 tests in all, all passing.
+Chapter 10 locked at v1.0: 495 tests in all, all passing.
+Chapter 11 locked at v1.0 (no exercise by design): 511 tests in all, all passing.

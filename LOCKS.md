@@ -60,5 +60,9 @@ v1.0.5 (December 22, 2026): code-only correction; Chapter 4's status change refu
 | Ch | Markdown SHA-256 | Word SHA-256 |
 |---|---|---|
 | 9 | cd4ab79f0eeeb2a62ca865272f13287037de766752684b461e97f67f7e814d2e | 9ddd4f9f031ffcc385acf53d18e7ff0b90beebada3a177b368d649de34f02945 |
+| 10 | 701e2879368fa25910fe4782b488ffe9ee9378d717d49ba1d0fa02934f0a2011 | 6f06abae1aecce95c3ec33f83cc83d7ef64d163f354f272150421ebcc60c5e9b |
+| 11 | 526ffeb02ddda5a8b8e0e441a696bab18012ba041ec3647ea31e40839de5f6e1 | 5458e7c882b2087a237f4e192a0ee615e353388e81b05df8512dd5db9950b20f |
 
 Chapter 9 locked at v1.0 (December 21, 2026). Tests: 410 (331 Parts I and II, 79 Chapter 9).
+Chapter 10 locked at v1.0 (December 22, 2026). Tests: 495 (332 Parts I and II, 79 Chapter 9, 84 Chapter 10).
+Chapter 11 locked at v1.0 (December 22, 2026), code-free. Tests: 511 (332 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11).
