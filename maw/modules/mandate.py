@@ -49,6 +49,8 @@ def change_status(wf, agent_id, status, decided_by, rationale, evidence=()):
     if status not in AGENT_STATUSES:
         raise ValueError(f"Unknown status: {status}")
     agent = wf.agents[agent_id]
+    if agent.origin != "kellbrook":     # v1.0.5: as Chapter 1's register already says
+        raise PermissionError("The client's systems are the client's to start, narrow or stop")
     if agent.status == "retired":
         raise ValueError("A retired agent cannot be brought back")
     if status in ("active", "restricted") and agent.mandate_version == 0:

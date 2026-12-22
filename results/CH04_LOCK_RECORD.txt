@@ -15,3 +15,11 @@ Public code release: HOLD pending employment and IP clearance.
 
 v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
 Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.
+
+v1.0.5 (December 22, 2026), code-only factual correction, author approved: mandate.change_status
+now refuses any status change for an agent whose origin is not Kellbrook ("The client's systems
+are the client's to start, narrow or stop"), matching Chapter 1's register, which already refused
+to assign an owner to or retire the client's systems. Found while building Chapter 10, where the
+client's planning agent appears. The function is not printed in any chapter; no manuscript file
+changed. Event logs for Chapters 4, 8, 9 and 10 canonical runs identical before and after. New test
+tests/test_release_v1_0_5.py. Parts I and II tests: 332.
