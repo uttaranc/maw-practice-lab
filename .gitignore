@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.jsonl
+results/*.jsonl
+.venv/
+.idea/
+.vscode/
+~$*
+*.docx#
+REVIEW_COPY_*
