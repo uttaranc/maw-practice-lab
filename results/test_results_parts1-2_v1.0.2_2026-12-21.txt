@@ -1,0 +1,45 @@
+Managing the Agentic Workforce: Parts I and II final release v1.0.2, test results (repository run)
+Date: 2026-12-21
+Location: tmp/maw_repo (working repository)
+Full regression: 330 run, 330 passed, 0 failures, 0 errors
+  Chapter tests: 308 (unchanged)
+  Cross-chapter integration tests (tests/test_integration_parts1_2.py): 20 (unchanged)
+  Release tests for the N-1 ruling (tests/test_release_v1_0_2.py): 2 (new)
+    test_n1_capacity_position_from_the_adjust_projection: runs kellbrook_ch6.outcome({"gleaner": "adjust"}),
+      derives Gleaner checking from the lab settings (3 briefs x 5 days x 18 or 21 min), adds Plumbline summary
+      effort, compares with AGENT_MINUTES_A_WEEK (Chapter 3 available less carried): Hana 361/480 (75.2%,
+      119 remaining), Teodor 325/255 (127.5%, 70 over), combined 686/735 (93.3%, 49 remaining); only Teodor over.
+    test_n1_sentence_in_markdown_and_word: the approved sentence appears once in ch06.md and once in ch06.docx;
+      the superseded wording appears in neither.
+Per module:
+  test_ch04_figures: 12
+  test_ch05_figures: 23
+  test_ch06_figures: 13
+  test_ch07_figures: 11
+  test_ch08_figures: 14
+  test_changes: 28
+  test_changes_incident_hold: 9
+  test_delegation: 11
+  test_docx_listings: 1
+  test_docx_listings_ch05: 1
+  test_docx_listings_ch06: 1
+  test_docx_listings_ch07: 1
+  test_docx_listings_ch08: 1
+  test_docx_listings_part1: 1
+  test_exceptions_and_events: 7
+  test_incidents: 28
+  test_integration_parts1_2: 20
+  test_listings: 2
+  test_listings_ch05: 3
+  test_listings_ch06: 4
+  test_listings_ch07: 4
+  test_listings_ch08: 4
+  test_objectives: 27
+  test_part1_figures: 37
+  test_policy: 18
+  test_registry: 16
+  test_release_v1_0_2: 2
+  test_scorecard: 20
+  test_workmap: 11
+Laboratory code (maw/, exercises/) and all v1.0.1 test files unchanged; event logs therefore unchanged from v1.0.1.
+Runner: unittest suite of every TestCase in tests/ (equivalent to python -m unittest discover -s tests -t .).

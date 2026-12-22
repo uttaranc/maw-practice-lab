@@ -1,0 +1,35 @@
+Managing the Agentic Workforce: Chapter 6 v0.1 test results
+Run: December 21, 2026 (Python standard library unittest, sandbox loader)
+
+Result: 197 tests run, 197 passed, 0 failed, 0 errors, 0 skipped.
+Earlier tests: 170 (all pass). New Chapter 6 tests: 27 (test_scorecard 11, test_ch06_figures 11, test_listings_ch06 4, test_docx_listings_ch06 1).
+
+Locked manuscript files, SHA-256 prefixes (unchanged):
+  ch01.md  119804d3c256
+  ch02.md  eeadb99eb002
+  ch03.md  9eb31e39f6ed
+  ch04.md  957b79ec8e36
+  ch05.md  5378cd590622
+  ch01.docx  205f7a84b4c1
+  ch02.docx  61849c75c954
+  ch03.docx  31cfa4766daa
+  ch04.docx  ef6d39fed073
+  ch05.docx  f88b019d3f39
+
+New Chapter 6 files, SHA-256 prefixes:
+  manuscript/ch06.md  ad1060558941
+  manuscript/ch06.docx  f4aa58c62ece
+  maw/modules/scorecard.py  14e753611b0b
+  maw/sim/kellbrook_ch6.py  bfe833ff73d7
+  exercises/ch06_review.py  0f242dbd0cb8
+
+Only change to an existing lab file: maw/core/workforce.py, strictly additive (new state scorecards, reviews, attributions; new event types scorecard_recorded, scorecard_corrected, review_recorded, item_attributed; three new snapshot keys).
+
+Process note: one Word build ran against a lagging copy of the copied template and regenerated artifacts/Managing_the_Agentic_Workforce_Ch5_Setting_Goals_and_Expectations_v1.0.docx. It was restored from MAW_Ch5_v1.0_LOCKED_Package.zip (f88b019d3f39, identical to manuscript/ch05.docx). The working copy's starting hash (bc83880f1057) was a different build of the same locked text and cannot be reproduced byte for byte.
+
+Test runner output:
+.....................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 197 tests in 2.062s
+
+OK

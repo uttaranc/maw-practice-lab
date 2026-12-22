@@ -1,0 +1,22 @@
+Managing the Agentic Workforce: Parts I and II Integration Correction v1.0.1, test results
+Date: 2026-12-21
+Full regression: 328 run, 328 passed, 0 failures, 0 errors
+  Original chapter tests: 308 (unchanged in number; 3 pinned values updated for F5-1 and F5-2)
+  New cross-chapter integration tests (tests/test_integration_parts1_2.py): 20
+    INT-01 Capacity continuity (3): Ch6 weekly agent time = Ch3 available less carried; June plan = weekly x 3; Ch9 baseline Hana 480, Teodor 255, platform 480 min a week
+    INT-02 Thresholds match the mandate (2): Gleaner G1 = mandate expected quality (95); one sheet per agent, no silent revision
+    INT-03 Authority carries forward (3): each chapter's event log extends the previous one exactly (Ch4 to Ch8); end state; full status sequence
+    INT-04 Incident closure vs preventive actions (3): INC001 closed, corrective done, 4 preventive open with owners and Week 31; closure and restoration separate decisions; field cases join the standing pack
+    INT-05 Timeline and review deadlines (4): time order, Part II ends Week 31; sheet reviews due were held; Week 26 condition met; known overdue mandate reviews pinned
+    INT-06 Authority changes need a decision (1): every status change has an agent_status decision with a rationale
+    INT-07 Workload planned vs actual (1): fit = actual <= plan; Teodor 765 planned, 505 spent, 260 left
+    INT-08 Manuscript matches laboratory (3): Ch3 Teodor carried 35h 45m; Ch6 capacity table rows from the scorecard; superseded figures absent
+Pinned values updated: tests/test_ch06_figures.py teodor planned 1620 -> 765; tests/test_ch07_figures.py G1 threshold "90" -> "95" and phrase check.
+
+Event-log comparison against the v1.0 baseline (56 runs: canonical and every decision variant, Ch4 to Ch8)
+  Unchanged: 16 runs (all Ch4 and Ch5 runs)
+  Changed: 40 runs (all Ch6, Ch7 and Ch8 runs, because each continues the Ch6 record)
+  Every changed line is explained, and nothing else differs:
+    80 lines: the Ch6 scorecards' planned capacity for Teodor (1620 -> 765) and the planning-assumption text (Teodor 9h -> 4h 15m)
+    23 lines: Gleaner's objectives-sheet G1 threshold (90 -> 95)
+  Event counts, order, times, outcomes and decisions are identical in every run.

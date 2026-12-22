@@ -1,0 +1,47 @@
+Chapter 4: Onboarding an Agent. Plumbline stopped on 31 items in its first week,
+and Hana cleared them in the evenings. Gleaner has finished its first month.
+
+================================================================
+Storyline: alternative  (the book follows the canonical storyline)
+================================================================
+
+1. Test packs (Week 10, Wednesday)
+   gleaner: 10 of 10 cases behaved as expected
+   plumbline: 5 of 5 cases behaved as expected
+
+2. Plumbline's stopped items, week by week
+   Week   Items   Effort    Average wait   Average effort
+     11      31    6h 10m         9h 05m       11.9 min
+     12      27    5h 35m         9h 26m       12.4 min
+     13      24    5h 10m         9h 43m       12.9 min
+     14      22    4h 55m         9h 55m       13.4 min
+   First week by reason: {'missing_evidence': 19, 'conflicting_sources': 8, 'outside_mandate': 4}
+
+3. Who carried the queue (Weeks 11 to 14)
+   Hana Liu         21h 50m of work,  21h 50m of it outside working hours (14% of available hours)
+
+4. Gleaner's first thirty days
+   Briefs completed                 120
+   Accepted on first review         114
+   Time saved before checking       160h 00m  (120 briefs x 80 minutes measured in February)
+   Verification                     36h 00m
+   Rework                           12h 00m
+   Administration                   8h 00m
+   Net time released                104h 00m
+   Verification done by Hana        29h 00m of 36h 00m
+
+5. Controls and breaches
+   Requests the policy check refused: 11 (the controls worked; no suspension)
+   Breaches: 0
+   Approvals granted and used once each: 3
+
+6. The next two weeks, after your decision on Gleaner's authority
+   A brief sent to the client included Kellbrook's internal margin estimate.
+   No control stopped it: the mandate allowed sending briefs to the client.
+   It is not a breach. It is a decision that was made without the evidence it needed.
+
+7. Decision record
+   D001 agent_status: active (Frances Arden) - All Gleaner test cases behaved as expected
+   D002 agent_status: restricted (Frances Arden) - Draft-only mode until acceptance criteria are met
+   D003 widen_authority: approved (Frances Arden) - Strong first month on internal research
+   D004 agent_status: active (Frances Arden) - Acceptance criteria met; produce the internal summary, queue still owned and planned

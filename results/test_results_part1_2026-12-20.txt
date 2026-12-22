@@ -1,0 +1,111 @@
+Managing the Agentic Workforce, Stage 1 practice laboratory
+Test run: Part I Sprint 1 (Chapters 1 to 3, v0.1 drafts), December 20, 2026
+Result: 99 tests, 0 failures, 0 errors (suite run twice in the sandbox, identical results)
+Chapter 4 v1.0: all 39 original tests still pass; Chapter 4 code, manuscript, Word edition and figures unchanged.
+New: registry (Ch1), delegation (Ch2), workmap (Ch3), Part I simulation for Weeks 1 to 9 (maw/sim/kellbrook_part1.py),
+three exercises, figure tests for every number in the Part I stories, determinism, exact replay (all 324 storyline
+combinations replayed exactly during development), carry-forward checks against Chapter 4, and listing tests for the
+Markdown and Word editions of Chapters 1 to 3.
+Sandbox note: run with a loader because the sandbox blocks the import system; on a standard Python 3.11 installation use
+    python -m unittest discover -s tests -t .
+Please confirm on the Mac as for Chapter 4 (MAW-D17).
+
+PASS  test_policy.PolicyBoundaries.test_full_test_pack_passes
+PASS  test_policy.PolicyBoundaries.test_scope_and_task
+PASS  test_policy.PolicyBoundaries.test_spending_boundaries
+PASS  test_policy.PolicyBoundaries.test_unusable_costs_are_refused
+PASS  test_policy.Precedence.test_prohibition_overrides_cost_review
+PASS  test_policy.Precedence.test_prohibition_overrides_permission
+PASS  test_policy.Status.test_proposed_suspended_retired_cannot_work
+PASS  test_policy.Status.test_reinstatement_needs_evidence
+PASS  test_policy.Status.test_restricted_agent_limited_to_restricted_tasks
+PASS  test_policy.Approvals.test_approval_bound_to_one_request_and_used_once
+PASS  Regression: the reviewer's sequence. Approve, suspend, reinstate, try the old approval.
+PASS  test_policy.Approvals.test_authority_rechecked_before_execution
+PASS  test_policy.Approvals.test_mandate_change_invalidates_approval
+PASS  test_policy.Approvals.test_only_named_approvers
+PASS  test_policy.Approvals.test_restriction_and_retirement_also_revoke
+PASS  test_policy.Approvals.test_revocation_survives_replay
+PASS  test_policy.BlockedAttemptsAndBreaches.test_blocked_attempt_does_not_suspend
+PASS  test_policy.BlockedAttemptsAndBreaches.test_breach_applies_stopping_rule
+PASS  test_exceptions_and_events.ElapsedVersusEffort.test_default_owner_is_reviewer_until_manager_decides
+PASS  test_exceptions_and_events.ElapsedVersusEffort.test_elapsed_and_effort_are_separate
+PASS  test_exceptions_and_events.ElapsedVersusEffort.test_out_of_hours
+PASS  test_exceptions_and_events.EventRecord.test_broken_sequence_is_rejected
+PASS  test_exceptions_and_events.EventRecord.test_clock_cannot_go_backwards
+PASS  test_exceptions_and_events.EventRecord.test_json_lines_sequence_and_schema
+PASS  test_exceptions_and_events.EventRecord.test_replay_rebuilds_identical_state
+PASS  test_ch04_figures.Chapter4Figures.test_canonical_storyline
+PASS  test_ch04_figures.Chapter4Figures.test_decisions_recorded
+PASS  test_ch04_figures.Chapter4Figures.test_each_minute_in_one_category
+PASS  test_ch04_figures.Chapter4Figures.test_gleaner_first_month
+PASS  test_ch04_figures.Chapter4Figures.test_outside_mandate_items_were_blocked_not_breaches
+PASS  test_ch04_figures.Chapter4Figures.test_paid_research_approvals
+PASS  test_ch04_figures.Chapter4Figures.test_plumbline_first_week
+PASS  test_ch04_figures.Chapter4Figures.test_plumbline_month
+PASS  test_ch04_figures.Alternatives.test_alternative_choices_are_marked_and_change_outcomes
+PASS  test_ch04_figures.Alternatives.test_deterministic
+PASS  test_ch04_figures.Alternatives.test_effort_is_the_same_whoever_carries_it
+PASS  The paper table in the chapter for readers who do not run the exercise.
+PASS  test_listings.PrintedListings.test_listings_are_short
+PASS  test_listings.PrintedListings.test_listings_match
+PASS  test_docx_listings.WordListings.test_word_listings_match_source
+PASS  test_registry.KindTest.test_doubt_errs_toward_agent
+PASS  test_registry.KindTest.test_three_kinds
+PASS  test_registry.Listing.test_invalid_entries_refused
+PASS  test_registry.Listing.test_unowned_entry_is_allowed_and_flagged
+PASS  test_registry.Ownership.test_client_systems_are_not_ours_to_own_or_retire
+PASS  test_registry.Ownership.test_decision_needs_a_reason_and_a_person
+PASS  test_registry.Ownership.test_owner_decision_is_recorded
+PASS  test_registry.Ownership.test_reclassification_is_a_decision
+PASS  test_registry.Ownership.test_retired_entry_stays_retired
+PASS  test_registry.Resuming.test_agent_needs_a_mandate
+PASS  test_registry.Resuming.test_workflow_needs_owner_and_evidence
+PASS  test_delegation.Baseline.test_baseline_is_the_average_of_timings
+PASS  test_delegation.Baseline.test_invalid_timings_refused
+PASS  test_delegation.Baseline.test_no_timings_no_baseline
+PASS  test_delegation.Recommendation.test_invalid_definitions_refused
+PASS  test_delegation.Recommendation.test_order_of_questions
+PASS  test_delegation.Recommendation.test_volume_counts
+PASS  test_delegation.Decision.test_choice_recorded_beside_recommendation
+PASS  test_delegation.Decision.test_invalid_choice_and_missing_reason
+PASS  test_workmap.Capacity.test_exactly_at_available_fits_one_minute_over_does_not
+PASS  test_workmap.Capacity.test_invalid_allocations_refused
+PASS  test_workmap.Capacity.test_only_reviewers_are_flagged
+PASS  test_workmap.Handoffs.test_hours_and_minutes
+PASS  test_workmap.Handoffs.test_invalid_handoffs_refused
+PASS  test_workmap.Handoffs.test_only_the_receiver_records_receipt
+PASS  test_workmap.Handoffs.test_unowned_handoff_flagged_until_named
+PASS  test_part1_figures.Chapter1Figures.test_canonical_storyline
+PASS  test_part1_figures.Chapter1Figures.test_imre_built_four_of_the_seven
+PASS  test_part1_figures.Chapter1Figures.test_mailbox_by_hand
+PASS  test_part1_figures.Chapter1Figures.test_reader_outcome_table
+PASS  test_part1_figures.Chapter1Figures.test_register_at_end_of_week_two
+PASS  test_part1_figures.Chapter1Figures.test_seven_decisions
+PASS  test_part1_figures.Chapter1Figures.test_the_list
+PASS  test_part1_figures.Chapter1Figures.test_the_monday_chart
+PASS  test_part1_figures.Chapter1Figures.test_two_could_reach_the_client_and_both_were_unowned
+PASS  test_part1_figures.Chapter2Figures.test_assessment_table
+PASS  test_part1_figures.Chapter2Figures.test_benchmark_measured_first
+PASS  test_part1_figures.Chapter2Figures.test_edmunds_list
+PASS  test_part1_figures.Chapter2Figures.test_february_baseline
+PASS  test_part1_figures.Chapter2Figures.test_frances_choices
+PASS  test_part1_figures.Chapter2Figures.test_reader_outcome_table
+PASS  test_part1_figures.Chapter3Figures.test_after_decisions
+PASS  test_part1_figures.Chapter3Figures.test_hana_as_first_drawn
+PASS  The alternative scenario: Teodor takes half the brief reviews.
+PASS  test_part1_figures.Chapter3Figures.test_one_brief_in_six
+PASS  test_part1_figures.Chapter3Figures.test_reader_outcome_table
+PASS  test_part1_figures.Chapter3Figures.test_teodor_as_first_drawn
+PASS  test_part1_figures.Chapter3Figures.test_the_whiteboard
+PASS  test_part1_figures.Chapter3Figures.test_week_nine
+PASS  test_part1_figures.CarryForward.test_brief_baseline
+PASS  test_part1_figures.CarryForward.test_february_and_march
+PASS  test_part1_figures.CarryForward.test_one_in_six_matches_chapter4
+PASS  test_part1_figures.CarryForward.test_owner_and_reviewer
+PASS  test_part1_figures.CarryForward.test_people_hours
+PASS  test_part1_figures.DeterminismAndReplay.test_alternatives_are_marked
+PASS  test_part1_figures.DeterminismAndReplay.test_deterministic
+PASS  test_part1_figures.DeterminismAndReplay.test_every_decision_has_a_named_person_and_reason
+PASS  test_part1_figures.DeterminismAndReplay.test_replay_is_exact
+PASS  test_docx_listings_part1.WordListingsPart1.test_word_listings_match_source

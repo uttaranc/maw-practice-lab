@@ -1,0 +1,19 @@
+CHAPTER 8 LOCK RECORD
+Managing the Agentic Workforce, Chapter 8 "When an Agent Gets It Wrong", v1.0
+Locked December 21, 2026, on the author's acceptance review of v0.2 (editorial assessment 9.5/10; reviewer independently ran 306/306 and confirmed identical fingerprints for the standalone and repository Word copies). Completes Part II.
+Author decisions at acceptance:
+  1. "get round a control" changed to "get around a control" (US English standard).
+  2. Incidents may close with preventive actions outstanding: KEEP. Closure requires recovered and independently verified work, completed corrective actions, named owners and deadlines for outstanding preventive actions, and no outstanding action essential to safe restoration. Closure and restoration remain separate decisions.
+Lock conditions (two software verification checks), both found to be real gaps when probed, fixed and tested:
+  1. Redesignation. v0.2 let a check passed on an earlier pack restore authority after the pack was widened. Fix: maw/core/workforce.py, a new designation moves earlier checks to superseded_checks.
+  2. Bypass. v0.2 let mandate.change_status make the agent active while a closed incident still awaited restoration. Fix: maw/core/safeguard.py, a closed incident that narrowed the agent and has not restored it now holds the agent; changes.can_restore accepts the incident's own restore as the one exception.
+Printed listing change: Listing 8.3, one line: "if blocking := changes.can_restore(wf, agent_id, incident_id):   # shared safeguard". Explanatory prose unchanged.
+Tests: 308 of 308 pass. Chapters 1 to 7 byte-identical. Event logs for Chapters 4 to 8, all variants, identical to v0.2.
+Authoritative Word file SHA-256: c3118c715cc49292a6459ce95bcfcc9264caaa47ed0acb2bf460d1c083ae5ee7 (identical to tmp/maw_repo/manuscript/ch08.docx and the lab zip copy). Markdown SHA-256: 597735e2ee7205d44c1bdec15ee30cffbea665232ca20d55c09d9e2bb7b9fd4d.
+Header now reads "Chapter 8 v1.0, locked, not for circulation".
+Change control: factual corrections, evidence reconciliation and production only.
+Not established here: research papers not reopened; final page layout not rendered (check at integration).
+
+
+v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
+Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.

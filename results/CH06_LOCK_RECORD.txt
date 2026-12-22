@@ -1,0 +1,20 @@
+CHAPTER 6 LOCK RECORD
+Managing the Agentic Workforce, Chapter 6 "The Agent Performance Review", v1.0
+Locked December 21, 2026, on the author's acceptance review of v0.2 (editorial assessment 9.5/10, provisional; reviewer independently ran 206/206 and matched SHA-256 of delivered docx vs repo).
+Change from v0.2 (the one clarification requested): the practice laboratory now states that the Gleaner effort columns do not overlap. Analysts' writing is writing only; checking is each brief's first review; correcting a returned brief is separate (keep and adjust rows: one returned brief, 120 minutes, Hana's in keep, Teodor's in adjust); restrict and retire rows assume no returns, which flatters them slightly. Two neighboring paragraphs tightened to hold length. New tests confirm rework is logged apart from checking and that restrict and retire log only writing for analysts and no rework.
+Tests: 208 of 208 pass. Chapters 1 to 5 byte-identical; Chapter 5 Word file f88b019d3f39.
+Length: about 4,480 prose words (excluding headings, tables, code, captions, Notes).
+Story assumptions carried as stated: planned agent-work time Hana 8h, Teodor 9h, platform 8h a week (available hours less the Chapter 3 workload); Week 28 = second week of July.
+Change control: factual corrections, evidence reconciliation and production only.
+
+
+v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
+Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.
+Ch6 v1.0.1 specifics: planned agent time for Teodor corrected from 9h to 4h 15m a week (1,620 to 765 minutes over June), the Chapter 3 baseline (F5-1, Option A). Open item N-1: the rationale sentence for the Gleaner adjust decision ("it would fit Teodor's") awaits the author's ruling.
+
+
+v1.0.2 FINAL RELEASE (appended December 21, 2026; the v1.0 and v1.0.1 records above are unchanged and remain historical baselines)
+Parts I and II final release v1.0.2, authorized by the author on December 21, 2026. Change register: MAW_v1.0.2_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.2.md and LOCKS.md. Tests: 330 of 330 pass (308 chapter, 20 integration, 2 release tests).
+Ch6 v1.0.2 specifics: N-1 closed by the author's ruling (Option A, approved wording). "Four choices, two decisions", first paragraph, now reads: "The capacity line was her evidence: the checking did not fit Hana's plan. Redistributing it between Hana and Teodor would bring the work within their combined planned capacity, but Teodor would still be seventy minutes over his own weekly allowance. The adjustment reduced the imbalance without resolving it." Option B rejected; the checking allocation, narrative events and lab outcomes are unchanged. Word header: "Chapter 6 v1.0.2, locked, not for circulation".
+Validated capacity after the adjustment (lab adjust projection, Week 26, minutes a week): Hana 361 of 480 (75.2%, 119 remaining); Teodor 325 of 255 (127.5%, 70 over); combined 686 of 735 (93.3%, 49 remaining). Sufficient aggregate capacity can coexist with an overloaded individual.
+Fingerprints: ch06.md bb1a61b07b37e22653c06d03c99814102046c021f30bdb406e9dbc968a91370b; ch06.docx 69ffaa1d818f6afc4d06b93a43b47d2c369a3d138d4cd7052cbead5119e452df. N-2 accepted (platform basis supported by the lab record); N-3 carried into Chapter 9; N-4 finding kept, no change.

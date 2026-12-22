@@ -1,0 +1,12 @@
+PART I LOCK RECORD
+Managing the Agentic Workforce, Part I (Chapters 1 to 3), v1.0
+Locked December 21, 2026, on the author's acceptance review (Part I integrated editorial assessment 9.4/10; Ch1 9.4, Ch2 9.4, Ch3 9.5; provisional, not external ratings).
+Change from v0.2: one copyedit in Chapter 2 ("How Frances would know it worked"): the baseline sentence now reads "Nothing new would be delegated without an agreed basis for evaluating its performance. Where time savings were expected, that meant establishing a baseline."
+Tests: 116 of 116 pass, including Markdown and Word listing fidelity for Chapters 1 to 4. Chapter 4 v1.0 lock preserved and byte-identical.
+Lengths (prose words): Ch1 4,433; Ch2 4,091; Ch3 3,745; total 12,269 (target about 11,700; each within 3,500 to 4,500).
+Sources: Feng et al.; Chan et al.; Parasuraman, Sheridan and Wickens; Bastani et al.; Cemri et al. (NeurIPS 2025 Datasets and Benchmarks) verified full text per evidence register.
+Change control: factual corrections, evidence reconciliation and production only.
+
+
+v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
+Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.

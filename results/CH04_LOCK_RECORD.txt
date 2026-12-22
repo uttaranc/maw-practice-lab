@@ -1,0 +1,17 @@
+Chapter 4 LOCK RECORD
+Managing the Agentic Workforce, Chapter 4 "Onboarding an Agent", v1.0
+Locked December 20, 2026, on the author's benchmark acceptance (editorial assessment 9.3/10, provisional), conditional items closed:
+1. Approval lifecycle defect fixed: approvals are revoked when an agent is restricted, suspended or retired; fresh authorization required. Regression tests added (3).
+2. Accountability introduced with capability, responsibility and authority (text, Key Takeaways, Discussion Question 1).
+3. Paper outcome table for readers who do not run the exercise, tested against the simulation.
+4. AbstentionBench (unanswerable questions) separated from Vijayvargiya et al. (underspecified instructions) in the Notes.
+5. Word edition listing fidelity check added (tests/test_docx_listings.py) and passing.
+Tests: 39 of 39 pass. Canonical figures unchanged.
+Open before print (not lock conditions): Star and Strauss full text or remove; Workslop is summary-level supplementary evidence; check Brynjolfsson et al. figures against the typeset QJE article; print-edition listing check at typesetting.
+Length: about 4,750 words excluding tables, code and Notes (slightly above the 4,500 guide).
+Change control from here: factual corrections, evidence reconciliation and production only.
+Public code release: HOLD pending employment and IP clearance.
+
+
+v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
+Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.

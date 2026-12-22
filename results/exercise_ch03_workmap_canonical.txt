@@ -1,0 +1,25 @@
+Chapter 3: Designing the Agentic Team. A steering decision never reached the warehouse
+workstream. Frances draws the work for March, when Gleaner and Plumbline arrive.
+
+================================================================
+Storyline: canonical  (the book follows the canonical storyline)
+================================================================
+
+1. The whiteboard (Week 8, Tuesday): 28 steps, 16 handoffs, 3 with nobody on the receiving end
+   H09: Steering decisions
+   H14: Planning agent recommendations
+   H15: Rate changes
+
+2. The map as first drawn
+   Hana Liu       planned  38h 42m (review 8h 42m, receiving 0h 00m) | nominal 45h 00m | available 38h 00m | 0h 42m short
+   Teodor Corwin  planned  36h 45m (review 1h 00m, receiving 0h 00m) | nominal 45h 00m | available 40h 00m | 3h 15m to spare
+
+3. After your decisions (Week 8, Friday)
+   Hana Liu       planned  36h 30m (review 6h 00m, receiving 0h 30m) | nominal 45h 00m | available 38h 00m | 1h 30m to spare
+   Teodor Corwin  planned  39h 14m (review 2h 24m, receiving 1h 05m) | nominal 45h 00m | available 40h 00m | 0h 46m to spare
+   Flags: {'unowned_handoffs': [], 'over_capacity': []}
+
+4. Weeks 8 and 9
+   Missed (H09): The warehouse workstream spent three days on a depot option the steering group had dropped the Thursday before
+   Received (H09) by Hana Liu: Decision note sent to all five leads by Tuesday noon
+   Received (H14) by Teodor Corwin: Recommendation to move volume between two depots, summarized

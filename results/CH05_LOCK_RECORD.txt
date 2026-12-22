@@ -1,0 +1,14 @@
+CHAPTER 5 LOCK RECORD
+Managing the Agentic Workforce, Chapter 5 "Setting Goals and Expectations", v1.0
+Locked December 21, 2026, on the author's acceptance review of v0.2 (editorial assessment 9.5/10, provisional; not an external rating).
+Changes from v0.2 (three reconciliations requested at acceptance):
+1. Eight named versus 33 of 40: the eight are seven unsupported statuses in the 40 sampled plus one steering-pack milestone (W21-22) read on top of the sample. Stated in the text and tested.
+2. Material milestones: a steering-pack milestone without evidence now marks the summary provisional on its own, whatever the sample shows. Added as a fifth line on Frances's sheet (balancing, 100 percent, read by Hana) and to Tool 1; code (kellbrook_ch5 sheet and values) and tests updated. No printed figure changed.
+3. Sheet-only six open items: four are the April and May breaches, left open because no corrective action closes them in that alternative, plus two new weeks. Stated in the text and tested.
+Tests: 170 of 170 pass (166 from v0.2 plus 4 new), including Markdown and Word listing fidelity for Chapters 1 to 5. Chapters 1 to 4 byte-identical.
+Production notes: code font 7.5 pt in listings; status IDs break at the hyphen in the look-back table (typesetting).
+Change control: factual corrections, evidence reconciliation and production only.
+
+
+v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
+Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.

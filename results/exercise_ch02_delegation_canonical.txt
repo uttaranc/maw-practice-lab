@@ -1,0 +1,31 @@
+Chapter 2: What to Delegate to an Agent. Edmund wants agents on seven of the team's
+nine recurring tasks. Hana has timed the work for two weeks.
+
+================================================================
+Storyline: canonical  (the book follows the canonical storyline)
+================================================================
+
+1. The assessment Frances read on Week 7, Friday (45 timings taken by hand)
+   Task                                            A week  Recommended        Chosen
+   Client and market research briefs              16h 00m  agent              agent with review
+   Weekly status summary from five workstreams     4h 00m  agent with review  agent with review
+   Depot interview synthesis                       6h 00m  agent with review  person
+   Carrier rate comparison                         1h 30m  agent              agent
+   Network cost model changes                      6h 00m  person             person
+   Steering pack sign-off                          1h 00m  person             person
+   Engagement mailbox sorting                      2h 05m  agent              person
+   Competitor depot benchmarking (new)         not measured  measure first      measure first
+   Timesheets and expenses                         0h 45m  person             person
+
+   Measured work: 37h 20m a week. Edmund asked for agents on 7 of 9 tasks.
+   Handed to agents: 3 tasks, 21h 30m a week. Agreed with the recommendation on 6 of 9.
+
+2. Your briefs decision, projected through Gleaner's first month
+   Briefs produced: 120
+   Checking and correction: 48h 00m
+   Briefs that would fail review and go out unchecked: 0
+   Analysts' time writing by hand: 0h 00m
+
+3. Your benchmarking decision
+   Baseline: 160 minutes from 2 studies done by hand.
+   A later review can say what the agent saved, net of checking.

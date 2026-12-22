@@ -1,0 +1,14 @@
+CHAPTER 7 LOCK RECORD
+Managing the Agentic Workforce, Chapter 7 "Coaching an Agent", v1.0
+Locked December 21, 2026, on the author's final acceptance review of v0.2 (editorial assessment 9.5/10, provisional; reviewer independently ran 252/252 and confirmed identical fingerprints for the standalone and repository Word copies).
+Change from v0.2 (one scoping copyedit requested at acceptance): "In Gleaner's setup, model learning happens only when the provider trains a new version, never because of the manager's conversation."
+Tests: 252 of 252 pass. Chapters 1 to 6 byte-identical.
+Authoritative Word file SHA-256: 0a03a6adc3acd0889d4fe252f8c7fb62b4200bb949742f2ea91a6c27122f4d08 (identical to tmp/maw_repo/manuscript/ch07.docx and the lab zip copy).
+Limitations noted for production review (not lock conditions): the laboratory uses simulated configuration versions rather than verifying deployed configuration contents; rollback protects local laboratory state, not external systems.
+Change control: factual corrections, evidence reconciliation and production only.
+Lock confirmed by the author, December 21, 2026, 5:16 PM EST (9.5/10). Production items: draw Figure 7.1; keep the Change and Re-test Record on one page in typesetting if space permits; verify the locked manuscript against the final repository at integration.
+Post-lock code-only fix, December 21, 2026, 5:51 PM EST (author approved): maw/modules/changes.py holds() now also lists open incidents, so Chapter 7's restore() refuses while an incident is open. Outside the printed listings; Chapter 7 text and Word file unchanged (SHA-256 still 0a03a6adc3ac...). Regression tests in tests/test_changes_incident_hold.py. 286 of 286 tests pass.
+
+
+v1.0.1 CORRECTION RELEASE (appended December 21, 2026; the v1.0 record above is unchanged and remains the historical baseline)
+Chapters 1 to 8 Integration Correction v1.0.1, authorized by the author on December 21, 2026 (7:34 PM EST). Change register: MAW_v1.0.1_Change_Register.md. Fingerprints: MAW_Fingerprint_Register_v1.0.1.md and LOCKS.md. Tests: 328 of 328 pass.

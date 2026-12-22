@@ -1,0 +1,57 @@
+Chapter 1: Your New Workforce. A chart went to the client at 06:00 on Monday, and nobody
+at Kellbrook owned it. Hana's list has 23 entries; seven have no owner.
+
+================================================================
+Storyline: canonical  (the book follows the canonical storyline)
+================================================================
+
+1. The list as it arrived (Week 1): 23 entries, 4 owned by Harrowmere
+   As listed: {'workflow': 9, 'assistant': 9, 'agent': 5}
+   After Frances's test (how it chooses its actions): {'assistant': 8, 'workflow': 9, 'agent': 6}
+   What starts them (a separate field): {'person': 9, 'schedule': 10, 'event': 4}
+   Oversight as found (a separate field): {'none': 11, 'approval': 9, 'review': 3}
+   No owner: 7  Could reach the client unseen: 2
+
+2. The register after your decisions (Week 2): name, kind, started by, oversight, status, owner, reviewer
+   Harrowmere planning agent            agent      schedule  approval  active    Maud Hartigan              none named
+   Harrowmere customer-service agent    agent      event     none      active    Harrowmere customer service lead none named
+   Harrowmere carrier-booking agent     agent      event     review    active    Harrowmere carrier lead    none named
+   Depot dwell-time extract             workflow   schedule  none      active    Harrowmere IT service desk none named
+   Relay (engagement workspace)         agent      event     review    active    Frances Arden              Hana Liu
+   Gleaner                              agent      person    approval  proposed  Frances Arden              Hana Liu
+   Plumbline                            agent      schedule  approval  proposed  Frances Arden              Hana Liu
+   Drafting assistant (Frances)         assistant  person    approval  active    Frances Arden              Frances Arden
+   Drafting assistant (Hana)            assistant  person    approval  active    Hana Liu                   Hana Liu
+   Drafting assistant (Teodor)          assistant  person    approval  active    Teodor Corwin              Teodor Corwin
+   Drafting assistant (Edmund)          assistant  person    approval  active    Edmund Pryor               Edmund Pryor
+   Interview transcription assistant    assistant  person    approval  active    Hana Liu                   Hana Liu
+   Spreadsheet assistant                assistant  person    approval  active    Teodor Corwin              Teodor Corwin
+   Slide formatting assistant           assistant  person    approval  active    Hana Liu                   Hana Liu
+   Translation assistant                assistant  person    approval  active    Teodor Corwin              Teodor Corwin
+   Nightly copy of shipment data        workflow   schedule  review    active    Frances Arden              Teodor Corwin
+   Friday status chase reminder         workflow   schedule  none      active    Hana Liu                   Hana Liu
+   Carrier rate-sheet watcher           workflow   schedule  review    active    Frances Arden              Teodor Corwin
+   Timesheet reminder                   workflow   schedule  none      active    Kellbrook platform team    Kellbrook platform team
+   Fuel-surcharge table refresh         workflow   schedule  review    active    Frances Arden              Teodor Corwin
+   Engagement folder backup             workflow   schedule  none      active    Kellbrook platform team    Kellbrook platform team
+   In use: 19  Retired: 4  Proposed: 2  In use with no owner: 0
+
+3. Weeks 3 to 9
+   Reached the client with nobody at Kellbrook seeing it first: 0
+   Reached the client after a person's check: 0
+   Teodor's time sorting the mailbox by hand: 14h 35m
+   Hana's time checking the chart before it went out: 0h 00m
+
+4. Decision record
+   D001 agent_status w03: suspended (Frances Arden): Paused: it sends to the client and nobody at Kellbrook owns it
+   D002 classification x19: agent (Frances Arden): It chooses what to do with each email and what to reply; that makes it an agent, whatever starts it
+   D003 agent_status x19: suspended (Frances Arden): Paused: it sends acknowledgments to the client and nobody owns it
+   D004 ownership gleaner: owner frances, reviewer hana, oversight approval (Frances Arden): Owned before it arrives: Frances answers for it, Hana reviews its work day to day
+   D005 ownership plumbline: owner frances, reviewer hana, oversight approval (Frances Arden): Owned before it arrives: Frances answers for it, Hana reviews its work day to day
+   D006 ownership w01: owner frances, reviewer teodor, oversight review (Frances Arden): The cost model depends on it; Teodor checks each morning that it ran and is complete
+   D007 agent_status w02: retired (Frances Arden): Duplicate of the nightly copy; nobody uses its output
+   D008 ownership w05: owner frances, reviewer teodor, oversight review (Frances Arden): The carrier workstream needs rate changes; Teodor checks it weekly
+   D009 ownership w08: owner frances, reviewer teodor, oversight review (Frances Arden): The cost model uses its surcharges; Teodor checks the table monthly
+   D010 agent_status g05: retired (Frances Arden): Proposal work is finished; remove its access to the engagement folder
+   D011 agent_status w03: retired (Frances Arden): Delivery figures reach the client only in the reviewed weekly pack
+   D012 agent_status x19: retired (Frances Arden): No acknowledgment reaches the client unseen; Teodor sorts the mailbox by hand

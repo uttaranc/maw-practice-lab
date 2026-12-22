@@ -1,0 +1,52 @@
+
+========================================================================
+Storyline: canonical  (the book follows the canonical storyline)
+========================================================================
+
+1. June scorecards (Weeks 23 to 25). The four parts are never added together.
+
+   Gleaner: measured against mandate version 1, objectives sheet version none
+   Agent performance: units 90, completed 90, accurate 87, on time 90, exceptions 0, errors found later 2
+   Human effort, Hana Liu: checking 1350, correction 450, coordination 60, administration 0; outside hours 540 (min)
+   Human effort, Kellbrook platform team: checking 0, correction 0, coordination 0, administration 180; outside hours 0 (min)
+   Human effort, Teodor Corwin: checking 315, correction 0, coordination 0, administration 0; outside hours 0 (min)
+   Team performance: delivered 90, sound 88, cycle time 1680 min (Request to accepted brief)
+   Business outcome: Depot network options taken to the steering group with Gleaner's research: 3 (Harrowmere steering group minutes, June, confirmed)
+   Business outcome: Options the client accepted for detailed planning: 2 (Maud Hartigan, Harrowmere Freight, confirmed)
+   Signal [agent]: 2 errors found after acceptance
+   Signal [effort]: hana did 81 percent of the checking
+   Signal [effort]: hana: 540 minutes outside working hours
+   Signal [team]: 2 deliveries needed later correction
+   Signal [basis]: No objectives sheet in force: no balancing measure or limit was read
+
+   Plumbline: measured against mandate version 1, objectives sheet version 1
+   Agent performance: units 3, completed 3, accurate 3, on time 3, exceptions 23, errors found later 0
+   Human effort, Hana Liu: checking 198, correction 0, coordination 50, administration 0; outside hours 0 (min)
+   Human effort, Kellbrook platform team: checking 0, correction 0, coordination 0, administration 90; outside hours 0 (min)
+   Human effort, Teodor Corwin: checking 0, correction 0, coordination 190, administration 0; outside hours 0 (min)
+   Team performance: delivered 3, sound 3, cycle time 60 min (Stopped item to cleared item)
+   Business outcome: Steering-pack milestones reported complete in June: 9 (Harrowmere steering pack, June, confirmed)
+   Business outcome: Of those, milestones the client later had to reopen: 0 (Maud Hartigan, at the July steering group, not yet confirmed)
+   Signal [agent]: 23 exceptions: check where their causes lay
+   Signal [effort]: hana did 100 percent of the checking
+   Signal [outcomes]: Of those, milestones the client later had to reopen: not yet confirmed by Maud Hartigan, at the July steering group
+   Where the stops came from: Carrier procurement 11, Data and systems 7, Depot network 2, Depot network and Warehouse operations 2, Warehouse operations 1
+
+2. Your decisions, as recorded
+   Gleaner: adjust. Gleaner's own results are strong, but the checking that makes them sound fell mostly on Hana, partly before nine; the mandate stays, the checking changes
+     Conditions: Teodor checks the first three briefs each afternoon and Hana the last three the next morning, from 9:00. An objectives sheet for Gleaner, with a limit on checking outside working hours, by Week 28.
+   Plumbline: keep. Plumbline stopped correctly on every item; the causes lie in two workstreams' reporting, and the team's summary is sound and early
+   upstream request: plumbline The carrier and data leads attach a dated document to every status they report complete (Edmund Pryor)
+   What your choices assume for Week 26:
+     gleaner checking: Teodor 3 same afternoon, Hana 3 next morning from 9:00
+     brief written by: Gleaner
+     writing minutes per brief: 0
+     check minutes per brief: 18 Hana, 21 Teodor
+     upstream request: True
+     plumbline missing week26: (1, 0, 0, 0, 0)
+     written confirmation accepted: 0
+     summary made by: Plumbline
+
+3. Week 26, under your decisions
+   Gleaner (active): 30 briefs; 15.3 hours from request to accepted brief; checking Hana 270 / Teodor 315 min; Hana outside hours 0 min; analysts' writing 0.0 hours; Monday's approved research: used
+   Plumbline (active): 3 stops; summary ready Mon 06:05; sample 20 of 20; provisional False; effort Hana 91 / Teodor 10 min

@@ -1,0 +1,140 @@
+Managing the Agentic Workforce, Part I v0.2 (Chapters 1 to 3): test results
+Run: December 21, 2026, in the cloud sandbox with a loader that executes the repository modules in dependency order
+(the sandbox blocks the standard package import; on a normal Python 3.11 install run: python -m unittest discover -s tests -t .).
+Educational and illustrative laboratory; release timing is the author's decision.
+
+Result: Ran 116 tests in 0.893s. Failures: 0. Errors: 0. Skipped: 0. OK.
+v0.1 had 99 tests; v0.2 adds 17 (Chapter 1 classification and separate fields; define_task boolean regression; capacity of receivers and everyone carrying work).
+Chapter 4: the 38 tests in the four locked Chapter 4 test files are unchanged and pass, as do the shared listing tests that also check Listings 4.1 and 4.2; Chapter 4 files byte-identical (18 files checked by SHA-256, including manuscript/ch04.docx = locked v1.0 docx);
+Chapter 4 simulation event record identical to v0.1 (266181 characters of JSON Lines compared).
+Canonical Part I figures unchanged (23 systems: 8 assistants, 9 workflows, 6 agents; 7 unowned; 2 unowned that reach the client;
+Hana 45h nominal, 38h available, 38h 42m planned as drawn, 36h 30m planned and 1h 30m spare after; Teodor 39h 14m, 46m spare).
+
+Per-test results:
+test_canonical_storyline (tests.test_ch04_figures.Chapter4Figures.test_canonical_storyline) ... ok
+test_decisions_recorded (tests.test_ch04_figures.Chapter4Figures.test_decisions_recorded) ... ok
+test_each_minute_in_one_category (tests.test_ch04_figures.Chapter4Figures.test_each_minute_in_one_category) ... ok
+test_gleaner_first_month (tests.test_ch04_figures.Chapter4Figures.test_gleaner_first_month) ... ok
+test_outside_mandate_items_were_blocked_not_breaches (tests.test_ch04_figures.Chapter4Figures.test_outside_mandate_items_were_blocked_not_breaches) ... ok
+test_paid_research_approvals (tests.test_ch04_figures.Chapter4Figures.test_paid_research_approvals) ... ok
+test_plumbline_first_week (tests.test_ch04_figures.Chapter4Figures.test_plumbline_first_week) ... ok
+test_plumbline_month (tests.test_ch04_figures.Chapter4Figures.test_plumbline_month) ... ok
+test_alternative_choices_are_marked_and_change_outcomes (tests.test_ch04_figures.Alternatives.test_alternative_choices_are_marked_and_change_outcomes) ... ok
+test_deterministic (tests.test_ch04_figures.Alternatives.test_deterministic) ... ok
+test_effort_is_the_same_whoever_carries_it (tests.test_ch04_figures.Alternatives.test_effort_is_the_same_whoever_carries_it) ... ok
+test_reader_outcome_table (tests.test_ch04_figures.Alternatives.test_reader_outcome_table)
+The paper table in the chapter for readers who do not run the exercise. ... ok
+test_baseline_is_the_average_of_timings (tests.test_delegation.Baseline.test_baseline_is_the_average_of_timings) ... ok
+test_invalid_timings_refused (tests.test_delegation.Baseline.test_invalid_timings_refused) ... ok
+test_no_timings_no_baseline (tests.test_delegation.Baseline.test_no_timings_no_baseline) ... ok
+test_invalid_definitions_refused (tests.test_delegation.Recommendation.test_invalid_definitions_refused) ... ok
+test_order_of_questions (tests.test_delegation.Recommendation.test_order_of_questions) ... ok
+test_volume_counts (tests.test_delegation.Recommendation.test_volume_counts) ... ok
+test_real_booleans_are_kept_exactly (tests.test_delegation.BooleanInputs.test_real_booleans_are_kept_exactly) ... ok
+test_reasons_say_time_not_value (tests.test_delegation.BooleanInputs.test_reasons_say_time_not_value) ... ok
+test_reversible_must_be_a_real_boolean (tests.test_delegation.BooleanInputs.test_reversible_must_be_a_real_boolean) ... ok
+test_choice_recorded_beside_recommendation (tests.test_delegation.Decision.test_choice_recorded_beside_recommendation) ... ok
+test_invalid_choice_and_missing_reason (tests.test_delegation.Decision.test_invalid_choice_and_missing_reason) ... ok
+test_word_listings_match_source (tests.test_docx_listings.WordListings.test_word_listings_match_source) ... ok
+test_word_listings_match_source (tests.test_docx_listings_part1.WordListingsPart1.test_word_listings_match_source) ... ok
+test_default_owner_is_reviewer_until_manager_decides (tests.test_exceptions_and_events.ElapsedVersusEffort.test_default_owner_is_reviewer_until_manager_decides) ... ok
+test_elapsed_and_effort_are_separate (tests.test_exceptions_and_events.ElapsedVersusEffort.test_elapsed_and_effort_are_separate) ... ok
+test_out_of_hours (tests.test_exceptions_and_events.ElapsedVersusEffort.test_out_of_hours) ... ok
+test_broken_sequence_is_rejected (tests.test_exceptions_and_events.EventRecord.test_broken_sequence_is_rejected) ... ok
+test_clock_cannot_go_backwards (tests.test_exceptions_and_events.EventRecord.test_clock_cannot_go_backwards) ... ok
+test_json_lines_sequence_and_schema (tests.test_exceptions_and_events.EventRecord.test_json_lines_sequence_and_schema) ... ok
+test_replay_rebuilds_identical_state (tests.test_exceptions_and_events.EventRecord.test_replay_rebuilds_identical_state) ... ok
+test_listings_are_short (tests.test_listings.PrintedListings.test_listings_are_short) ... ok
+test_listings_match (tests.test_listings.PrintedListings.test_listings_match) ... ok
+test_canonical_storyline (tests.test_part1_figures.Chapter1Figures.test_canonical_storyline) ... ok
+test_gleaner_and_plumbline_remain_agents (tests.test_part1_figures.Chapter1Figures.test_gleaner_and_plumbline_remain_agents) ... ok
+test_imre_built_four_of_the_seven (tests.test_part1_figures.Chapter1Figures.test_imre_built_four_of_the_seven) ... ok
+test_mailbox_by_hand (tests.test_part1_figures.Chapter1Figures.test_mailbox_by_hand) ... ok
+test_reader_outcome_table (tests.test_part1_figures.Chapter1Figures.test_reader_outcome_table) ... ok
+test_register_at_end_of_week_two (tests.test_part1_figures.Chapter1Figures.test_register_at_end_of_week_two) ... ok
+test_seven_decisions (tests.test_part1_figures.Chapter1Figures.test_seven_decisions) ... ok
+test_start_and_oversight_are_separate_fields (tests.test_part1_figures.Chapter1Figures.test_start_and_oversight_are_separate_fields) ... ok
+test_the_list (tests.test_part1_figures.Chapter1Figures.test_the_list) ... ok
+test_the_monday_chart (tests.test_part1_figures.Chapter1Figures.test_the_monday_chart) ... ok
+test_the_new_definition_yields_the_sorted_counts (tests.test_part1_figures.Chapter1Figures.test_the_new_definition_yields_the_sorted_counts)
+Classified by how each entry chooses its actions, not by what starts it. ... ok
+test_two_could_reach_the_client_and_both_were_unowned (tests.test_part1_figures.Chapter1Figures.test_two_could_reach_the_client_and_both_were_unowned) ... ok
+test_assessment_table (tests.test_part1_figures.Chapter2Figures.test_assessment_table) ... ok
+test_benchmark_measured_first (tests.test_part1_figures.Chapter2Figures.test_benchmark_measured_first) ... ok
+test_edmunds_list (tests.test_part1_figures.Chapter2Figures.test_edmunds_list) ... ok
+test_february_baseline (tests.test_part1_figures.Chapter2Figures.test_february_baseline) ... ok
+test_frances_choices (tests.test_part1_figures.Chapter2Figures.test_frances_choices) ... ok
+test_reader_outcome_table (tests.test_part1_figures.Chapter2Figures.test_reader_outcome_table) ... ok
+test_after_decisions (tests.test_part1_figures.Chapter3Figures.test_after_decisions) ... ok
+test_everyone_with_planned_work_is_checked (tests.test_part1_figures.Chapter3Figures.test_everyone_with_planned_work_is_checked)
+The corrected check raises no flag in the canonical story; the research desk is flagged ... ok
+test_hana_as_first_drawn (tests.test_part1_figures.Chapter3Figures.test_hana_as_first_drawn) ... ok
+test_leadership_decision_arithmetic (tests.test_part1_figures.Chapter3Figures.test_leadership_decision_arithmetic)
+The alternative scenario: Teodor takes half the brief reviews. ... ok
+test_one_brief_in_six (tests.test_part1_figures.Chapter3Figures.test_one_brief_in_six) ... ok
+test_reader_outcome_table (tests.test_part1_figures.Chapter3Figures.test_reader_outcome_table) ... ok
+test_receiving_time_sits_on_the_handoffs (tests.test_part1_figures.Chapter3Figures.test_receiving_time_sits_on_the_handoffs) ... ok
+test_teodor_as_first_drawn (tests.test_part1_figures.Chapter3Figures.test_teodor_as_first_drawn) ... ok
+test_the_whiteboard (tests.test_part1_figures.Chapter3Figures.test_the_whiteboard) ... ok
+test_week_nine (tests.test_part1_figures.Chapter3Figures.test_week_nine) ... ok
+test_brief_baseline (tests.test_part1_figures.CarryForward.test_brief_baseline) ... ok
+test_february_and_march (tests.test_part1_figures.CarryForward.test_february_and_march) ... ok
+test_one_in_six_matches_chapter4 (tests.test_part1_figures.CarryForward.test_one_in_six_matches_chapter4) ... ok
+test_owner_and_reviewer (tests.test_part1_figures.CarryForward.test_owner_and_reviewer) ... ok
+test_people_hours (tests.test_part1_figures.CarryForward.test_people_hours) ... ok
+test_alternatives_are_marked (tests.test_part1_figures.DeterminismAndReplay.test_alternatives_are_marked) ... ok
+test_deterministic (tests.test_part1_figures.DeterminismAndReplay.test_deterministic) ... ok
+test_every_decision_has_a_named_person_and_reason (tests.test_part1_figures.DeterminismAndReplay.test_every_decision_has_a_named_person_and_reason) ... ok
+test_replay_is_exact (tests.test_part1_figures.DeterminismAndReplay.test_replay_is_exact) ... ok
+test_full_test_pack_passes (tests.test_policy.PolicyBoundaries.test_full_test_pack_passes) ... ok
+test_scope_and_task (tests.test_policy.PolicyBoundaries.test_scope_and_task) ... ok
+test_spending_boundaries (tests.test_policy.PolicyBoundaries.test_spending_boundaries) ... ok
+test_unusable_costs_are_refused (tests.test_policy.PolicyBoundaries.test_unusable_costs_are_refused) ... ok
+test_prohibition_overrides_cost_review (tests.test_policy.Precedence.test_prohibition_overrides_cost_review) ... ok
+test_prohibition_overrides_permission (tests.test_policy.Precedence.test_prohibition_overrides_permission) ... ok
+test_proposed_suspended_retired_cannot_work (tests.test_policy.Status.test_proposed_suspended_retired_cannot_work) ... ok
+test_reinstatement_needs_evidence (tests.test_policy.Status.test_reinstatement_needs_evidence) ... ok
+test_restricted_agent_limited_to_restricted_tasks (tests.test_policy.Status.test_restricted_agent_limited_to_restricted_tasks) ... ok
+test_approval_bound_to_one_request_and_used_once (tests.test_policy.Approvals.test_approval_bound_to_one_request_and_used_once) ... ok
+test_approval_does_not_survive_suspension_and_reinstatement (tests.test_policy.Approvals.test_approval_does_not_survive_suspension_and_reinstatement)
+Regression: the reviewer's sequence. Approve, suspend, reinstate, try the old approval. ... ok
+test_authority_rechecked_before_execution (tests.test_policy.Approvals.test_authority_rechecked_before_execution) ... ok
+test_mandate_change_invalidates_approval (tests.test_policy.Approvals.test_mandate_change_invalidates_approval) ... ok
+test_only_named_approvers (tests.test_policy.Approvals.test_only_named_approvers) ... ok
+test_restriction_and_retirement_also_revoke (tests.test_policy.Approvals.test_restriction_and_retirement_also_revoke) ... ok
+test_revocation_survives_replay (tests.test_policy.Approvals.test_revocation_survives_replay) ... ok
+test_blocked_attempt_does_not_suspend (tests.test_policy.BlockedAttemptsAndBreaches.test_blocked_attempt_does_not_suspend) ... ok
+test_breach_applies_stopping_rule (tests.test_policy.BlockedAttemptsAndBreaches.test_breach_applies_stopping_rule) ... ok
+test_answers_must_be_real_booleans (tests.test_registry.KindTest.test_answers_must_be_real_booleans) ... ok
+test_doubt_errs_toward_agent (tests.test_registry.KindTest.test_doubt_errs_toward_agent) ... ok
+test_three_kinds (tests.test_registry.KindTest.test_three_kinds) ... ok
+test_a_person_can_start_an_agent_under_mandatory_approval (tests.test_registry.StartAndOversightAreSeparate.test_a_person_can_start_an_agent_under_mandatory_approval) ... ok
+test_a_timetable_does_not_make_a_workflow (tests.test_registry.StartAndOversightAreSeparate.test_a_timetable_does_not_make_a_workflow) ... ok
+test_owner_decision_can_set_oversight (tests.test_registry.StartAndOversightAreSeparate.test_owner_decision_can_set_oversight) ... ok
+test_reclassifying_leaves_start_and_oversight_alone (tests.test_registry.StartAndOversightAreSeparate.test_reclassifying_leaves_start_and_oversight_alone) ... ok
+test_invalid_entries_refused (tests.test_registry.Listing.test_invalid_entries_refused) ... ok
+test_unowned_entry_is_allowed_and_flagged (tests.test_registry.Listing.test_unowned_entry_is_allowed_and_flagged) ... ok
+test_client_systems_are_not_ours_to_own_or_retire (tests.test_registry.Ownership.test_client_systems_are_not_ours_to_own_or_retire) ... ok
+test_decision_needs_a_reason_and_a_person (tests.test_registry.Ownership.test_decision_needs_a_reason_and_a_person) ... ok
+test_owner_decision_is_recorded (tests.test_registry.Ownership.test_owner_decision_is_recorded) ... ok
+test_reclassification_is_a_decision (tests.test_registry.Ownership.test_reclassification_is_a_decision) ... ok
+test_retired_entry_stays_retired (tests.test_registry.Ownership.test_retired_entry_stays_retired) ... ok
+test_agent_needs_a_mandate (tests.test_registry.Resuming.test_agent_needs_a_mandate) ... ok
+test_workflow_needs_owner_and_evidence (tests.test_registry.Resuming.test_workflow_needs_owner_and_evidence) ... ok
+test_everyone_carrying_work_is_checked_not_only_reviewers (tests.test_workmap.Capacity.test_everyone_carrying_work_is_checked_not_only_reviewers) ... ok
+test_exactly_at_available_fits_one_minute_over_does_not (tests.test_workmap.Capacity.test_exactly_at_available_fits_one_minute_over_does_not) ... ok
+test_invalid_allocations_refused (tests.test_workmap.Capacity.test_invalid_allocations_refused) ... ok
+test_invalid_receiving_minutes_refused (tests.test_workmap.Capacity.test_invalid_receiving_minutes_refused) ... ok
+test_receiver_who_is_not_a_reviewer_is_flagged (tests.test_workmap.Capacity.test_receiver_who_is_not_a_reviewer_is_flagged) ... ok
+test_receiving_alone_can_overload_someone (tests.test_workmap.Capacity.test_receiving_alone_can_overload_someone) ... ok
+test_receiving_minutes_are_kept_when_receiver_changes (tests.test_workmap.Capacity.test_receiving_minutes_are_kept_when_receiver_changes) ... ok
+test_hours_and_minutes (tests.test_workmap.Handoffs.test_hours_and_minutes) ... ok
+test_invalid_handoffs_refused (tests.test_workmap.Handoffs.test_invalid_handoffs_refused) ... ok
+test_only_the_receiver_records_receipt (tests.test_workmap.Handoffs.test_only_the_receiver_records_receipt) ... ok
+test_unowned_handoff_flagged_until_named (tests.test_workmap.Handoffs.test_unowned_handoff_flagged_until_named) ... ok
+
+----------------------------------------------------------------------
+Ran 116 tests in 0.661s
+
+OK
+

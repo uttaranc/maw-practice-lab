@@ -1,0 +1,12 @@
+Managing the Agentic Workforce: Chapter 8 v1.0 test results
+Date: 2026-12-21
+Tests: 308 run, 308 passed, 0 failures, 0 errors
+Chapter 8 docx SHA-256: c3118c715cc49292a6459ce95bcfcc9264caaa47ed0acb2bf460d1c083ae5ee7
+Matches maw_practice_lab/manuscript/ch08.docx: True
+Chapter 8 md SHA-256: 597735e2ee7205d44c1bdec15ee30cffbea665232ca20d55c09d9e2bb7b9fd4d
+Prose words: 4455 (unchanged; "get round" to "get around" is one for one)
+Chapters 1 to 7 md and docx byte-identical to their locks: True
+Canonical event logs unchanged from v0.2: Ch4 to Ch7, all 39 decision variants; Ch8 canonical and all 12 variants (Ch8 canonical 76273c229a2d)
+Lock checks (tests/test_incidents.py, IntegrationChecksV10):
+  1. Redesignating the test pack invalidates earlier passing checks: a check passed on the old pack no longer allows restore; the old pack is refused; only a check of the new pack restores.
+  2. A direct status change cannot bypass a closed incident awaiting restoration: mandate.change_status to active is refused, even after a passing check; only incidents.restore for that incident gives authority back.
