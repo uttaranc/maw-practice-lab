@@ -23,3 +23,22 @@ to assign an owner to or retire the client's systems. Found while building Chapt
 client's planning agent appears. The function is not printed in any chapter; no manuscript file
 changed. Event logs for Chapters 4, 8, 9 and 10 canonical runs identical before and after. New test
 tests/test_release_v1_0_5.py. Parts I and II tests: 332.
+
+v1.0.6 (December 22, 2026; release part2-v1.0.6), code-only controlled correction, author approved
+(Dec 22, 4:45 PM; MAW-D93): mandate.issue_mandate now blocks unauthorized widening once Kellbrook
+has recorded the authority rule (new mandate.require_authority_review, a recorded decision of kind
+"authority_rule": from then on no agent's mandate widens except through an approved authority
+review bound to the exact change). Under the rule a version that widens the current one (adds a
+permitted task, data scope or approver; removes a prohibited or approval task; raises the spending
+limit; changes the stopping rule; or holds restricted tasks outside its permitted tasks) is refused
+unless it cites an authority activation that names the agent, the review and the fingerprint of the
+exact mandate, has not been used, rests on the review's widen or widen-with-conditions decision, the
+client's recorded authorization and a passing re-test, and is given by the owner, not the requester.
+A first mandate, an equal reissue and a narrowing need no review; restricted tasks inside the
+permitted tasks are not widening. Why rule-in-force: Chapter 4's locked alternative (widen = yes)
+widens Gleaner by calling issue_mandate directly in Week 14, and its exercise output
+(results/exercise_ch04_unchanged_yes.txt) and event logs are locked. Before the rule is on the
+record behavior is unchanged, so Chapter 4's alternative still runs as printed, and every Chapter 4
+to 11 canonical and variant event log is byte-identical before and after (82 runs, plus all 325
+Part I runs). The rule is first recorded in Chapter 12 (Week 42, by Frances). No manuscript file
+changed. New test tests/test_release_v1_0_6.py (10). Parts I and II tests: 342.

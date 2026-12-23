@@ -42,7 +42,10 @@ class ProseFigures(unittest.TestCase):
         self.assertEqual(self.L["teodor"]["one_off"][32], 90)
         self.assertEqual(round(100 * (self.L["teodor"]["recurring"][33] - plan) / plan), 92)
         self.printed("255 minutes a week", "325 minutes a week, 127.5 percent",
-                     "580 minutes of agent work for Teodor, 227.5 percent", "490, or 192.2 percent",
+                     # v1.0.1 (S4): the measured weeks are printed where Frances has them (L111)
+                     "Add them to 325 and you have 490, his recurring week",
+                     "and you have Week 32's 580",
+                     "so Frances would not have one under the new split for two weeks",
                      "92 percent more than his plan")
 
     def test_week32_view_table(self):

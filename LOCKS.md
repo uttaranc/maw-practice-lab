@@ -55,6 +55,8 @@ v1.0.4 (December 21, 2026): the same notice now also distinguishes suspend ("Plu
 
 v1.0.5 (December 22, 2026): code-only correction; Chapter 4's status change refuses client agents. No manuscript file changed. Parts I and II tests: 332.
 
+v1.0.6 (December 22, 2026; release part2-v1.0.6): code-only controlled correction; Chapter 4's mandate issuance blocks unauthorized widening once the authority rule is on the record (rule-in-force design: Chapter 4's locked widen alternative and every Chapter 4 to 11 canonical and variant event log are byte-identical). No manuscript file changed; Chapters 1 to 11 fingerprints above unchanged. Parts I and II tests: 342. All tests: 575 (342 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11, 54 Chapter 12 Part A, not yet locked).
+
 ## Part III
 
 | Ch | Markdown SHA-256 | Word SHA-256 |
@@ -62,7 +64,26 @@ v1.0.5 (December 22, 2026): code-only correction; Chapter 4's status change refu
 | 9 | cd4ab79f0eeeb2a62ca865272f13287037de766752684b461e97f67f7e814d2e | 9ddd4f9f031ffcc385acf53d18e7ff0b90beebada3a177b368d649de34f02945 |
 | 10 | 701e2879368fa25910fe4782b488ffe9ee9378d717d49ba1d0fa02934f0a2011 | 6f06abae1aecce95c3ec33f83cc83d7ef64d163f354f272150421ebcc60c5e9b |
 | 11 | 526ffeb02ddda5a8b8e0e441a696bab18012ba041ec3647ea31e40839de5f6e1 | 5458e7c882b2087a237f4e192a0ee615e353388e81b05df8512dd5db9950b20f |
+| 12 | 97fe2290b5bd1f331f561ddc6628b55d3b206d18528578c6a14b5fbc22cae0a6 | 681ff652483a2d7d73e9fee9281c18d9fb63be13afa594c72084adff7f1d6892 |
 
 Chapter 9 locked at v1.0 (December 21, 2026). Tests: 410 (331 Parts I and II, 79 Chapter 9).
 Chapter 10 locked at v1.0 (December 22, 2026). Tests: 495 (332 Parts I and II, 79 Chapter 9, 84 Chapter 10).
 Chapter 11 locked at v1.0 (December 22, 2026), code-free. Tests: 511 (332 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11).
+Chapter 12 locked at v1.0 (December 22, 2026), closing Part III. Tests: 625 (342 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11, 104 Chapter 12).
+
+
+## Part III v1.0.1 (December 22, 2026; MAW-D98 and its addendum, recorded as MAW-D99)
+
+Controlled correction batch for Chapters 9 to 12. The Part III v1.0 table above is kept unchanged as the historical baseline. Header: "Chapter N v1.0.1, locked, not for circulation".
+
+| Ch | Markdown SHA-256 | Word SHA-256 |
+|---|---|---|
+| 9 | d197bc6eb5e51cf134cd884f9d2b2ab196ea045acfb44c9b65f3ea660cd8948f | e62fd0a200e2816789a9421591e61ddd759f73bb5d9c6d10640509ec3485c917 |
+| 10 | 939ed52532fc89cbdce32d9b28c362ee28ebd8271d1ebe3343cb3ec5f3526de9 | 8ceeb3e0f26596ae3133ded7efddc78286d4b963a504cf6261fa5fc3c0a930c6 |
+| 11 | 7136ec5dd0d65bd5eb72bf23e84c5b5adca662d672acb82aba1985243cd1b926 | 1dc0786ba4db1495f55d42a8e189d41178c0cc7a087ee2f130609677278b3d5c |
+| 12 | c6a1386c6905318366f07d74c9088cd17f8be31bab7e64f1f3a461f4241412fb | f93bed3d20dbea1cd225e3d0a534a80bec213de7c31324e515d432ca009b027b |
+
+Chapters 1 to 8 (v1.0.2) and Parts I and II code: byte-identical. Code changed: maw/modules/review.py (Chapter 9), maw/modules/authority.py and maw/sim/kellbrook_ch12.py (Chapter 12). Event logs: Part I and Chapters 4 to 9 identical (390 of 390); Chapter 10 canonical f17aedc29235... (v1.0 5dd536d15219..., one Week 35 agenda line); Chapter 12 canonical 7f625c24f1cf... (v1.0 042a2d1f8ec9..., 5,144 to 5,149 events), all reconciled.
+Tests: 657 of 657 (342 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11, 104 Chapter 12, 32 Part III v1.0.1). Prose words: Chapter 9 4,397, Chapter 10 4,500, Chapter 11 4,494, Chapter 12 4,609 (over the 4,500 ceiling by 109; reported for the author's ruling, MAW-D99).
+
+Part III v1.0.1 FROZEN (December 22, 2026), author accepted. Chapter 12 word-count exception: 4,609 prose words approved (Part III total 17,990 within 18,000). Tests: 657.

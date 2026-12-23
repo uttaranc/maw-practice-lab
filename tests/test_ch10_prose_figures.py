@@ -106,8 +106,12 @@ class ProseFigures(unittest.TestCase):
         self.assertEqual([v for _, _, v in ch10.EVIDENCE], [65000, 57000, 78000])
         self.assertIn("96,000, 90,000 and 84,000", ch10.EVIDENCE[2][1])
         self.assertEqual((p2["for"], p2["supported"], p2["standing"]), ({"A": 2, "B": 1}, "A", "better supported"))
-        self.printed("On Teodor's 84,000, it saved $558,000, because 14,000 pallets would exceed",
-                     "overflow at $35 a pallet", "running at 65,000 pallets a year",
+        self.printed("At current rates, closing Depot 7 saved $2,350,000 a year, less $15.50 for each "
+                     "pallet moved to Depot 4.", "On the agent's forecast of 62,000 pallets, that left "
+                     "$1,389,000.", "On Teodor's 84,000, it left $558,000: 22,000 more pallets to move, "
+                     "and 14,000 of them beyond Depot 4's spare capacity of 70,000, overflowing at $35 each.",
+                     "2,350,000 - 1,302,000 - 490,000 = $558,000",       # v1.0.1 (S3), Notes
+                     "running at 65,000 pallets a year",
                      "came to 57,000", "96,000, 90,000 and 84,000, gave a trend of 78,000",
                      "Two items favored the agent's forecast and one favored Teodor's",
                      "the agent's forecast was better supported")
@@ -196,11 +200,11 @@ class ProseFigures(unittest.TestCase):
         self.assertEqual(c["available39"], {"planned": 735, "approved_extra": 0, "available": 735})
         self.assertEqual([(i, owner, due) for i, _, _, (owner, due) in self.o["week37"]],
                          [("D063", "teodor", 37), ("D064", "maud", 38), ("D065", "edmund", 38)])
-        self.assertEqual(len(self.o["open_at_end"]), 6)
+        self.assertEqual(len(self.o["open_at_end"]), 7)      # v1.0.1 (B2): six in v1.0
         self.assertIn(("D035-F", "capacity follow-up", "frances", 39), self.o["open_at_end"])
         self.printed("estimate of 811 minutes for the two of them, still 76 over their plan, with Teodor alone 85 over",
                      "105 minutes a week", "remained the plan's 735 minutes", "She deferred it to Week 39",
-                     "385 of 255", "was 340", "six items stayed open",
+                     "385 of 255", "was 340", "seven items stayed open", "and the two mandate reviews and Gleaner's objectives review due in Week 39",
                      "one a week would make it 826, two 841 and three 856")
         self.assertEqual(CHAPTER.count("826"), 1)                      # the sensitivity, stated once
 
@@ -251,8 +255,8 @@ class ProseFigures(unittest.TestCase):
         self.assertIn("The exercise does not mark any option as the one to choose.", CHAPTER)
         self.printed("when a person and an agent disagree, how does the manager decide which recommendation to act on?",
                      "Teodor was right about the rates and probably wrong about the volume",
-                     "neither a hero who had caught the machine out nor an obstacle",
-                     "neither infallible nor incompetent", "Neither study concerns modern autonomous agents")
+                     "He had not caught the machine out, and he had not slowed the work down.",   # v1.0.1 (S7)
+                     "it was not infallible, and it was not incompetent", "Neither study concerns modern autonomous agents")
 
     def test_v02_corrections_in_prose(self):
         """C10-06 to C10-08: approver authority, the count's limits and conclusive checks."""

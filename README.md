@@ -30,6 +30,9 @@ cross-chapter integration tests in `tests/test_integration_parts1_2.py`, and 2 r
 Chapter 6 capacity ruling in `tests/test_release_v1_0_2.py`).
 Release v1.0.3 adds 1 test (`tests/test_release_v1_0_3.py`): 331 in all for Parts I and II.
 Release v1.0.5 adds 1 test (`tests/test_release_v1_0_5.py`): 332 for Parts I and II.
+Release v1.0.6 adds 10 tests (`tests/test_release_v1_0_6.py`): 342 for Parts I and II. Once the
+authority rule is recorded, `mandate.issue_mandate` refuses any widening that does not cite an
+approved authority activation bound to the exact change; before it, behavior is unchanged.
 
 ## Contents
 
@@ -51,3 +54,7 @@ historical baselines). See `LOCKS.md` for fingerprints.
 Chapter 9 (Part III) locked at v1.0: 410 tests in all, all passing.
 Chapter 10 locked at v1.0: 495 tests in all, all passing.
 Chapter 11 locked at v1.0 (no exercise by design): 511 tests in all, all passing.
+Release part2-v1.0.6 (code only; no manuscript changed): 575 tests in all, all passing (342 Parts I
+and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11, 54 Chapter 12 Part A, not yet locked).
+Chapter 12 locked at v1.0 (`python -m exercises.ch12_authority`): 625 tests in all, all passing (342 Parts I
+and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11, 104 Chapter 12).

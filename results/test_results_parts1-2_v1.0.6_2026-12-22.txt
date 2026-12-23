@@ -1,0 +1,12 @@
+Managing the Agentic Workforce, release part2-v1.0.6 (December 22, 2026), code-only
+Tests: 575 run, 575 pass, 0 failures, 0 errors
+Split: 342 Parts I and II (332 + 10 in tests/test_release_v1_0_6.py), 79 Chapter 9, 84 Chapter 10, 16 Chapter 11,
+54 Chapter 12 Part A, not locked (43 + 6 tests/test_ch12_widening_block.py + 5 tests/test_ch12_intervention_lapse.py)
+Event logs (sha256 of wf.log.to_jsonl()): Part I 325 runs and Chapters 4 to 10 82 runs (canonical and every
+variant) byte-identical before and after. Chapter 12: 16 runs changed as intended; canonical
+3676662f714248a2fd454146cff7e259df4842c501df1c206c4049d762848f7f (5,136 events) to
+debef55f39a50ddaad404fedf105776ca74062ced0a771591dc323e2319af52c (5,142 events).
+Manuscripts Chapters 1 to 11: unchanged.
+
+Ran 575 tests in 67.638s
+OK

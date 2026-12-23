@@ -121,13 +121,17 @@ class LaboratoryFigures(unittest.TestCase):
     def test_hanas_share(self):
         r = kellbrook.first_month_review(kellbrook.run_chapter4())
         self.assertEqual((r["verification_by_person"]["hana"], r["verification_minutes"]), (29 * 60, 36 * 60))
-        self.printed("four fifths of Gleaner's early checking, 29 of its first 36 hours")
+        # v1.0.1 (S6): the share before Week 26 and since, verified in the laboratory
+        self.printed("Since March she had done most of Gleaner's early checking: four fifths of it "
+                     "until Week 26, and about half of the briefs' first reviews since.")
+        self.assertNotIn("29 of its first 36 hours", CHAPTER)
 
     def test_no_other_numbers(self):
         """Every numeral in the prose is one of the pinned figures, a week, a chapter or a count."""
         body = CHAPTER.split("\n## Notes")[0]
         allowed = {"735", "480", "471", "255", "340", "811", "105", "840", "29", "85", "235", "280", "25", "16",
-                   "45", "21", "73,000", "62,000", "65,000", "$279,000", "36", "13", "2019", "1991"}
+                   "45", "21", "73,000", "62,000", "65,000", "$279,000", "36", "13", "2019", "1991",
+                   "26"}                                       # v1.0.1 (S6): Week 26
         weeks = {str(w) for w in range(32, 45)}
         chapters = {"1", "2", "3", "4", "5", "6", "7", "9", "10", "11", "15"}   # chapters, figure and tool part numbers
         found = set(re.findall(r"\$?\d[\d,]*\d|\$?\d", body))
@@ -199,7 +203,7 @@ class Rulings(unittest.TestCase):
                 self.assertEqual(a.read(part), b.read(part), part)
             header = a.read("word/header1.xml").decode("utf-8")
             doc = a.read("word/document.xml").decode("utf-8")
-        self.assertIn("Managing the Agentic Workforce  |  Chapter 11 v1.0, locked, not for circulation", header)
+        self.assertIn("Managing the Agentic Workforce  |  Chapter 11 v1.0.1, locked, not for circulation", header)
         self.assertNotIn('w:val="CodeLine"', doc)
 
 

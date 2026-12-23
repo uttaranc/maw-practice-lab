@@ -57,7 +57,7 @@
       D063 The weekly summary of every planning-agent recommendation stops from Week 37; Teodor reads only what Harrowmere flags (owner teodor, Week 37)
       D064 Ask Harrowmere to flag the planning-agent recommendations that need Kellbrook's view (owner maud, Week 38)
       D065 Ask Edmund for additional analyst time from Week 39: 105 minutes a week (owner edmund, Week 38)
-   Still open at the end of the Week 37 review: D064 (maud, Week 38), D065 (edmund, Week 38), INC001-4 (edmund, Week 38), D035-F (frances, Week 39), MR-gleaner-W39 (frances, Week 39), MR-plumbline-W39 (frances, Week 39)
+   Still open at the end of the Week 37 review: D064 (maud, Week 38), D065 (edmund, Week 38), INC001-4 (edmund, Week 38), D035-F (frances, Week 39), MR-gleaner-W39 (frances, Week 39), MR-plumbline-W39 (frances, Week 39), OS-gleaner-W39 (frances, Week 39)
    Edmund's Week 35 commitment (D037): D040 Date agreed with Maud: Harrowmere's project office tells Kellbrook before any tracker field changes, from Week 38
    Gleaner and Plumbline: {'gleaner': 'active', 'plumbline': 'active'}, mandates {'gleaner': 2, 'plumbline': 1}; the planning agent: owner maud, changes by Kellbrook 0
 

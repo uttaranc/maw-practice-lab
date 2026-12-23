@@ -14,3 +14,10 @@ Authoritative Word file SHA-256: 6f06abae1aecce95c3ec33f83cc83d7ef64d163f354f272
 Header: "Chapter 10 v1.0, locked, not for circulation".
 Production note: in the Disagreement Record table's narrow first column, "recommendations" breaks mid-word; fix at typesetting.
 Change control: factual corrections, evidence reconciliation and production only.
+
+
+Part III v1.0.1 (December 22, 2026; MAW-D98, recorded as MAW-D99). Appended; the v1.0 record above is unchanged.
+Authoritative Word file SHA-256: 8ceeb3e0f26596ae3133ded7efddc78286d4b963a504cf6261fa5fc3c0a930c6. Markdown SHA-256: 939ed52532fc89cbdce32d9b28c362ee28ebd8271d1ebe3343cb3ec5f3526de9.
+v1.0 fingerprints (historical): Word 6f06abae1aecce95c3ec33f83cc83d7ef64d163f354f272150421ebcc60c5e9b, Markdown 701e2879368fa25910fe4782b488ffe9ee9378d717d49ba1d0fa02934f0a2011.
+Header: "Chapter 10 v1.0.1, locked, not for circulation". Prose: 4,500 words (Chapter 10 method).
+Tests: 657 of 657 pass. See artifacts/MAW_Part3_v1.0.1_Correction_Register.md.

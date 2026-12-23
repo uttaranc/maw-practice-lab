@@ -10,3 +10,10 @@ Authoritative Word file SHA-256: 9ddd4f9f031ffcc385acf53d18e7ff0b90beebada3a177b
 Header: "Chapter 9 v1.0, locked, not for circulation".
 Change control: factual corrections, evidence reconciliation and production only.
 Not established here: full line-by-line reading by the reviewer; final page layout to be checked at integration.
+
+
+Part III v1.0.1 (December 22, 2026; MAW-D98, recorded as MAW-D99). Appended; the v1.0 record above is unchanged.
+Authoritative Word file SHA-256: e62fd0a200e2816789a9421591e61ddd759f73bb5d9c6d10640509ec3485c917. Markdown SHA-256: d197bc6eb5e51cf134cd884f9d2b2ab196ea045acfb44c9b65f3ea660cd8948f.
+v1.0 fingerprints (historical): Word 9ddd4f9f031ffcc385acf53d18e7ff0b90beebada3a177b368d649de34f02945, Markdown cd4ab79f0eeeb2a62ca865272f13287037de766752684b461e97f67f7e814d2e.
+Header: "Chapter 9 v1.0.1, locked, not for circulation". Prose: 4,397 words (Chapter 10 method).
+Tests: 657 of 657 pass. See artifacts/MAW_Part3_v1.0.1_Correction_Register.md.

@@ -129,7 +129,9 @@ class Canonical(unittest.TestCase):
                           ("INC001-4", "preventive action", "edmund", 38),
                           ("D035-F", "capacity follow-up", "frances", 39),
                           ("MR-gleaner-W39", "mandate review", "frances", 39),
-                          ("MR-plumbline-W39", "mandate review", "frances", 39)])
+                          ("MR-plumbline-W39", "mandate review", "frances", 39),
+                          # v1.0.1 (B2): Gleaner's objectives sheet review is a dated obligation
+                          ("OS-gleaner-W39", "objectives sheet review", "frances", 39)])
 
     def test_edmunds_week35_commitment_is_met(self):
         self.assertEqual(self.o["edmund"],
@@ -168,4 +170,6 @@ class Canonical(unittest.TestCase):
 # v0.2: the event record now carries each check's outcome, each risk item's named approver
 # (or that none is named) and the advice that says so. Same 546 events; no figure changed.
 # v0.1 hash: 75e90bb7e3ba0c2ab376b5782566a124777eebd698206793caadc53871b5ffbf
-CANONICAL_HASH = "5dd536d15219119d7ee7437b4753a48433fe13e3147fbe12719140d2d71eb212"
+# Part III v1.0.1 (MAW-D98): one Week 35 agenda line now keeps INC001-4's first due week and
+# its deferral (B2); no other event changed. v1.0 hash: 5dd536d15219119d7ee7437b4753a48433fe1
+CANONICAL_HASH = "f17aedc29235b71341d3a6a36b47c7d813f8a0564e1bbca13c4f53674fee21ba"

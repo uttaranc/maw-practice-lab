@@ -64,7 +64,9 @@ class Dates(Base):
     def test_obligations_at_week_32(self):
         rows = {r["id"]: r for r in review.obligations(self.wf, 32)}
         self.assertEqual(sorted(rows), ["INC001-2", "INC001-3", "INC001-4", "INC001-5",
-                                        "MR-gleaner-W30", "MR-plumbline-W14"])
+                                        "MR-gleaner-W30", "MR-plumbline-W14",
+                                        # v1.0.1 (B2): not yet due, so not on the Week 32 agenda
+                                        "OS-gleaner-W39"])
         self.assertEqual(rows["MR-plumbline-W14"]["weeks_overdue"], 18)
         self.assertEqual(rows["MR-gleaner-W30"]["weeks_overdue"], 2)
         self.assertEqual({rows[f"INC001-{n}"]["owner"] for n in (2, 3, 4, 5)},

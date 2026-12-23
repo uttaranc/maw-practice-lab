@@ -80,6 +80,20 @@ _TRIAL = re.compile(r"^Trial to Week (\d+)$")
 # resolving it. It stays on every agenda while anyone in the team is over plan.
 _FOLLOW = re.compile(r"^Follow-up: (.+) \(owner (\w+), due Week (\d+)\)$")
 FOLLOW_UP = "capacity follow-up"
+# Part III v1.0.1 (MAW-D98): an objectives sheet's review and a development plan's review are
+# dated obligations too. Every obligation keeps its original due date, each review and each
+# deferral, and its age: rescheduling changes the week it is next due, never its history.
+OBJECTIVES_REVIEW = "objectives sheet review"
+PLAN_REVIEW = "development plan review"
+MANDATE_REVIEW = "mandate review"
+# The line every historical record added by the Part III v1.0.1 correction carries.
+INTEGRATION_CORRECTION = ("Integration correction, Part III v1.0.1 (MAW-D98): recorded at its "
+                          "originally scheduled date")
+_PURSUED = re.compile(r"^Pursued by (\w+): (\S+), by Week (\d+)$")
+# An absence of flags, reports or findings is not evidence that nothing needed attention.
+_ABSENCE = re.compile(r"\b(?:nothing|none|no (?:recommendation|item|issue)s?) (?:needed|needs|"
+                      r"required|requires|called for)\b", re.I)
+NOT_ESTABLISHED = ("Not established", "Not recorded", "Not shown")
 
 
 def _person(wf, person, label):
@@ -290,17 +304,100 @@ def _mandate_reviews(wf):
             if e.subject != agent_id:
                 continue
             if e.type == "mandate_issued":
+                if due and due != e.data["review_week"]:
+                    # v1.0.1: a new version sets its own review; the review it replaces stays
+                    # in the record, superseded, with its date (never silently dropped).
+                    rows.append(_row(f"MR-{agent_id}-W{due}", MANDATE_REVIEW,
+                                     f"Mandate review: {agent_id}", e.data["issued_by"], due,
+                                     closed=(e.time, e.data["issued_by"],
+                                             f"Superseded: mandate version {e.data['version']} "
+                                             f"issued Week {week_of(e.time)}, its review Week "
+                                             f"{e.data['review_week']}")))
+                    rows[-1]["superseded"] = True
                 due = e.data["review_week"]
             elif e.type == "decision_recorded" and e.data["kind"] == "mandate_review" and due:
-                rows.append(_row(f"MR-{agent_id}-W{due}", "mandate review",
+                rows.append(_row(f"MR-{agent_id}-W{due}", MANDATE_REVIEW,
                                  f"Mandate review: {agent_id}", e.data["decided_by"], due,
                                  closed=(e.time, e.data["decided_by"], e.data["choice"])))
                 due = int(_NEXT.search(e.data["conditions"]).group(1))
         if due:
-            rows.append(_row(f"MR-{agent_id}-W{due}", "mandate review",
+            rows.append(_row(f"MR-{agent_id}-W{due}", MANDATE_REVIEW,
                              f"Mandate review: {agent_id} version "
                              f"{wf.agents[agent_id].mandate_version}",
                              wf.mandate(agent_id).issued_by, due))
+    return rows
+
+
+def _objectives_reviews(wf):
+    """v1.0.1: each objectives sheet's review, from the record. A sheet's review week is due
+    until a recorded objectives review holds it (or Chapter 6's performance review of the
+    same sheet version, in or after that week); the review sets the next date, if any."""
+    rows = []
+    for agent_id in sorted(wf.agents):
+        if wf.agents[agent_id].status == "retired" or wf.objectives_sheet(agent_id) is None:
+            continue
+        due, version, owner = None, None, ""
+        for e in wf.log:
+            if e.subject != agent_id:
+                continue
+            if (e.type == "decision_recorded" and e.data["kind"] == "objectives_review"
+                    and due is None and version is not None):
+                # Held with no date on the record: kept as held in its own week, never hidden.
+                rows.append(_row(f"OS-{agent_id}-W{week_of(e.time)}", OBJECTIVES_REVIEW,
+                                 f"Objectives sheet review: {agent_id} version {version}",
+                                 owner, week_of(e.time),
+                                 closed=(e.time, e.data["decided_by"], e.data["choice"])))
+                rows[-1]["unscheduled"] = True
+                nxt = _NEXT.search(e.data["conditions"])
+                rows[-1]["next_review_week"] = int(nxt.group(1)) if nxt else None
+                due = int(nxt.group(1)) if nxt else None
+                continue
+            if e.type == "objectives_set":
+                if due:
+                    rows.append(_row(f"OS-{agent_id}-W{due}", OBJECTIVES_REVIEW,
+                                     f"Objectives sheet review: {agent_id} version {version}",
+                                     owner, due, closed=(e.time, e.data["set_by"],
+                                     f"Superseded: sheet version {e.data['version']} set")))
+                    rows[-1]["superseded"] = True
+                due, version, owner = e.data["review_week"], e.data["version"], e.data["set_by"]
+            elif e.type == "decision_recorded" and due and (
+                    e.data["kind"] == "objectives_review" or (
+                        e.data["kind"] == "agent_review" and week_of(e.time) >= due and
+                        any(f"objectives sheet version {version}" in x
+                            for x in e.data["evidence"]))):
+                rows.append(_row(f"OS-{agent_id}-W{due}", OBJECTIVES_REVIEW,
+                                 f"Objectives sheet review: {agent_id} version {version}",
+                                 owner, due,
+                                 closed=(e.time, e.data["decided_by"], e.data["choice"])))
+                nxt = _NEXT.search(e.data["conditions"])
+                rows[-1]["next_review_week"] = int(nxt.group(1)) if nxt else None
+                due = int(nxt.group(1)) if nxt else None
+        if due:
+            rows.append(_row(f"OS-{agent_id}-W{due}", OBJECTIVES_REVIEW,
+                             f"Objectives sheet review: {agent_id} version {version}", owner, due))
+    return rows
+
+
+def _development_plans(wf):
+    """v1.0.1: each person's development plan review, from the plan's record and each review
+    held, in time order. A plan's review is due until a recorded review holds it."""
+    rows, open_ = [], {}
+    for d in sorted(wf.decisions.values(), key=lambda d: (d.decided_at, d.decision_id)):
+        if d.kind not in ("development_plan", "development_plan_review"):
+            continue
+        nxt = _NEXT.search(d.conditions)
+        if d.kind == "development_plan_review" and d.subject in open_:
+            due, owner = open_.pop(d.subject)
+            rows.append(_row(f"DP-{d.subject}-W{due}", PLAN_REVIEW,
+                             f"Development plan review: {d.subject}", owner, due,
+                             closed=(d.decided_at, d.decided_by, d.choice)))
+            rows[-1]["next_review_week"] = int(nxt.group(1)) if nxt else None
+        if nxt:
+            found = _OWNER.search(d.conditions)
+            open_[d.subject] = (int(nxt.group(1)), found.group(1) if found else d.decided_by)
+    for person, (due, owner) in sorted(open_.items()):
+        rows.append(_row(f"DP-{person}-W{due}", PLAN_REVIEW,
+                         f"Development plan review: {person}", owner, due))
     return rows
 
 
@@ -377,19 +474,65 @@ def carry(wf, row, week):
 # LISTING 9.2 END
 
 
+def _deferral_history(wf):
+    """v1.0.1: item id to every deferral of it, in time order: the week it was moved to, by
+    which decision, in which week. The latest sets the week it is next due; none is lost."""
+    found = {}
+    for d in sorted(wf.decisions.values(), key=lambda d: (d.decided_at, d.decision_id)):
+        for m in filter(None, map(_DEFERS.match, d.evidence)):
+            found.setdefault(m.group(1), []).append(
+                {"to_week": int(m.group(2)), "by": d.decision_id, "week": week_of(d.decided_at)})
+    return found
+
+
+def _pursuits(wf):
+    """v1.0.1: who is named to pursue an open item, and by which week (a recorded decision's
+    line 'Pursued by <person>: <item>, by Week <n>'). Naming a person defers nothing."""
+    found = {}
+    for d in sorted(wf.decisions.values(), key=lambda d: (d.decided_at, d.decision_id)):
+        for m in filter(None, map(_PURSUED.match, d.evidence)):
+            found[m.group(2)] = {"pursued_by": m.group(1), "pursue_by_week": int(m.group(3)),
+                                 "named_in": d.decision_id}
+    return found
+
+
 def obligations(wf, week, include_closed=False):
-    """Every dated obligation, with owner, due week, weeks overdue and times carried."""
-    rows = (_mandate_reviews(wf) + _incident_actions(wf) + _outcomes(wf) + _deferred(wf)
-            + _follow_ups(wf))
-    deferred = _deferrals(wf)
+    """Every dated obligation, with owner, due week, weeks overdue and times carried. From
+    v1.0.1 each row also keeps its original due week, every deferral, its age in weeks since
+    that original date and the times it has been carried since then in all."""
+    rows = (_mandate_reviews(wf) + _objectives_reviews(wf) + _development_plans(wf)
+            + _incident_actions(wf) + _outcomes(wf) + _deferred(wf) + _follow_ups(wf))
+    deferred, history, pursued = _deferrals(wf), _deferral_history(wf), _pursuits(wf)
     for row in rows:
+        row["original_due_week"] = row["due_week"]
+        row["deferrals"] = [x for x in history.get(row["id"], ())
+                            if row["open"] or x["week"] <= week_of(row["closed_at"])]
         if row["id"] in deferred and row["open"]:
             row["due_week"], row["since"] = deferred[row["id"]]
             row["deferred"] = True
         row["weeks_overdue"] = max(0, week - row["due_week"]) if row["open"] else 0
         row.update(carry(wf, row, week))
+        whole = dict(row, due_week=row["original_due_week"], since=0)
+        row["times_carried_total"] = carry(wf, whole, week)["times_carried"]
+        end = week if row["open"] else week_of(row["closed_at"])
+        row["age_weeks"] = max(0, end - row["original_due_week"])
+        if row["id"] in pursued and row["open"]:
+            row.update(pursued[row["id"]])
     rows = [r for r in rows if include_closed or r["open"]]
     return sorted(rows, key=lambda r: (not r["open"], r["due_week"], r["id"]))
+
+
+def _history(r):
+    """v1.0.1: the history an agenda line keeps for a rescheduled or pursued item."""
+    out = ""
+    if r.get("deferrals"):
+        n = len(r["deferrals"])
+        out += (f"; first due Week {r['original_due_week']}, rescheduled {n} "
+                f"{'time' if n == 1 else 'times'}, {_weeks(r['age_weeks'])} since its first "
+                f"date, carried {r['times_carried_total']} in all")
+    if r.get("pursued_by"):
+        out += f"; pursued by {r['pursued_by']} by Week {r['pursue_by_week']}"
+    return out
 
 
 # ----- The review ------------------------------------------------------------------------
@@ -463,17 +606,17 @@ def agenda_lines(agenda):
                         for a in agenda["agents"]] + [
             f"Escalated, required in any format: {r['id']} ({r['owner']}, due Week "
             f"{r['due_week']}, carried {r['times_carried']}, raised with "
-            f"{r['raise_with'] or 'nobody above the owner in the record'})"
+            f"{r['raise_with'] or 'nobody above the owner in the record'}{_history(r)})"
             for r in agenda.get("escalated", ())] + [
             f"Open until closed, in any format: {r['id']}: {r['description']} ({r['owner']}, "
-            f"due Week {r['due_week']})"
+            f"due Week {r['due_week']}{_history(r)})"
             for r in agenda.get("follow_ups", ())]
     lines += [f"Load: {x['person']} planned {x['planned']}, projected {x['projected']}, "
               f"last measured {x['last_measured']} of {x['last_measured_planned']} "
               f"({x['last_window']})" for x in agenda["load"]]
     lines += [f"{r['id']}: {r['description']} ({r['owner']}, due Week {r['due_week']}, "
               f"{_weeks(r['weeks_overdue'])} overdue, carried {r['times_carried']}"
-              f"{', escalated' if r['escalated'] else ''})" for r in agenda["dates"]]
+              f"{', escalated' if r['escalated'] else ''}{_history(r)})" for r in agenda["dates"]]
     return lines
 
 
@@ -503,6 +646,7 @@ def record_owned(wf, item, decided_by):
     It may close an obligation (with evidence) or defer one to a named week."""
     week = week_of(wf.clock.now)
     _check_owned(wf, item, week)
+    _no_absence_inference([item["choice"], item["rationale"]] + list(item.get("evidence", ())))
     follow = {r["id"] for r in _follow_ups(wf) if r["open"]}
     still = over_plan(wf, week)
     if still and follow & set(item.get("closes", ())):
@@ -673,3 +817,76 @@ def review_mandate(wf, agent_id, outcome, decided_by, rationale, evidence,
                                      stopping_rule=current.stopping_rule,
                                      review_week=next_review_week, **values)
     return d
+
+
+# ----- v1.0.1 (MAW-D98): objectives-sheet and development-plan reviews ----------------------
+
+def _no_absence_inference(lines):
+    """An absence of flags, reports or findings is recorded as an absence: a record may not
+    say that nothing needed attention unless it says that was not established."""
+    for x in lines:
+        if isinstance(x, str) and _ABSENCE.search(x) and not x.startswith(NOT_ESTABLISHED):
+            raise ValueError("No flags is not evidence that nothing needed attention: record "
+                             f"the absence and what it does not establish: {x!r}")
+
+
+def review_objectives(wf, agent_id, decided_by, rationale, evidence, next_review_week):
+    """Hold the review an objectives sheet is due for, and keep the sheet unchanged until the
+    next review week. Changing the sheet is a new version through set_objectives (Chapter 5);
+    keeping it is recorded here. A target kept is not a target met."""
+    if not isinstance(agent_id, str) or agent_id not in wf.agents:
+        raise ValueError(f"Unknown agent: {agent_id!r}")
+    sheet = wf.objectives_sheet(agent_id)
+    if sheet is None:
+        raise ValueError("No objectives sheet to review")
+    _person(wf, decided_by, "The reviewer")
+    if decided_by != wf.agents[agent_id].owner:
+        raise PermissionError("Only the accountable owner reviews the objectives sheet")
+    _text(rationale, "The rationale")
+    if isinstance(evidence, str) or not evidence:
+        raise ValueError("A review names the evidence it rests on")
+    if _week(next_review_week, "The next review week") <= week_of(wf.clock.now):
+        raise ValueError("The next review is in a later week")
+    _no_absence_inference(list(evidence))
+    return record_decision(wf, "objectives_review", agent_id,
+                           f"Keep version {sheet.version} unchanged", rationale, decided_by,
+                           [f"Objectives sheet version {sheet.version}, review Week "
+                            f"{sheet.review_week}"] + list(evidence),
+                           f"Next review Week {next_review_week}")
+
+
+def record_development_plan(wf, person, owner, description, evidence, review_week):
+    """A person's development plan as a dated obligation: its owner and its review week."""
+    _person(wf, person, "The person")
+    _person(wf, owner, "The plan's owner")
+    _text(description, "The plan")
+    if isinstance(evidence, str) or not evidence:
+        raise ValueError("A plan names the records it rests on")
+    if _week(review_week, "The review week") <= week_of(wf.clock.now):
+        raise ValueError("The review is in a later week")
+    return record_decision(wf, "development_plan", person, description,
+                           "A development plan is reviewed on its date", owner,
+                           list(evidence), f"Owner {owner}; Next review Week {review_week}")
+
+
+def review_development_plan(wf, person, decided_by, outcome, rationale, evidence,
+                            next_review_week):
+    """Hold a development plan's review. Early evidence is recorded as early evidence."""
+    _person(wf, person, "The person")
+    _person(wf, decided_by, "The reviewer")
+    due = [r for r in obligations(wf, week_of(wf.clock.now))
+           if r["kind"] == PLAN_REVIEW and r["id"].startswith(f"DP-{person}-")]
+    if not due:
+        raise ValueError(f"No development plan review is open for {person}")
+    if decided_by != due[0]["owner"]:
+        raise PermissionError("The plan's owner holds its review")
+    _text(outcome, "The outcome")
+    _text(rationale, "The rationale")
+    if isinstance(evidence, str) or not evidence:
+        raise ValueError("A review names the evidence it rests on")
+    if _week(next_review_week, "The next review week") <= week_of(wf.clock.now):
+        raise ValueError("The next review is in a later week")
+    _no_absence_inference(list(evidence))
+    return record_decision(wf, "development_plan_review", person, outcome, rationale,
+                           decided_by, list(evidence),
+                           f"Owner {decided_by}; Next review Week {next_review_week}")
