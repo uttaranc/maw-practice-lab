@@ -116,7 +116,12 @@ class Manuscripts(unittest.TestCase):
         self.assertEqual(n, 28)
 
     def test_no_chapter15_manuscript_in_part_a(self):
-        self.assertFalse(os.path.exists(os.path.join(ROOT, "manuscript", "ch15.md")))
+        # Part A guard. From Part B (MAW-D120) the Chapter 15 manuscript exists, and only
+        # together with the tests that pin its prose figures and listings to this laboratory.
+        if os.path.exists(os.path.join(ROOT, "manuscript", "ch15.md")):
+            for test in ("test_ch15_prose_figures.py", "test_listings_ch15.py",
+                         "test_docx_listings_ch15.py"):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, "tests", test)), test)
 
 
 if __name__ == "__main__":

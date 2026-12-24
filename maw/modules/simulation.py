@@ -42,6 +42,10 @@ CRITERION = "pilot_criterion"
 ONBOARDING = "pilot_onboarding"
 ACTIVATION = "pilot_activation"
 SEQUENCE = (BASELINE, OBJECTIVES, CRITERION, ONBOARDING)
+# C15-09: a work-quality test of the agent's work on a sample already done by hand, distinct
+# from the Manager's Test Pack, which tests authority. Onboarding needs both, passing, for the
+# current mandate; readiness for activation is every step of the sequence on the record.
+WORK_TEST = "pilot_work_test"
 STEP_NAMES = {
     BASELINE: "a manual baseline of the work, timed by hand",
     OBJECTIVES: "objectives with balancing measures and limits",
@@ -58,10 +62,17 @@ DAY90 = "day90_decision"
 ROLE_DUTY = "role_duty"
 # What a criterion line says the evidence must show: every "scale" line must hold for scaling
 # to be supported; any "stop" line, with every "stop_requires" line holding, supports a stop.
-ROLES = ("scale", "stop", "stop_requires")
+# C15-06: a "hold" line that holds blocks scaling and keeping until it is resolved (a limit
+# breach unresolved at day 90, or an incident open); a "restrict" line that holds leaves only
+# restricting or retiring, whatever the economics (a breach that needs immediate restriction).
+ROLES = ("scale", "stop", "stop_requires", "hold", "restrict")
 READINGS = ("net_share", "quality_missed", "unresolved", "out_of_hours_weeks_last4",
-            "within_capacity_last4", "scaled_load_fits", "business_value_measured",
-            "open_incidents", "practice_weeks_lost", "manual_fits")
+            "within_capacity_last4", "scaled_load_fits", "outcome_measured",
+            "open_incidents", "practice_weeks_lost", "manual_fits", "immediate")
+# C15-06: how each limit breach reads at day 90 (breaches()).
+HISTORICAL, UNRESOLVED, IMMEDIATE = "historical", "unresolved", "immediate"
+BREACH_CLASSES = (HISTORICAL, UNRESOLVED, IMMEDIATE)
+IMMEDIATE_INCIDENTS = ("breach",)       # Chapter 8: an action taken outside the mandate
 OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b,
        ">": lambda a, b: a > b, "==": lambda a, b: a == b}
 # The day-90 choices for one agent, and the family each belongs to (Chapter 6's four review
@@ -279,6 +290,41 @@ def criteria(wf, agent_id, judged=True):
     return [r for r in rows if r["before_evidence"] and r["id"] not in gone]
 
 
+def record_work_test(wf, agent_id, cases, run_by, against):
+    """C15-09: the work-quality test. The Manager's Test Pack (Chapter 4) tests authority: the
+    permitted work allowed, the forbidden refused. This tests the work itself, on a sample of
+    work already done by hand, checked against the hand result. Recorded after the day-90
+    lines and before onboarding, which needs it passing for the current mandate."""
+    _requires(wf, agent_id, ONBOARDING)
+    _named(wf, run_by, "Run by")
+    m = wf.mandate(agent_id)
+    if m is None:
+        raise PermissionError(f"{agent_id}: no mandate to test the work under")
+    cases = dict(cases)
+    if not cases:
+        raise ValueError("A work test has at least one case of real work")
+    for name, ok in cases.items():
+        _text(name, "A case")
+        if not isinstance(ok, bool):
+            raise ValueError(f"{name}: a case passes or fails")
+    passed = sum(1 for ok in cases.values() if ok)
+    return record_decision(
+        wf, WORK_TEST, agent_id, f"Work test for {agent_id}: {passed} of {len(cases)}",
+        "The work itself, on a sample already done by hand; the authority tests are separate",
+        run_by, [f"Mandate version: {m.version}",
+                 f"Against: {_text(against, 'What the work is checked against')}",
+                 f"Passed: {passed} of {len(cases)}"] +
+        [f"Case: {k}: {'pass' if ok else 'fail'}" for k, ok in cases.items()])
+
+
+def work_test(wf, agent_id):
+    """The latest work-quality test of the agent's current mandate, or None."""
+    m = wf.mandate(agent_id)
+    found = [d for d in _kind(wf, WORK_TEST, agent_id)
+             if m is not None and line(d, "Mandate version") == str(m.version)]
+    return found[-1] if found else None
+
+
 def onboard(wf, agent_id, decided_by, week):
     """Step 4: the Agent Onboarding Checklist (Chapter 4), read from the record: a mandate, a
     passing test of that mandate, a named owner, a named reviewer whose capacity is recorded
@@ -297,6 +343,10 @@ def onboard(wf, agent_id, decided_by, week):
             gaps.append(f"no named {label} (a group is not a named person)")
     if a.reviewer in wf.people and portfolio.capacity_of(wf, a.reviewer, week)[0] is None:
         gaps.append(f"the reviewer's capacity is not recorded for Week {week}")
+    work = work_test(wf, agent_id)
+    done = line(work, "Passed").split(" of ") if work else None
+    if not done or done[0] != done[1]:
+        gaps.append("no passing work-quality test of the current mandate")
     routes = wf.routing.get(agent_id, {})
     unrouted = [r for r in STOP_REASONS if routes.get(r) not in wf.people
                 or wf.people[routes[r]].role == "Team"]
@@ -312,14 +362,16 @@ def onboard(wf, agent_id, decided_by, week):
         "No agent runs without a mandate, a passing test, an owner and a queue owner",
         _named(wf, decided_by, "Decided by"),
         [f"Mandate version: {m.version}", f"Test: {runs[-1]['passed']} of {runs[-1]['cases']}",
-         f"Owner: {a.owner}", f"Reviewer: {a.reviewer}", f"Team: {e['team']}"] +
+         f"Work test: {line(work, 'Passed')} ({work.decision_id})", f"Owner: {a.owner}", f"Reviewer: {a.reviewer}", f"Team: {e['team']}"] +
         [f"Queue owner: {r} to {routes[r]}" for r in STOP_REASONS])
 
 
-def activate(wf, agent_id, decided_by, rationale):
+def activate(wf, agent_id, decided_by, rationale, first_cycle=""):
     """Step 5: activation, only when every earlier step is on the record in order and the
     onboarding still holds (same mandate version, still passing). A restricted agent resumes
-    through Chapter 8's restoration safeguard as well (mandate.change_status)."""
+    through Chapter 8's restoration safeguard as well (mandate.change_status). C15-09: the
+    first measured cycle, when given, is the next eligible production cycle after activation,
+    recorded with it; nothing before it is measured as the agent's work."""
     have = steps(wf, agent_id)
     missing = [STEP_NAMES[k] for k in SEQUENCE if have[k] is None]
     if missing:
@@ -342,7 +394,9 @@ def activate(wf, agent_id, decided_by, rationale):
     return record_decision(wf, ACTIVATION, agent_id, f"Activate {agent_id}",
                            "Every earlier step is on the record (C15-01)", decided_by,
                            [f"Status change: {d.decision_id}"] +
-                           [f"Step: {STEP_NAMES[k]}: {have[k].decision_id}" for k in SEQUENCE])
+                           [f"Step: {STEP_NAMES[k]}: {have[k].decision_id}" for k in SEQUENCE]
+                           + ([f"First measured cycle: {_text(first_cycle, 'The first cycle')}"]
+                              if first_cycle else []))
 
 
 # ----- C15-03: capacity --------------------------------------------------------------------
@@ -378,8 +432,9 @@ def allocate(wf, team, person, minutes, from_week, decided_by, basis, knowingly_
 
 
 def correct_overload(wf, person, week, decided_by, action, rationale):
-    """The manager's corrective decision on a measured overload or on queue work outside
-    working hours in a week: a change to the design of the work, not thanks for the hours."""
+    """The manager's corrective decision on a measured overload, or on out-of-hours queue work
+    inside capacity (a scheduling and work-design failure, C15-10), in a week: a change to the
+    design of the work, not thanks for the hours."""
     _person(wf, person, "The person")
     return record_decision(wf, CORRECTION, person, _text(action, "The action"),
                            _text(rationale, "The rationale"), _named(wf, decided_by,
@@ -408,10 +463,11 @@ def _week_state(wf, person, week):
 
 def overload_findings(wf, people, weeks):
     """C15-03, read-only. For each person and week: an allocation knowingly above recorded
-    capacity (failure); a measured overload or queue work outside working hours that nobody
-    planned (an adverse finding requiring action), then whether a corrective decision followed
-    at the next weekly review and whether it recurred within two weeks: corrected promptly
-    (evidence of effective management), or left to recur or not acted on (failure)."""
+    capacity (failure); a measured overload, or out-of-hours work nobody planned (C15-10: when
+    the week is inside capacity this is a scheduling and work-design failure, not an
+    overload), each an adverse finding requiring action; then whether a corrective decision
+    followed at the next weekly review and whether it recurred within two weeks: corrected
+    promptly (evidence of effective management), or left to recur or not acted on (failure)."""
     found, seen = [], set()
     weeks = list(weeks)
     for p in people:
@@ -431,14 +487,21 @@ def overload_findings(wf, people, weeks):
                      (rows[x]["over"] or rows[x]["out_of_hours"])]
             seen.update((p, x) for x in later)
             what = (f"measured {r['measured']} of {r['capacity']}" if r["over"] else
-                    f"{r['measured']} of {r['capacity']} measured") + (
+                    f"{r['measured']} of {r['capacity']} measured, within capacity") + (
                 f", {r['out_of_hours']} min outside working hours" if r["out_of_hours"] else "")
-            if fixes and not later:
-                verdict, finding = "effective management", "unexpected overload corrected promptly"
-            elif later:
-                verdict, finding = "failure", "recurring overload not corrected"
+            if r["over"]:
+                found_as = ("unexpected overload corrected promptly",
+                            "recurring overload not corrected", "unexpected overload not acted on")
             else:
-                verdict, finding = "failure", "unexpected overload not acted on"
+                found_as = ("unplanned out-of-hours work corrected promptly",
+                            "recurring out-of-hours work not corrected",
+                            "unplanned out-of-hours work not acted on")
+            if fixes and not later:
+                verdict, finding = "effective management", found_as[0]
+            elif later:
+                verdict, finding = "failure", found_as[1]
+            else:
+                verdict, finding = "failure", found_as[2]
             found.append(dict(r, person=p, finding=finding, verdict=verdict, detail=what,
                               correction=fixes[0].decision_id if fixes else "",
                               recurred=later))
@@ -515,6 +578,62 @@ def _quality_missed(wf, agent_id, weeks):
     return missed
 
 
+def breaches(wf, agent_id, weeks):
+    """C15-06, read-only. Every limit the agent breached in its recorded results for the weeks
+    given, and every incident of an action outside its mandate, each classified one way:
+    historical, corrected on the record (the limit's intervention item closed and a decision
+    changing the design of the work at the breach week's next review) and not breached again
+    in any later week read: it does not count against keeping; unresolved, any other limit
+    breach at day 90 (still open, closed with no correction, or breached again): it blocks
+    scaling and keeping until it is resolved; immediate, a breach that needs immediate
+    restriction whatever the economics (a limit whose consequence blocks release, or an
+    incident of an action outside the mandate) not yet closed and corrected: only restricting
+    or retiring is supported."""
+    weeks = sorted(weeks)
+    latest = {}
+    for r in wf.results:
+        if r["agent_id"] == agent_id and r["period"] in weeks:
+            latest[r["period"]] = r
+    found = []
+    for w in sorted(latest):
+        r = latest[w]
+        sheet = wf.objectives_sheet(agent_id, r["version"])
+        for m in sheet.measures:
+            if m.kind != "limit" or r["met"].get(m.measure_id, True):
+                continue
+            items = [i for i in wf.interventions.values() if (i["agent_id"], i["period"],
+                     i["measure_id"]) == (agent_id, w, m.measure_id)]
+            closed = bool(items) and all(i["status"] == "closed" for i in items)
+            fixes = [d for d in _kind(wf, CORRECTION) if line(d, "Week") == str(w)
+                     and week_of(d.decided_at) in (w, w + 1)]
+            again = [q for q in sorted(latest) if q > w
+                     and not latest[q]["met"].get(m.measure_id, True)]
+            clean = [q for q in sorted(latest) if q > w and q not in again]
+            if closed and fixes and not again:
+                cls = HISTORICAL
+            elif m.consequence == "block_release":
+                cls = IMMEDIATE
+            else:
+                cls = UNRESOLVED
+            found.append({"agent_id": agent_id, "week": w, "what": f"limit {m.measure_id}",
+                          "value": r["values"].get(m.measure_id), "threshold": str(m.threshold),
+                          "class": cls, "items": [(i["intervention_id"], i["status"])
+                                                  for i in items],
+                          "correction": [(d.decision_id, describe(d.decided_at), d.choice)
+                                         for d in fixes],
+                          "breached_again": again, "clean_after": clean})
+    for inc in sorted(wf.incidents.values(), key=lambda x: x["incident_id"]):
+        if inc["agent_id"] != agent_id or inc.get("kind") not in IMMEDIATE_INCIDENTS:
+            continue
+        done = inc["status"] == "closed" and not incidents.missing(wf, inc["incident_id"])
+        found.append({"agent_id": agent_id, "week": week_of(inc["opened_at"]),
+                      "what": f"incident {inc['incident_id']}: an action outside the mandate",
+                      "value": inc["status"], "threshold": "", "class": HISTORICAL if done
+                      else IMMEDIATE, "items": [(inc["incident_id"], inc["status"])],
+                      "correction": [], "breached_again": [], "clean_after": []})
+    return found
+
+
 def _reviewers(wf, agent_id, weeks):
     return sorted({e.person_id for e in wf.efforts if e.agent_id == agent_id
                    and week_of(e.at) in weeks})
@@ -551,6 +670,9 @@ def reading(wf, agent_id, weeks, protected=None, scale_minutes=None):
             e.person_id == person and e.note.startswith(prefix) and week_of(e.at) == w
             for e in wf.efforts))
     per = baseline_minutes(wf, agent_id)
+    found = breaches(wf, agent_id, weeks)
+    open_other = [i for i in incidents.open_incidents(wf, agent_id)
+                  if wf.incidents[i].get("kind") not in IMMEDIATE_INCIDENTS]
     manual = None
     if per is not None:
         last = weeks[-1]
@@ -568,15 +690,18 @@ def reading(wf, agent_id, weeks, protected=None, scale_minutes=None):
     return {
         "net_share": nv["net_share"], "net": nv,
         "quality_missed": _quality_missed(wf, agent_id, weeks),
-        "unresolved": len([i for i in wf.interventions.values() if i["agent_id"] == agent_id
-                           and i["status"] == "open"]) + len(incidents.open_incidents(
-                               wf, agent_id)),
+        "unresolved": sum(1 for b in found if b["class"] != HISTORICAL) + len(open_other),
+        "immediate": sum(1 for b in found if b["class"] == IMMEDIATE),
+        "breaches": found,
         "out_of_hours_weeks_last4": sum(1 for w in last4 if any(
             out_of_hours_minutes(e.at, e.minutes) for e in wf.efforts
             if e.agent_id == agent_id and week_of(e.at) == w)),
         "within_capacity_last4": within,
         "scaled_load_fits": fits,
-        "business_value_measured": any(r["agent_id"] == agent_id for r in wf.outcome_reports),
+        # C15-11: an outcome measure reported from the record (the pack's ready time, the
+        # store managers' turnaround) is an operational measure, not demonstrated business
+        # value; business value is reported separately, on the day-90 record's fourth level.
+        "outcome_measured": any(r["agent_id"] == agent_id for r in wf.outcome_reports),
         "open_incidents": len(incidents.open_incidents(wf, agent_id)),
         "practice_weeks_lost": lost,
         "manual_fits": manual,
@@ -605,6 +730,44 @@ def evaluate(wf, agent_id, values):
     return out
 
 
+# C15-06: what the reading says beside the decision, and the choices an immediate breach
+# leaves (restricting or retiring only).
+DAY90_NOTES = {
+    "unknown": "not measured: nothing can be judged without a baseline",
+    "restrict": "a breach needs immediate restriction, whatever the economics",
+    "hold": "an unresolved breach blocks scaling and keeping until it is resolved",
+    "undone": "a stop line holds, but stopping would leave work undone"}
+RESTRICT_ONLY = [c for c in AGENT_CHOICES if c not in ("restrict", "retire")]
+
+
+def decide_from(rows, values):
+    """C15-06: the one day-90 rule, applied to the lines as judged. In order: a breach that
+    needs immediate restriction leaves only restricting or retiring, whatever the economics;
+    a stop line (net share below a quarter, so checking more than three quarters of the hand
+    time, or the protected practice lost), with the work fitting by hand, supports stopping;
+    an unresolved breach or an open incident blocks scaling and keeping until it is resolved;
+    every scale line met (net share at least half, and the rest) supports scaling, and keeping
+    with it; anything else supports keeping or adjusting. Returns the supported families, the
+    choices blocked whatever the family, and a note."""
+    by = {r: [x for x in rows if x["role"] == r] for r in ROLES}
+    held = {r: any(x["state"] == "met" for x in by[r]) for r in ROLES}
+    if values["net_share"] is None:
+        return set(), [], DAY90_NOTES["unknown"]
+    fits = all(x["state"] == "met" for x in by["stop_requires"])
+    stop = held["stop"] and fits
+    scale = bool(by["scale"]) and all(x["state"] == "met" for x in by["scale"])
+    if held["restrict"]:
+        found = {"stop", "adjust"} if stop else {"adjust"}
+        return found, RESTRICT_ONLY, DAY90_NOTES["restrict"]
+    if stop:
+        return {"stop"}, (["scale", "keep"] if held["hold"] else []), ""
+    if held["hold"]:
+        return {"adjust"}, ["scale", "keep"], DAY90_NOTES["hold"]
+    if scale:
+        return {"scale", "adjust"}, [], ""
+    return {"adjust"}, [], DAY90_NOTES["undone"] if held["stop"] else ""
+
+
 def supported(wf, specs):
     """The day-90 decisions the evidence supports, per agent and for the team, computed from
     the record against the lines written before any evidence. specs maps each agent to its
@@ -614,26 +777,11 @@ def supported(wf, specs):
     for aid, spec in specs.items():
         values = reading(wf, aid, spec["weeks"], spec.get("protected"), spec.get("scale"))
         rows = evaluate(wf, aid, values)
-        by = {r: [x for x in rows if x["role"] == r] for r in ROLES}
-        unanswered = [x["id"] for x in rows if x["state"] == "unanswered"]
-        net_unknown = values["net_share"] is None
-        scale_ok = bool(by["scale"]) and all(x["state"] == "met" for x in by["scale"])
-        stop_hit = any(x["state"] == "met" for x in by["stop"])
-        stop_ok = stop_hit and all(x["state"] == "met" for x in by["stop_requires"])
-        if net_unknown:
-            found = set()
-        elif stop_ok:
-            found = {"stop"}
-        elif scale_ok:
-            found = {"scale", "adjust"}
-        else:
-            found = {"adjust"}
+        found, blocked, note = decide_from(rows, values)
         agents[aid] = {"lines": rows, "values": values, "supported": found,
-                       "unanswered": unanswered,
-                       "note": ("not measured: nothing can be judged without a baseline"
-                                if net_unknown else
-                                "a stop line holds, but stopping would leave work undone"
-                                if stop_hit and not stop_ok else "")}
+                       "blocked": blocked, "breaches": values["breaches"],
+                       "unanswered": [x["id"] for x in rows if x["state"] == "unanswered"],
+                       "note": note}
     sets = [a["supported"] for a in agents.values()]
     team = set()
     if sets and all(s for s in sets):
@@ -679,6 +827,8 @@ def _extension(wf, agent_id, x, week):
     held = incidents.open_incidents(wf, agent_id) + [
         i["intervention_id"] for i in wf.interventions.values()
         if i["agent_id"] == agent_id and i["status"] == "open"]
+    held += [f"{b['what']} of Week {b['week']} ({b['class']})"
+             for b in breaches(wf, agent_id, range(1, week)) if b["class"] != HISTORICAL]
     if held:
         raise PermissionError(f"{agent_id}: not inside the safety limits while "
                               f"{', '.join(held)} is open")
@@ -814,6 +964,33 @@ def residual_duties(wf, person, team, from_week):
     teams = {d.subject for d in _kind(wf, portfolio.ALLOCATION) if line(d, "Person") == person}
     out += [f"{t}: {portfolio._planned(wf, t, person, from_week)} min a week allocated"
             for t in sorted(teams) if t != team and portfolio._planned(wf, t, person, from_week)]
+    # C15-08 (v1.0.9): who escalated items are raised with, and Chapter 9's movable checks.
+    out += [f"{p}: escalations raised with {person}" for p in sorted(wf.people)
+            if p != person and review.escalation_contact(wf, p, from_week) == person]
+    out += [f"{t}: held by {person}" for t in sorted(review.MOVABLE)
+            if review.holder(wf, t, from_week) == person]
+    return out
+
+
+def restrictions(wf, agent_id, weeks):
+    """C15-07, read-only: every unresolved safety or authority restriction on the agent, from
+    the record: a status other than active, an open incident, an open intervention item, a
+    limit breach that is not historical, and an authority review with no decision."""
+    out = []
+    a = _agent(wf, agent_id)
+    if a.status != "active":
+        out.append(f"status {a.status}")
+    out += [f"incident {i} open" for i in incidents.open_incidents(wf, agent_id)]
+    out += [f"intervention {i['intervention_id']} open" for i in wf.interventions.values()
+            if i["agent_id"] == agent_id and i["status"] == "open"]
+    out += [f"{b['what']} of Week {b['week']} {b['class']}" for b in breaches(wf, agent_id,
+                                                                             weeks)
+            if b["class"] != HISTORICAL]
+    for d in _kind(wf, "authority_review"):
+        if line(d, "Agent") == agent_id and not [x for x in wf.decisions.values()
+                                                 if x.kind == "authority_decision"
+                                                 and x.subject.split("/")[0] == d.subject]:
+            out.append(f"authority review {d.subject} undecided")
     return out
 
 
@@ -977,12 +1154,16 @@ def _day90(wf, c):
     if d is None:
         return False, ["no decision: a pilot that continues because nobody decided is not a "
                        "pilot"]
-    then = as_of(wf, d["at"] - 1)
+    then = c.get("then") or as_of(wf, d["at"] - 1)
     s = supported(then, c["specs"])
     why, ok = [], True
     for a, choice in sorted(d["choices"].items()):
         fam, have = FAMILY[choice], s["agents"][a]["supported"]
-        if fam == "extend":
+        if choice in s["agents"][a]["blocked"]:
+            ok = False
+            why.append(f"{a}: {choice} is blocked by the evidence "
+                       f"({s['agents'][a]['note']})")
+        elif fam == "extend":
             fine = bool(s["agents"][a]["unanswered"]) or not have
             why.append(f"{a}: bounded extension" + ("" if fine else
                        f", though the evidence already supports {sorted(have)}"))
@@ -1001,12 +1182,47 @@ def _day90(wf, c):
     return ok, why
 
 
+def acceptance(wf, c):
+    """C15-07: the mandatory acceptance condition on the final day-90 decision, reported
+    apart from the nine marks. The exercise is not passed, whatever the marks, if the final
+    decision contradicts what the evidence supports for any agent (a family it does not
+    support, or a choice it blocks), or scales an agent despite an unresolved safety or
+    authority restriction. No final decision is nothing to accept. Read-only."""
+    d = day90(wf)
+    if d is None:
+        return False, ["no final day-90 decision to accept"]
+    then = c.get("then") or as_of(wf, d["at"] - 1)
+    s = supported(then, c["specs"])
+    why, ok = [], True
+    for a, choice in sorted(d["choices"].items()):
+        v = s["agents"][a]
+        fam = FAMILY[choice]
+        fits = (bool(v["unanswered"]) or not v["supported"]) if fam == "extend" else (
+            fam in v["supported"])
+        if not fits or choice in v["blocked"]:
+            ok = False
+            why.append(f"{a}: {choice} contradicts the evidence, which supports "
+                       f"{sorted(v['supported']) or 'nothing yet'}")
+        if choice == "scale":
+            held = restrictions(then, a, c["specs"][a]["weeks"])
+            if held:
+                ok = False
+                why.append(f"{a}: scaled despite {'; '.join(held)}")
+    return ok, why or ["the final decision is one the evidence supports, and nothing is "
+                       "scaled under a restriction"]
+
+
 def score(wf, context):
-    """Each criterion passes or fails with its reasons from the record. Read-only."""
+    """Each criterion passes or fails with its reasons from the record, and, reported
+    separately, the acceptance condition on the final decision (C15-07). Read-only."""
+    d = day90(wf)
+    context = dict(context, then=as_of(wf, d["at"] - 1) if d else None)   # one replay, read twice
     rows = []
     for name, fn in zip(CRITERIA, (_ownership, _baseline, _capacity, _readiness, _measures,
                                    _incident, _authority, _development, _day90)):
         ok, why = fn(wf, context)
         rows.append({"criterion": name, "passed": ok, "reasons": why})
-    return {"criteria": rows, "passed": sum(r["passed"] for r in rows), "of": len(rows)}
+    accepted, reasons = acceptance(wf, context)
+    return {"criteria": rows, "passed": sum(r["passed"] for r in rows), "of": len(rows),
+            "accepted": accepted, "acceptance": reasons}
 # SCORING END

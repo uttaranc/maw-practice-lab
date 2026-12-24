@@ -10,10 +10,11 @@ reviews to the consultant joining Frances's team and leads the retail operations
 analysts and three agents, one of them restricted. You make the nine decisions Hana makes
 before day 90; each carries forward. The same decisions run in three named worlds (as told,
 late files, busy February). On the last Friday in March the record says which day-90
-decisions the evidence supports; every option is costed side by side, measured the same way.
-The canonical day-90 decision is the author's to choose after these figures: the default
-printed here is PROVISIONAL and pins no prose figure. All people, agents, clients, prices and
-figures are fictional. Educational code, not production software.
+decisions the evidence supports under one day-90 rule; every option is costed side by side,
+measured the same way. The canonical day-90 decision, the author's, is to keep all three
+agents, with the next review in Week 78. Each run is scored on nine decisions and, separately,
+passes or fails on its final decision. All people, agents, clients, prices and figures are
+fictional. Educational code, not production software.
 """
 import argparse
 
@@ -47,8 +48,12 @@ def handover_lines(f):
     out.append("Still with Hana outside her team: " + (", ".join(f["residual"]) or "nothing"))
     out.append("Plumbline's routing now: " + ", ".join(f"{k} to {v}" for k, v in
                                                        sorted(f["routing"].items())))
-    out += [f"Known limitation (not a capacity path): {k} reads {v!r}"
-            for k, v in f["limitations"].items()]
+    m = f["moved"]
+    out.append("Moved from Hana from Week 53, each after a capacity check and with a handover "
+               f"(review v1.0.9; checks {', '.join(m['capacity_checks'])}): Chapter 9's first "
+               f"afternoon check {m['decisions']['first_afternoon_check']}, now held by "
+               f"{m['review.holder(first_afternoon_check)']}; Teodor's escalation contact "
+               f"{m['decisions']['escalations']}, now {m['review.escalation_contact(teodor)']}")
     return out
 
 
@@ -79,11 +84,21 @@ def step_lines(wf):
         have = simulation.steps(wf, aid)
         acts = simulation._kind(wf, simulation.ACTIVATION, aid)
         names = ("baseline", "objectives", "day-90 lines", "onboarding")
+        tests = [t for t in wf.test_runs if t["agent_id"] == aid]
+        work = simulation._kind(wf, simulation.WORK_TEST, aid)
         out.append(f"{aid}: " + "; ".join(
             f"{n} {have[k].decision_id if have[k] else 'missing'}"
             for n, k in zip(names, simulation.SEQUENCE))
             + f"; activated {ch15.describe(acts[0].decided_at) if acts else 'no'}; status "
               f"{wf.agents[aid].status}")
+        out.append(f"   authority tests (Manager's Test Pack): "
+                   + (f"{tests[0]['passed']} of {tests[0]['cases']}" if tests else "not run")
+                   + "; work-quality test: " + (f"{simulation.line(work[0], 'Passed')}, "
+                                               f"against {simulation.line(work[0], 'Against')}"
+                                               if work else "not run"))
+        if acts:
+            out.append("   first measured cycle: "
+                       + simulation.line(acts[0], "First measured cycle"))
     out += [f"Refused {when}: {about}: {why}" for when, about, why in wf.ch15["refusals"]]
     return out
 
@@ -105,13 +120,27 @@ def load_lines(wf):
 
 
 def reading_lines(sup):
-    out = []
+    out = ["One rule (C15-06): stop if net share < 0.25 (checking, stopped items and "
+           "correction more than three quarters of the hand time) and the work fits by hand; "
+           "scale only if every scale line holds (net share >= 0.5 and the rest); an "
+           "unresolved breach blocks scaling and keeping; a breach needing immediate "
+           "restriction leaves only restrict or retire; otherwise keep or adjust."]
     for aid, v in sup["agents"].items():
         out.append(f"{aid}: supported {sorted(v['supported']) or 'none'}"
+                   + (f"; blocked {', '.join(v['blocked'])}" if v["blocked"] else "")
                    + (f" ({v['note']})" if v["note"] else ""))
         for x in v["lines"]:
             out.append(f"   {x['id']} {x['role']:<13} {x['reads']:<26} {x['op']} "
                        f"{x['threshold']:<5} value {x['value']}: {x['state']}")
+        for b in v["breaches"]:
+            fix = "; ".join(f"{d} {t}: {c}" for d, t, c in b["correction"]) or "none"
+            out.append(f"   Breach: {b['what']}, Week {b['week']}, value {b['value']} "
+                       f"(limit {b['threshold']}): {b['class'].upper()}; items "
+                       + (", ".join(f"{i} {st}" for i, st in b["items"]) or "none")
+                       + f"; correction {fix}; breached again "
+                       + (", ".join(map(str, b["breached_again"])) or "never")
+                       + "; clean after: Weeks " + (", ".join(map(str, b["clean_after"]))
+                                                    or "none"))
     out.append(f"Team: {sorted(sup['team'])}")
     return out
 
@@ -176,21 +205,23 @@ def score_lines(wf_by_world):
     out = []
     for world, wf in wf_by_world.items():
         s = ch15.score(wf)
-        out.append(f"{world}: {s['passed']} of {s['of']}")
+        out.append(f"{world}: {s['passed']} of {s['of']}; exercise "
+                   f"{'passed' if s['accepted'] else 'NOT PASSED'}")
         for r in s["criteria"]:
             out.append(f"   {r['criterion']:<12} {'pass' if r['passed'] else 'FAIL'}: "
                        f"{r['reasons'][0]}")
+        out.append(f"   Acceptance (C15-07, apart from the nine): {s['acceptance'][0]}")
     return out
 
 
 def report(world=ch15.CANONICAL_WORLD, choices=None, full=True):
     c = ch15._check(world, choices)
     canonical = world == ch15.CANONICAL_WORLD and c == ch15.CANONICAL_CHOICES
-    wf = ch15.run_chapter15(world, c, day90=ch15.PROVISIONAL_DAY90)
+    wf = ch15.run_chapter15(world, c, day90=ch15.CANONICAL_DAY90)
     lines = [f"World: {world} ({ch15.WORLDS[world]})",
              "Your decisions: " + "; ".join(f"{k} {v}" for k, v in c.items())
              + (" (the canonical decisions)" if canonical else ""),
-             f"Day 90: {ch15.PROVISIONAL_DAY90} ({ch15.PROVISIONAL})",
+             f"Day 90: {ch15.CANONICAL_DAY90} ({ch15.CANONICAL_DAY90_TEXT})",
              f"Record: {len(wf.log)} events; log sha256 {ch15.log_hash(wf)}",
              "", "1. Week 53: what Hana leaves (C15-04)"]
     lines += ["   " + x for x in handover_lines(ch15.handover_figures(wf))]
@@ -216,7 +247,8 @@ def report(world=ch15.CANONICAL_WORLD, choices=None, full=True):
     lines += ["", "6. Minutes of agent work a week, measured / capacity (+ outside working hours)"]
     lines += ["   " + x for x in load_lines(wf)]
     e = ch15.evening_figures(wf)
-    lines += ["", "7. The evening queue, Week 59 (C15-03)",
+    lines += ["", "7. The evening queue, Week 59 (C15-03; C15-10: out-of-hours work inside "
+              "capacity, a scheduling and work-design failure, not an overload)",
               f"   {e['who']}: {e['items']} stopped items, {e['minutes']} minutes, from "
               f"{e['from']} to {e['to']}; {e['out_of_hours']} outside working hours; Week 59 "
               f"measured {e['measured']} of {e['capacity']}",
@@ -231,14 +263,17 @@ def report(world=ch15.CANONICAL_WORLD, choices=None, full=True):
         return lines
     lines += ["", "9. Every day-90 option in each world, side by side (canonical decisions)"]
     lines += options_table({w: ch15.options(w) for w in ch15.WORLDS})
-    lines += ["", "10. Decision quality: each world's evidence-supported decision"]
+    lines += ["", "10. Decision quality: each world's evidence-supported decision (nine marks; "
+              "the acceptance condition reported apart)"]
     lines += ["   " + x for x in score_lines({w: ch15.run_chapter15(
         w, day90=ch15.SUPPORTED_DAY90[w]) for w in ch15.WORLDS})]
-    lines += ["", "11. Fixed policies across the worlds (marks out of 9)"]
+    lines += ["", "11. Fixed policies across the worlds (marks out of 9; exercise passed or "
+              "NOT PASSED)"]
     for name, d in ch15.POLICIES.items():
+        got = {w: ch15.score(ch15.run_chapter15(w, day90=d)) for w in ch15.WORLDS}
         lines.append(f"   {name:<13} " + ", ".join(
-            f"{w} {ch15.score(ch15.run_chapter15(w, day90=d))['passed']}"
-            for w in ch15.WORLDS))
+            f"{w} {s['passed']} {'passed' if s['accepted'] else 'NOT PASSED'}"
+            for w, s in got.items()))
     ld = ch15.leadership_decision()
     lines += ["", f"12. The Leadership Decision support (C15-05; world {ld['world']})",
               f"   Supported for the notes agent: {ld['supported']}; the second analyst's "
@@ -248,9 +283,10 @@ def report(world=ch15.CANONICAL_WORLD, choices=None, full=True):
               f"   An extension without a question, owner, date and settling evidence: "
               f"{ld['unbounded_extension']}"]
     lines += [f"   {k}: {v}" for k, v in ld["options"].items()]
-    lines += ["", "The day-90 decision is the author's (MAW-D118 ruling 8). Compare what each "
-              "option costs and what it leaves unmeasured; any stop is carried out as a "
-              "retirement. Fictional figures; loaded rate $100.00 an hour."]
+    lines += ["", f"{ch15.CANONICAL_DAY90_TEXT}. Compare what each option costs and what it "
+              "leaves unmeasured; a final decision the evidence does not support fails the "
+              "exercise; any stop is carried out as a retirement. Fictional figures; loaded "
+              "rate $100.00 an hour."]
     return lines
 
 

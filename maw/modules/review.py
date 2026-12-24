@@ -528,6 +528,8 @@ def obligations(wf, week, include_closed=False):
             row["deferred"] = True
         row["weeks_overdue"] = max(0, week - row["due_week"]) if row["open"] else 0
         row.update(carry(wf, row, week))
+        if row["raise_with"]:               # v1.0.9: a recorded move of the contact applies
+            row["raise_with"] = escalation_contact(wf, row["owner"], week)
         whole = dict(row, due_week=row["original_due_week"], since=0)
         row["times_carried_total"] = carry(wf, whole, week)["times_carried"]
         end = week if row["open"] else week_of(row["closed_at"])
@@ -727,6 +729,11 @@ def holder(wf, task, week=None):
             continue
         if week is None or in_effect(d, week):
             found = [m.group(1) for m in map(_DELTA.match, d.evidence) if m and "+" in m.group(2)][0]
+    for d in sorted(wf.decisions.values(), key=lambda d: d.decision_id):
+        # v1.0.9: a recorded handover of the task on its holder's role change applies.
+        if (d.kind == TASK_HANDOVER and d.subject == task and _line(d, "From") == found
+                and (week is None or in_effect(d, week))):
+            found = _line(d, "To")
     return found
 
 
@@ -956,3 +963,73 @@ def plan_line(wf, person, week):
     return int(value), (f"the new role: recorded by {d.decided_by} ({d.decision_id}) from "
                         f"Week {_from_week(d)}, on the new team's plan (role change "
                         f"{changed.decision_id})")
+
+
+# ----- v1.0.9 (C15-08): what a role change leaves outside capacity paths ------------------
+# A person's escalation contact (MANAGER) and a movable task they hold (holder) move only by a
+# recorded decision of their own, made while the holder's recorded role change is in effect,
+# naming the receiver and the handover. The rule is in force only once such a decision is on
+# the record (the v1.0.6 to v1.0.8 pattern): before it, MANAGER, the Week 26 holder and every
+# allocation read exactly as before. No minutes move here; capacity is checked by the caller.
+ESCALATION_CONTACT = "escalation_contact"
+TASK_HANDOVER = "task_handover"
+
+
+def _line(decision, key):
+    found = [x[len(key) + 2:] for x in decision.evidence if x.startswith(f"{key}: ")]
+    return found[0] if found else None
+
+
+def escalation_contact(wf, person, week):
+    """Who the person's escalated items are raised with in the week: the latest recorded move
+    in effect, or MANAGER as before."""
+    found = [d for d in sorted(wf.decisions.values(), key=lambda d: d.decision_id)
+             if d.kind == ESCALATION_CONTACT and d.subject == person and in_effect(d, week)]
+    return _line(found[-1], "To") if found else MANAGER.get(person, "")
+
+
+def _moved_on_role_change(wf, holder_now, to_person, from_week, rationale, handover):
+    _person(wf, holder_now, "The holder")
+    _person(wf, to_person, "The receiver")
+    if role_change(wf, holder_now, _week(from_week, "The first week")) is None:
+        raise PermissionError(f"{holder_now} has no recorded role change in effect in Week "
+                              f"{from_week}: nothing moves on a role change that is not recorded")
+    if to_person == holder_now:
+        raise ValueError("A duty left behind is given to someone else")
+    _text(rationale, "The rationale")
+    return _text(handover, "The handover")
+
+
+def move_escalation_contact(wf, person, to_person, from_week, decided_by, rationale, handover,
+                            evidence=()):
+    """Move the person's escalation contact from a holder who has changed role."""
+    _person(wf, person, "The person")
+    _person(wf, decided_by, "Decided by")
+    current = escalation_contact(wf, person, from_week)
+    if not current:
+        raise ValueError(f"{person} has no escalation contact to move")
+    handover = _moved_on_role_change(wf, current, to_person, from_week, rationale, handover)
+    if to_person == person:
+        raise ValueError("Escalations are raised with someone other than the person")
+    return record_decision(wf, ESCALATION_CONTACT, person,
+                           f"Escalations for {person}: {current} to {to_person}", rationale,
+                           decided_by, [f"From: {current}", f"To: {to_person}",
+                                        f"From Week {from_week}", f"Handover: {handover}"]
+                           + list(evidence))
+
+
+def hand_over_task(wf, task, to_person, from_week, decided_by, rationale, handover,
+                   evidence=()):
+    """Hand a movable task over from a holder who has changed role, by the agent's owner."""
+    if task not in MOVABLE:
+        raise ValueError(f"Not a task that can be moved: {task!r}")
+    spec = MOVABLE[task]
+    if decided_by != wf.agents[spec["agent"]].owner:
+        raise PermissionError("Only the agent's accountable owner moves its work between people")
+    current = holder(wf, task, from_week)
+    handover = _moved_on_role_change(wf, current, to_person, from_week, rationale, handover)
+    return record_decision(wf, TASK_HANDOVER, task,
+                           f"{spec['description']}: {current} to {to_person}", rationale,
+                           decided_by, [f"From: {current}", f"To: {to_person}",
+                                        f"From Week {from_week}", f"Handover: {handover}"]
+                           + list(evidence))

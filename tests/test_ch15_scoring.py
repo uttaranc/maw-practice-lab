@@ -40,7 +40,7 @@ class NoAdoptionBias(unittest.TestCase):
 
     def test_keeping_all_three_is_full_marks_where_the_evidence_supports_it(self):
         # C15-02: no predetermined retirement; the outcome follows the evidence.
-        self.assertEqual(ch15.score(ch15.cached_run(day90=ch15.PROVISIONAL_DAY90))["passed"], 9)
+        self.assertEqual(ch15.score(ch15.cached_run(day90=ch15.CANONICAL_DAY90))["passed"], 9)
 
     def test_fixed_policies_fall_short(self):
         for name in ("always_scale", "always_stop"):
@@ -123,10 +123,11 @@ class CapacityScoring(unittest.TestCase):
         self.assertIn("Capacity", failed(wf))
         self.assertTrue(any("knowingly approved" in x for x in reasons(wf, "Capacity")))
 
-    def test_ignoring_a_recurring_overload_fails(self):
+    def test_ignoring_recurring_out_of_hours_work_fails(self):
+        # C15-10: inside capacity this is out-of-hours work, not an overload; still a failure.
         wf = ch15.cached_run(choices={"evening_queue": "thank_and_leave"})
         self.assertIn("Capacity", failed(wf))
-        self.assertTrue(any("recurring overload not corrected" in x
+        self.assertTrue(any("recurring out-of-hours work not corrected" in x
                             for x in reasons(wf, "Capacity")))
 
     def test_with_her_old_480_the_knowing_overload_would_be_hidden(self):

@@ -1,0 +1,98 @@
+CHAPTER 15 LOCK RECORD
+Managing the Agentic Workforce, Chapter 15 "Your First 90 Days as an Agentic Manager", v1.0 (Part IV)
+Locked December 24, 2026, on the author's final acceptance review of v0.2 (MAW-D126, 9.5/10, conditional acceptance): narrative, architecture and the 90-Day Plan accepted; no further structural development. One clarification, C15-13, applied and locked here. No further review cycle: the clarification does not change the laboratory's conclusions. No structural rewrite, no research cycle, no new framework. All people, organizations, agents, prices and figures in the Kellbrook story are fictional.
+
+Accepted rulings (MAW-D117 to MAW-D126):
+  MAW-D117: Blueprint v0.1 issued (artifacts/MAW_Ch15_Blueprint_v0.1.md and .docx); starting state read from the canonical Chapter 14 run.
+  MAW-D118: Blueprint review, 9.6/10; architecture approved; central message "A pilot succeeds when it ends in a decision the evidence supports. Scaling, adjusting and stopping can each be that decision."; January numbering convention A, Weeks 53 to 65, no calendar year; Hana leads the retail operations team; Harrowmere handover approved; fixed list of unnamed roles; Frances's laboratory scope bounded; v1.0.8 only if necessary; canonical day-90 decision chosen after the laboratory results; Leadership Decision approved with refinement; Watkins (2013) as foundation only; refinements C15-01 to C15-05; the evening-queue scene preserved; the 90-Day Plan in three phases.
+  MAW-D119: Part A built and verified (997 tests; 28 of 28 fingerprints); release v1.0.8 under C15-04.
+  MAW-D120: canonical day-90 decision in the world as told: keep all three agents, a decision with a fixed next review date.
+  MAW-D121: Chapters 14 and 15 Part A copied to the Mac clone; Watkins (2013) verified and added to the Part IV register as P4-07.
+  MAW-D122: commit ff56cf5 pushed (Ch13 v1.0, Ch14 v1.0, Ch15 Part A lab, v1.0.8); tags ch13-v1.0, ch14-v1.0, part-a-ch15.
+  MAW-D123: v0.1 drafted (4,476 prose words; 1,049 tests).
+  MAW-D124: v0.1 review, 9.3/10, pass with corrections; C15-06 to C15-12 authorized (author's review numbers C15-01 to C15-07).
+  MAW-D125: v0.2 produced (4,498 prose words; 1,086 tests; release v1.0.9; ch15.md a5675fcc1dae, ch15.docx 973f83ebbf9e).
+  MAW-D126: final acceptance of v0.2, 9.5/10; C15-13 authorized; lock at v1.0.
+  CANONICAL_DAY90 = {rt01: "keep", rt02: "keep", rt03: "keep"} (keep all three, next review Week 78), unchanged.
+
+Blueprint refinements C15-01 to C15-05 (MAW-D118):
+  C15-01: the order before activation: hand baseline; objectives, balancing measures and limits; the evidence required to scale, adjust or stop recorded; onboarding and testing; then activation. Day 30 is the first evaluation, not the deadline for defining success.
+  C15-02: retirement not predetermined: stopping is shown defensible, but the canonical decision follows the evidence (keep all three).
+  C15-03: scoring distinguishes knowingly approved overload (failure), unexpected measured overload (an adverse finding requiring action), prompt correction (effective management) and ignored recurring overload (failure).
+  C15-04: Hana's role transition respected on every reporting and enforcement path; release v1.0.8, not a chapter workaround.
+  C15-05: the Leadership Decision: changing the analyst's practice never changes the lines retroactively; any continuation meets existing safety and capacity limits, names one unanswered question and carries a fixed review date.
+
+Corrections C15-06 to C15-13:
+  C15-06: one day-90 rule in prose, implementation, exercise and tests (stop below 0.25, kept or adjusted at exactly 0.25; scale at 0.5 or more with every other line met); breaches read as historical, unresolved or needing immediate restriction; the Week 59 breach historical.
+  C15-07: an acceptance condition on the final decision beside the nine assessments: a decision the evidence does not support, or a scale under an unresolved safety or authority restriction, fails the exercise.
+  C15-08: Teodor's escalation contact and Chapter 9's first afternoon check moved from Hana to the consultant from Week 53, with capacity checks (471 of 540, no minutes added); history preserved; release v1.0.9.
+  C15-09: the first measured cycle is the next eligible production cycle (the pack agent's Week 56 pack); authority tests, work tests and readiness kept distinct.
+  C15-10: the evening work a scheduling and work-design failure, not an overload (281 of 420).
+  C15-11: usage and net-time figures cover different periods; punctuality and turnaround are operational measures, not demonstrated business value; the notes agent's unmeasured value a dated question owned by Hana for Week 78.
+  C15-12: the plan's phases set management priorities, not limits on when controls apply; Discussion Question 5 "before activation".
+  C15-13 (v1.0): where the scaling condition reads "its outcome measure reported", the prose ("Bringing them in", directly after the scaling condition) now reads: "An operational improvement may justify considering a controlled expansion. It does not, by itself, establish business value." The Notes line on the day-90 lines ("Bringing each agent in.") now reads: "an outcome measure reported (an operational measure, which may justify considering a controlled expansion but does not by itself establish business value, reported separately)". Added once. The 17 prose words added are trimmed elsewhere in five places (What she inherits 1, Time it first 5, A change held 4, Day 60 4, From a practice to a record 3), none in the evening queue, its protected line, the central message, the Day 90 section or the 90-Day Plan. Full before and after: artifacts/MAW_Ch15_v1.0_Change_Register.md.
+
+Laboratory (C15-13 check): the exercise output does not word the scaling condition (it prints the line's key, outcome_measured, and its value), so no laboratory text changed. The line's recorded text in maw/sim/kellbrook_ch15.py ("Its outcome measure reported from the record, not assumed (an operational measure; business value is reported separately)") is part of the record and is left as recorded; it already keeps business value apart. No laboratory code, test fixture, output or record changed; the canonical decision, the one day-90 rule, every figure, the scoring and every laboratory result are unchanged.
+
+Chapter 15 records (recomputed at the lock; identical to v0.2):
+  As told, through Week 65, before the decision           9,021 events  ce896ba0ad6fed92cb4c29bacd636c987caf5e1add565633938592309e7435af
+  As told, with the canonical decision (keep all three)   9,022 events  eac3c830d2f4a4a62187c119ed80da589cb05434c25f0919a4fd380e2d44aba1
+  Late files, before the decision                         9,328 events  e801cd740e28e81ba8c25efe26d3aa9f35716b45c0c98f972edfc179ceca9432
+  Busy February, before the decision                      9,031 events  1e44223566f18f8b4320d89533a63a46b17314bd8676304d9860910ee67c6889
+  Supported at day 90: as told, the notes agent adjust (keep), the pack agent scale or adjust, the question agent adjust; late files, stop all three; busy February, adjust (keep) all three. The evidence-supported decision scores 9 of 9 and passes in each world.
+  Every Part I and Chapter 4 to 14 canonical event log unchanged (no earlier code touched), including Chapter 14 canonical 774f3d57bc52... (6,879 events).
+
+Code releases (both code only, both in force only once their rule is on the record; every earlier record byte-identical, 437 of 437 runs):
+  v1.0.8 (December 23, 2026; with Part A; C15-04): maw/modules/review.py and maw/modules/portfolio.py: a recorded role change supersedes a person's Chapter 3 plan line from its week (capacity_of, record_capacity by week, reviewer_load, transfer_review, workforce_view, over_plan, last_measured, projected); a second transfer to one receiver adds to the first; a giver keeps any rest. Tests tests/test_release_v1_0_8.py.
+  v1.0.9 (December 24, 2026; with v0.2; C15-08): maw/modules/review.py only: escalation_contact and holder follow a recorded move (move_escalation_contact, hand_over_task) made while the holder's role change is in effect; no minutes move; Listing 9.2 unchanged.
+
+Tests: 1,088 of 1,088 pass, 0 failures, 0 errors, 0 skipped, through tmp/maw_loader.py run_all(). Split: 877 earlier (Chapters 1 to 14, as at the Chapter 14 lock), unchanged; Chapter 15 211 (test_release_v1_0_8 16, test_simulation 34, test_ch15_scoring 21, test_ch15_figures 21, test_integration_ch15 22, test_ch15_regression 6, test_ch15_v02_corrections 29, test_ch15_prose_figures 51, test_listings_ch15 8, test_docx_listings_ch15 3). v0.2: 1,086. Changed at v1.0: tests/test_ch15_prose_figures.py adds V10Clarification (test_c15_13_operational_improvement_is_not_business_value: the two sentences once, directly after the scaling condition in "Bringing them in", the Notes wording, the old parenthesis gone, the canonical decision, record and the laboratory's line unchanged; test_v10_trims_and_protected_passages: the five trims before and after, 17 words, prose 4,498, the evening queue, Day 90 and 90-Day Plan sections sha256-identical to v0.2, the protected line and the central message once); test_word_edition header v1.0; tests/test_docx_listings_ch15.py pins the new sentences in the Word text (no test added).
+
+Manuscript: manuscript/ch15.md sha256 bd55883d0afd8541e95c934762e62be68bee10f05481b91b6f23c63dedacf3b2
+            manuscript/ch15.docx sha256 b4c23a0140594332ef2c794e528c66d07c307d7d30e80f74245fef674e100974
+Word edition: rebuilt with tmp/ch15_build_docx.py (unchanged; it reproduces the v0.2 document.xml byte for byte from the v0.2 Markdown) from manuscript/ch15.md, with v0.2's ch15.docx as reference, header "Managing the Agentic Workforce  |  Chapter 15 v1.0, locked, not for circulation". Changed members: word/document.xml (7 paragraphs), word/header1.xml, docProps/core.xml (build dates); every other member byte-identical to v0.2; styles.xml, settings.xml, footer1.xml, numbering.xml byte-identical to ch14.docx (tested). tmp/ch15_template.js carries the same header. md and docx identical in content: 231 Markdown items (every paragraph, bullet, caption, code line and table cell) found in the Word text, 0 missing; 238 Word paragraphs, 7 changed.
+Prose words (tests/test_ch15_prose_figures.py prose_words): 4,498 (v0.2 4,498; v0.1 4,476; range 4,200 to 4,500). Evening queue (sha256 948470998c2f...), Day 90 (f09ef87e5ab9...) and the 90-Day Plan (2d818933a5ac...) unchanged; diff against v0.2: lines 15, 31, 39, 51, 85, 119 and 270 only.
+
+Fingerprints (30): Chapters 1 to 14, 28 of 28 match their current LOCKS.md rows (Chapters 1 to 8 v1.0.2, Chapters 9 to 12 Part III v1.0.1, Chapters 13 and 14 Part IV):
+  manuscript/ch01.md  852511b56898b3eecc9818a417a36534b50139c0bbff23af8a4310da68fd67fa  match
+  manuscript/ch01.docx  73bf212152060c027f30d9fcd2ed18ad14936ab7e41e5a59ea933dd4bef9823f  match
+  manuscript/ch02.md  4b08545c3ee9cbdfdc57a91df19a6f37b2c1ad27f349cb9d7c35c8f600074fc5  match
+  manuscript/ch02.docx  cd82a7018163d467b380ef0dd24eaab9cfb4c8234a9de6dd7c5250a6a72c064d  match
+  manuscript/ch03.md  9d1612de2cf37f81e31f2105b374a5f514d093a1e69e1b9c5b51a3978100c5ae  match
+  manuscript/ch03.docx  2d7bc1550a49dbf118d7cad07159a1bbfb240d2c476756dd605d153567811c74  match
+  manuscript/ch04.md  2c4eddb3a8ba71d7b302b3d452f2c9ec415cf9f33aa9480e6b7af7ed8ca0cb5e  match
+  manuscript/ch04.docx  35e03411e3cd02c5f91ad020bd034af48bab9c2c8c4d243b704abae50a3e1805  match
+  manuscript/ch05.md  c1d0acd87cf2d632e4757119a9f58930e37912cd2082b87ac072566a4d73541a  match
+  manuscript/ch05.docx  ae5408eeac23a1ea6bb4f55e9bfcca9e4bcdf0208fe4cb95368964cb5034b1b2  match
+  manuscript/ch06.md  bb1a61b07b37e22653c06d03c99814102046c021f30bdb406e9dbc968a91370b  match
+  manuscript/ch06.docx  69ffaa1d818f6afc4d06b93a43b47d2c369a3d138d4cd7052cbead5119e452df  match
+  manuscript/ch07.md  a81afad507b6cd8bca208db50d39e8eb0ab3b0248799647df0f97c688b676dfc  match
+  manuscript/ch07.docx  d402cb0b14899df2d3633df53c2eebb0150485388f0662b76cce84141736392d  match
+  manuscript/ch08.md  7c273a44753f3a9ff3b785da857110aeef75dc2ce079911eaa9a56c790865b76  match
+  manuscript/ch08.docx  7fe2201cf9025d46fe0105d45d2f311beb4cfbb102a2082516d0d2cb743be5a0  match
+  manuscript/ch09.md  d197bc6eb5e51cf134cd884f9d2b2ab196ea045acfb44c9b65f3ea660cd8948f  match
+  manuscript/ch09.docx  e62fd0a200e2816789a9421591e61ddd759f73bb5d9c6d10640509ec3485c917  match
+  manuscript/ch10.md  939ed52532fc89cbdce32d9b28c362ee28ebd8271d1ebe3343cb3ec5f3526de9  match
+  manuscript/ch10.docx  8ceeb3e0f26596ae3133ded7efddc78286d4b963a504cf6261fa5fc3c0a930c6  match
+  manuscript/ch11.md  7136ec5dd0d65bd5eb72bf23e84c5b5adca662d672acb82aba1985243cd1b926  match
+  manuscript/ch11.docx  1dc0786ba4db1495f55d42a8e189d41178c0cc7a087ee2f130609677278b3d5c  match
+  manuscript/ch12.md  c6a1386c6905318366f07d74c9088cd17f8be31bab7e64f1f3a461f4241412fb  match
+  manuscript/ch12.docx  f93bed3d20dbea1cd225e3d0a534a80bec213de7c31324e515d432ca009b027b  match
+  manuscript/ch13.md  8dfe6d07c749a36cf85328079e97607e98548babf32bdcd8b2ff3da8d1bbacf5  match
+  manuscript/ch13.docx  50247803576786d9c45a5f1a4defae8222247ad02448504fe69a756751f0c6d7  match
+  manuscript/ch14.md  baeac3aab5e11246d5c4ce676bd94f88ad9b47b9ea9d6e8c77accd3253db2e3a  match
+  manuscript/ch14.docx  1cb0534d157b843d4b9b76c49bffeb089b9f387e0133504cc0b8db34b4c95ece  match
+  manuscript/ch15.md  bd55883d0afd8541e95c934762e62be68bee10f05481b91b6f23c63dedacf3b2  new, v1.0
+  manuscript/ch15.docx  b4c23a0140594332ef2c794e528c66d07c307d7d30e80f74245fef674e100974  new, v1.0
+
+Known limitations (recorded, not fixed; README.md "Known limitations"):
+  1. Chapter 8's locked incident code cannot classify or close an incident for an agent with no mandate (C14-10).
+  2. The restoration safeguard does not cover Chapter 1's resume path for workflows and assistants (C14-10).
+  3. The Harrowmere engagement is not run after the handover on Tuesday of Week 53 (MAW-D118 ruling 6); Frances's open items stay hers, reported as the Harrowmere team's, outside this simulation, never completed; four Gleaner briefs of Week 52 reported as awaiting review, now the consultant's.
+  4. review.record_review is Frances's Harrowmere review; Hana's weekly review is recorded as team_review so that it never carries or escalates Frances's items.
+  The Week 59 breach is historical, not a limitation; nothing remains with Hana outside her team from Week 53 (C15-08).
+
+Files changed at v1.0 (all Chapter 15): manuscript/ch15.md, manuscript/ch15.docx, tests/test_ch15_prose_figures.py, tests/test_docx_listings_ch15.py; records LOCKS.md (Part IV row and line), README.md (status line), results/CH15_LOCK_RECORD.txt (added). Every other repository file sha256-identical to v0.2. Outside the repository: tmp/ch15_template.js (header).
+Locked copies: artifacts/Managing_the_Agentic_Workforce_Ch15_Your_First_90_Days_v1.0.docx and artifacts/REVIEW_COPY_MAW_Ch15_v1.0.docx, byte-identical to manuscript/ch15.docx.
+Backups: tmp/ch15v10_backup/ (v0.2 ch15.md, ch15.docx, the two test files, README.md, LOCKS.md and ch15_template.js).
+Next (MAW-D126): Introduction "Monday Morning, Again"; Closing "The Manager Still Answers"; the final integrated manuscript and laboratory review.

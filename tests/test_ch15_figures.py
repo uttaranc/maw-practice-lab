@@ -1,7 +1,7 @@
-"""Chapter 15 figures, pinned from the laboratory (Part A, no prose). Fictional throughout.
+"""Chapter 15 figures, pinned from the laboratory. Fictional throughout.
 
-Nothing printed in prose is pinned here: the day-90 decision is the author's, and the default
-used by the exercise is PROVISIONAL. These pins hold the laboratory steady for that choice.
+The canonical day-90 decision is settled (keep all three agents, next review Week 78); the
+record hashes below are those of the v0.2 laboratory (corrections C15-06 to C15-12).
 """
 import unittest
 from decimal import Decimal
@@ -10,12 +10,12 @@ from maw.core.clock import at, describe
 from maw.modules import portfolio, review, simulation
 from maw.sim import kellbrook_ch15 as ch15
 
-HASHES = {   # the record through the end of Week 65, before any day-90 decision
-    "as_told": (9008, "5a7b93aa3276da15b6e089e2dc778c8269aafc1acb7e849af81c42c4d05eba47"),
-    "late_files": (9315, "31c298397f13f67ae57a8ef3e25b1f6e46e6a2c5e0d024f0b6c0dd56799a256c"),
-    "busy_february": (9018, "6448d5d622232934d0f5fc6ef0391ffbd1f0f941847515ddb646a9457af3cf65"),
+HASHES = {   # the record through the end of Week 65, before any day-90 decision (v0.2)
+    "as_told": (9021, "ce896ba0ad6fed92cb4c29bacd636c987caf5e1add565633938592309e7435af"),
+    "late_files": (9328, "e801cd740e28e81ba8c25efe26d3aa9f35716b45c0c98f972edfc179ceca9432"),
+    "busy_february": (9031, "1e44223566f18f8b4320d89533a63a46b17314bd8676304d9860910ee67c6889"),
 }
-PROVISIONAL_HASH = (9009, "3acf21cb5b04f55810fa33ba0ac2024c6e40877f969bb236d0b841415cf541c0")
+CANONICAL_HASH = (9022, "eac3c830d2f4a4a62187c119ed80da589cb05434c25f0919a4fd380e2d44aba1")
 
 
 class Calendar(unittest.TestCase):
@@ -42,12 +42,13 @@ class Records(unittest.TestCase):
             wf = ch15.cached_run(w)
             self.assertEqual((len(wf.log), ch15.log_hash(wf)), (n, h), w)
 
-    def test_the_provisional_default_is_labeled_and_pinned(self):
-        wf = ch15.cached_run(day90=ch15.PROVISIONAL_DAY90)
-        self.assertEqual((len(wf.log), ch15.log_hash(wf)), PROVISIONAL_HASH)
+    def test_the_canonical_decision_is_settled_and_pinned(self):
+        wf = ch15.cached_run(day90=ch15.CANONICAL_DAY90)
+        self.assertEqual((len(wf.log), ch15.log_hash(wf)), CANONICAL_HASH)
         d = [x for x in wf.decisions.values() if x.kind == simulation.DAY90][0]
-        self.assertIn("PROVISIONAL", d.rationale)
-        self.assertIn("PROVISIONAL", ch15.PROVISIONAL)
+        self.assertNotIn("PROVISIONAL", d.rationale)
+        self.assertEqual(ch15.CANONICAL_DAY90, {a: "keep" for a in ch15.AGENTS})
+        self.assertFalse(hasattr(ch15, "PROVISIONAL") or hasattr(ch15, "PROVISIONAL_DAY90"))
 
     def test_canonical_storyline(self):
         self.assertEqual(ch15.cached_run().storyline, "canonical")
@@ -87,7 +88,7 @@ class EveningQueue(unittest.TestCase):
                          (ch15.SECOND, 6, 60, 60, "Week 59, Thursday 21:10",
                           "Week 59, Thursday 22:10", 281, 420))
         self.assertEqual(set(e["after"].values()), {0})
-        self.assertEqual(e["findings"][0][1:3], ("unexpected overload corrected promptly",
+        self.assertEqual(e["findings"][0][1:3], ("unplanned out-of-hours work corrected promptly",
                                                  "effective management"))
         self.assertTrue(e["corrections"][0][1].startswith("A fixed afternoon slot"))
 
@@ -165,7 +166,7 @@ class Handover(unittest.TestCase):
                          ["380 min a week", "91 min a week"])
         self.assertEqual((f["consultant"]["capacity"][0], f["consultant"]["planned"]), (540, 471))
         self.assertEqual(f["hana_week52"], {"planned": 480, "projected": 471, "measured": 471})
-        self.assertEqual(len(f["duties"]), 7)
+        self.assertEqual(len(f["duties"]), 9)        # C15-08: seven, plus two moved in v0.2
         self.assertEqual(f["residual"], [])
 
     def test_week52_briefs_awaiting_review(self):

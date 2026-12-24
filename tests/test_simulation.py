@@ -31,6 +31,12 @@ def lines():
     return ch15._lines(PACK)
 
 
+def work_test(b, aid=PACK, passing=True):
+    """C15-09: the work-quality test, on Week 54's hand-done work."""
+    against, cases = ch15.WORK_TESTS[aid]
+    simulation.record_work_test(b, aid, {c: passing for c in cases}, "hana", against)
+
+
 def through_criteria(b, aid=PACK):
     simulation.record_baseline(b, aid, [ch15.TASK_OF[aid]], "hana")
     ch15._sheet(b, aid)
@@ -78,6 +84,7 @@ class Sequence(unittest.TestCase):
         b = moment(BEFORE_STEPS)
         through_criteria(b)
         policy.run_test_pack(b, PACK, ch15._cases(b, PACK), "hana")
+        work_test(b)
         simulation.onboard(b, PACK, "hana", 55)
         simulation.activate(b, PACK, "hana", "Every step done")
         self.assertEqual(b.agents[PACK].status, "active")
@@ -86,6 +93,7 @@ class Sequence(unittest.TestCase):
         b = moment(BEFORE_STEPS)
         through_criteria(b)
         policy.run_test_pack(b, PACK, ch15._cases(b, PACK), "hana")
+        work_test(b)
         simulation.onboard(b, PACK, "hana", 55)
         m = b.mandate(PACK)
         mandate.issue_mandate(b, PACK, "hana", m.purpose, m.permitted_tasks, m.permitted_data,
@@ -247,20 +255,22 @@ class Capacity(unittest.TestCase):
             wf = ch15.cached_run(choices=choices)
             kinds |= {f["finding"] for f in simulation.overload_findings(
                 wf, ch15.PEOPLE, ch15.WEEKS)}
-        self.assertEqual(kinds, {"knowingly approved", "unexpected overload corrected promptly",
-                                 "recurring overload not corrected",
-                                 "unexpected overload not acted on"})
+        # C15-10: out-of-hours work inside capacity is named as such, not as an overload.
+        self.assertEqual(kinds, {"knowingly approved",
+                                 "unplanned out-of-hours work corrected promptly",
+                                 "recurring out-of-hours work not corrected",
+                                 "unplanned out-of-hours work not acted on"})
 
 
 class Day90(unittest.TestCase):
     def test_four_levels_and_who_carries_the_work(self):
         b = moment(ch15.DAY90_AT)
-        record = ch15._record90(b, ch15.PROVISIONAL_DAY90)
+        record = ch15._record90(b, ch15.CANONICAL_DAY90)
         for drop in ("levels", "carry", "would_change"):
             r = dict(record)
             r.pop(drop)
             with self.assertRaises(ValueError):
-                simulation.decide_day90(b, ch15.PROVISIONAL_DAY90, "hana", r)
+                simulation.decide_day90(b, ch15.CANONICAL_DAY90, "hana", r)
 
     def test_an_extension_must_be_bounded(self):
         b = moment(ch15.DAY90_AT)
@@ -297,8 +307,8 @@ class Day90(unittest.TestCase):
 
     def test_no_decision_is_no_decision(self):
         self.assertIsNone(simulation.day90(canonical()))
-        d = simulation.day90(ch15.cached_run(day90=ch15.PROVISIONAL_DAY90))
-        self.assertEqual((d["choices"], d["family"]), (ch15.PROVISIONAL_DAY90, "adjust"))
+        d = simulation.day90(ch15.cached_run(day90=ch15.CANONICAL_DAY90))
+        self.assertEqual((d["choices"], d["family"]), (ch15.CANONICAL_DAY90, "adjust"))
 
     def test_families(self):
         self.assertEqual(simulation.family_of({"a": "retire", "b": "retire"}), "stop")

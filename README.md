@@ -49,6 +49,13 @@ team recorded for the new role (`record_capacity` with `from_week`), or none, ne
 A second review transfer to the same receiver now adds to the first, and a giver keeps any rest
 of their allocation. Before any role change, dated capacity, second transfer to one receiver or
 partial transfer is on the record, every figure is as Chapters 1 to 14 print it.
+Release v1.0.9 (code only, with Chapter 15 v0.2, C15-08) changes `maw/modules/review.py` only.
+A person's escalation contact (`review.escalation_contact`, read by `obligations` in place of
+`MANAGER`) and a movable task's holder (`review.holder`) now follow a recorded move
+(`review.move_escalation_contact`, `review.hand_over_task`), made while the holder's recorded
+role change is in effect and naming the receiver and the handover. No minutes move with it. Before
+any such move is on the record, `MANAGER`, the Week 26 holder and every allocation read exactly
+as before: all 437 earlier canonical and variant records are byte-identical.
 
 ## Contents
 
@@ -88,8 +95,12 @@ earlier, 134 Chapter 14). See `results/CH14_LOCK_RECORD.txt`.
 Release v1.0.8 and Chapter 15 Part A (laboratory only, not locked; `python -m
 exercises.ch15_first_90_days`): the 877 earlier tests unchanged and passing, plus Chapter 15's
 tests (`test_release_v1_0_8`, `test_simulation`, `test_ch15_scoring`, `test_ch15_figures`,
-`test_integration_ch15`, `test_ch15_regression`). The day-90 decision is the author's to choose;
-the exercise prints a PROVISIONAL default.
+`test_integration_ch15`, `test_ch15_regression`). Chapter 15 v0.2 (corrections C15-06 to C15-12,
+MAW-D124) adds `test_ch15_v02_corrections` and release v1.0.9. The canonical day-90 decision is
+settled: keep all three agents, with the next review in Week 78. The exercise scores nine
+decisions and, separately, passes or fails the final decision.
+Chapter 15 locked at v1.0 (`python -m exercises.ch15_first_90_days`): 1,088 tests in all, all passing
+(877 earlier, 211 Chapter 15). See `results/CH15_LOCK_RECORD.txt`.
 
 ## Known limitations
 
@@ -110,18 +121,14 @@ Two engineering limits are recorded and not fixed (Chapter 14 Part A, C14-10):
 
 Both are pinned, as limits, by `tests/test_ch14_corrections.py` (`C1410KnownLimitations`).
 
-Chapter 15 Part A records three more, none of them a capacity path (C15-04):
+Chapter 15 records two more, neither of them a capacity path (C15-04):
 
 3. The Harrowmere engagement is not run after the handover on Tuesday of Week 53 (MAW-D118
    ruling 6). Frances's open items stay hers and are reported as "Harrowmere team, outside this
    simulation", never completed; the four Gleaner briefs of Friday of Week 52 whose first reviews
    Chapter 14 dropped at the end of December are reported as awaiting review, now the
    consultant's.
-4. `review.MANAGER` still names Hana as the person Teodor's escalated items are raised with, and
-   `review.holder("first_afternoon_check")` still names her for Chapter 9's movable check (its
-   timing table has no row for the consultant). Neither reads capacity; the work moved with the
-   Gleaner review transfer, and no Teodor item is open in the Chapter 15 record.
-5. `review.record_review` is Frances's Harrowmere review (its team, managers and carry rule are
+4. `review.record_review` is Frances's Harrowmere review (its team, managers and carry rule are
    that team's), and every `weekly_review` decision counts toward every obligation's carry rule.
    Hana's weekly review is therefore recorded as `team_review`, read by person and by date from
    the same functions, so that it never carries or escalates Frances's items.

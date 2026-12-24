@@ -194,7 +194,8 @@ class Chapter15(unittest.TestCase):
         path = os.path.join(ROOT, "results", "exercise_ch15_first_90_days_canonical.txt")
         with open(path, encoding="utf-8") as f:
             printed = f.read().split("\n")
-        self.assertTrue(printed[1].startswith("PROVISIONAL"))
+        self.assertTrue(printed[1].startswith("The canonical day-90 decision is settled"))
+        self.assertNotIn("PROVISIONAL", "\n".join(printed))
         self.assertEqual(printed[3:-1], ch15_first_90_days.report())
 
     def test_ch15_19_style_of_the_new_files(self):

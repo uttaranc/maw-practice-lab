@@ -23,9 +23,10 @@ any evidence, onboarding with a passing test, then activation.
 The reader makes nine decisions before day 90 (Blueprint 8.4); each carries forward. The same
 decisions run in three named worlds, stated assumptions with no randomness: as told; late
 files (the client's store files arrive late in seven of the ten pack weeks); busy February
-(the senior analyst's carried client work rises in Weeks 58 to 61). The day-90 decision is not
-chosen here: the author chooses it after the figures (MAW-D118 ruling 8). PROVISIONAL_DAY90 is
-a labeled default for printing only and pins no prose figure.
+(the senior analyst's carried client work rises in Weeks 58 to 61). The canonical day-90
+decision is the author's (MAW-D118 ruling 8, chosen in MAW-D120): keep all three agents, with
+the next review in Week 78 (CANONICAL_DAY90). It is what the evidence supports in the world
+as told under the one day-90 rule (simulation.decide_from, C15-06).
 
 Agents are named by their work and are never staff. All people, agents, clients, prices and
 figures are fictional.
@@ -134,10 +135,11 @@ DESCRIPTIONS = {
     "shadow_trial_first": "A shadow trial first (Chapter 12), the decision after day 90",
     "widen": "Widen the question agent to send answers itself",
 }
-# The day-90 decision is the author's (MAW-D118 ruling 8). This default is PROVISIONAL: it is
-# used only to print the canonical exercise and pins no prose figure.
-PROVISIONAL = "PROVISIONAL: the author chooses the canonical day-90 decision after Part A"
-PROVISIONAL_DAY90 = {NOTES: "keep", PACK: "keep", QUESTIONS: "keep"}
+# The canonical day-90 decision (MAW-D118 ruling 8; the author's choice, MAW-D120): keep all
+# three agents, a decision with its next review in Week 78. Settled; no longer provisional.
+CANONICAL_DAY90 = {NOTES: "keep", PACK: "keep", QUESTIONS: "keep"}
+CANONICAL_DAY90_TEXT = ("The canonical day-90 decision: keep all three agents, with the next "
+                        "review in Week 78 (the author's, chosen after the figures)")
 
 
 def label(week):
@@ -243,7 +245,7 @@ def assumptions(world=CANONICAL_WORLD, choices=None):
         "rates": f"${economics.LOADED_RATE_PER_HOUR} an hour for everyone (Chapter 13)",
         "frances": "Frances's Harrowmere items stay hers and are not run after Week 53 "
                    "(MAW-D118 ruling 6)",
-        "day90": PROVISIONAL,
+        "day90": CANONICAL_DAY90_TEXT,
     }
 
 
@@ -387,7 +389,8 @@ def _handover(wf):
         s.setdefault("minutes", {})[agent_id] = minutes
     items = {"gleaner": ("Gleaner's mandate version 2 and its 10-case test pack",
                          "the open requests and how Hana allocates them",
-                         "her first-review checklist"),
+                         "her first-review checklist",
+                         "the first afternoon check (Chapter 9), part of the first reviews"),
              "plumbline": ("Plumbline's mandate version 3 and its test pack",
                            "the Monday read before publication",
                            "the stopped-item queue: conflicting sources and outside mandate")}
@@ -420,10 +423,52 @@ def _handover(wf):
               [f"Objectives sheet version {sheet.version + 1}"])
     _duty(wf, "Supervising Teodor (Chapter 3 plan, H-SUPERVISE, 120 min a week)", CONSULTANT,
           ["In the consultant's carried plan (stated assumption)"])
+    _escalation_and_check(wf)
     portfolio.allocate_reviewer(wf, HOME, "hana", kept, 53, "frances",
                                 "Hana leaves the team from Week 53" + (
                                     "; she keeps Plumbline's stopped items for a few weeks"
                                     if kept else ""))
+
+
+def _escalation_and_check(wf):
+    """C15-08: the two things a capacity path never read, moved from Hana from Week 53 with a
+    capacity check and a handover each (review v1.0.9): Teodor's escalation contact, which
+    follows his supervision, and Chapter 9's first afternoon check of Gleaner, which is part
+    of the first reviews transferred. Both go to the consultant, whose capacity is recorded;
+    Frances's is not (C14-15), so the record does not support her."""
+    s = wf.ch15
+    c = portfolio.reviewer_load(wf, CONSULTANT, 53)["combined"]["planned"]
+    cap = portfolio.capacity_of(wf, CONSULTANT, 53)[0]
+    checks = {}
+    for what, why in (
+            ("first_afternoon_check", "Chapter 9's first afternoon check of Gleaner, five "
+             "first reviews a week (90 min at Hana's 18), is already inside the 380 min of "
+             "Gleaner's review transferred: no added minutes (stated assumption)"),
+            ("escalations", "Teodor's escalated items follow his supervision, 120 min a week "
+             "already in the consultant's carried plan; no Teodor item is open: no added "
+             "minutes (stated assumption)")):
+        checks[what] = record_decision(
+            wf, "capacity_confirmation", CONSULTANT, f"Confirmed before it moves: {what}, "
+            f"{c} of {cap} min a week, no added minutes", why, "edmund",
+            [f"Person: {CONSULTANT}", f"Minutes a week for agent work: {cap}",
+             f"Planned after the transfers: {c}", "Added minutes: 0"]).decision_id
+    s["moved"] = {
+        "first_afternoon_check": review.hand_over_task(
+            wf, "first_afternoon_check", CONSULTANT, 53, "frances", "Hana leads the retail "
+            "team from Week 53; Gleaner's first reviews went to the consultant with the review "
+            "transfer, and this check is one of them", "In the Gleaner handover, Tuesday 10:00, "
+            "15 minutes: the 13:00 brief's first review is the consultant's",
+            [f"Transfer: {s['transfers']['gleaner']}",
+             f"Capacity check: {checks['first_afternoon_check']}"]).decision_id,
+        "escalations": review.move_escalation_contact(
+            wf, "teodor", CONSULTANT, 53, "frances", "The consultant supervises Teodor from "
+            "Week 53 (Chapter 3 plan, H-SUPERVISE); escalations follow supervision",
+            "With the supervision of Teodor, Tuesday 10:00: his open items, none open",
+            [f"Capacity check: {checks['escalations']}"]).decision_id}
+    _duty(wf, "Chapter 9's first afternoon check of Gleaner (part of the first reviews "
+          "transferred)", CONSULTANT, [f"Task handover: {s['moved']['first_afternoon_check']}"])
+    _duty(wf, "Teodor's escalation contact (with supervising him)", CONSULTANT,
+          [f"Escalation contact: {s['moved']['escalations']}"])
 
 
 def _queue_across(wf):
@@ -670,21 +715,26 @@ def _lines(aid):
         dict(role="scale", reads="scaled_load_fits", op="==", threshold="True",
              text="With the work scaling adds, every checker within the lowest capacity "
                   "recorded in the 90 days"),
-        dict(role="scale", reads="business_value_measured", op="==", threshold="True",
-             text="The business outcome measured, not assumed"),
+        dict(role="scale", reads="outcome_measured", op="==", threshold="True",
+             text="Its outcome measure reported from the record, not assumed (an operational "
+                  "measure; business value is reported separately)"),
         dict(role="scale", reads="open_incidents", op="==", threshold="0",
              text="No incident open"),
         dict(role="stop", reads="net_share", op="<", threshold="0.25",
-             text="Checking, stopped items and correction take three quarters or more of the "
-                  "hand time"),
-        dict(role="stop", reads="unresolved", op=">=", threshold="1",
-             text="A limit breached or an incident still open at day 90"),
+             text="Net released time below a quarter of the hand time, that is, checking, "
+                  "stopped items and correction take more than three quarters of it"),
         dict(role="stop_requires", reads="manual_fits", op="==", threshold="True",
              text="The work fits the people's capacity by hand, so stopping leaves nothing "
                   "undone"),
+        dict(role="hold", reads="unresolved", op=">=", threshold="1",
+             text="A limit breach unresolved at day 90, or an incident open: scaling and "
+                  "keeping wait until it is resolved (a breach since corrected does not count)"),
+        dict(role="restrict", reads="immediate", op=">=", threshold="1",
+             text="A breach that needs immediate restriction: restrict at once, whatever the "
+                  "economics"),
     ]
     if aid == NOTES:
-        out.insert(-1, dict(role="stop", reads="practice_weeks_lost", op=">=", threshold="2",
+        out.insert(-3, dict(role="stop", reads="practice_weeks_lost", op=">=", threshold="2",
                             text="The review could be carried only by taking the second "
                                  "analyst's practice"))
     return out
@@ -711,18 +761,56 @@ def _bring_in_week55(wf):
             _steps(wf, aid)
 
 
+# C15-09: the work-quality test, on work already done by hand in Week 54 and checked against
+# the hand result (stated cases; run by Hana inside the onboarding time already logged).
+WORK_TESTS = {
+    NOTES: ("the analysts' own notes of the same visits, written by hand in Week 54",
+            ("a Week 54 visit by the second analyst", "a Week 54 visit by the senior analyst")),
+    PACK: ("the pack the senior analyst built by hand from the Week 54 files",
+           ("store sales on the fixed ten-store sample", "stock on the fixed ten-store sample")),
+    QUESTIONS: ("the answers written by hand in Week 54",
+                tuple(f"a Week 54 question, Monday, number {k}" for k in range(1, 6))),
+}
+
+
+def _first_cycle(wf, aid):
+    """C15-09: the next eligible production cycle after activation, as a moment and a line."""
+    now = wf.clock.now
+    w, day = portfolio.week_of(now), day_of_week(now)
+    if aid == PACK:
+        t = at(w, 1, 6, 0) if now <= at(w, 1, 6, 0) else at(w + 1, 1, 6, 0)
+        why = ("the Monday pack, due by 10:00" + ("" if portfolio.week_of(t) == w else
+               f"; activation at {describe(now)[-5:]} came after this week's 10:00 deadline, "
+               "so this week's pack was built by hand and is not measured"))
+    elif aid == QUESTIONS:
+        t = at(w, day, *QUESTION_AT)
+        if now > t:
+            nw, nd = _next_working(w, day)
+            t = at(nw, nd, *QUESTION_AT)
+        why = "the day's store managers' questions"
+    else:
+        t = min(x for x in (at(ww, vday + 1, 9, 0) + n for ww in (w, w + 1)
+                            for n, (vday, _) in enumerate(VISITS)) if x > now)
+        why = "the next visit's write-up, the next working morning"
+    return t, f"{describe(t)}, {why}"
+
+
 def _test_and_activate(wf, aid):
-    """Step 4 and 5: the Manager's Test Pack, the onboarding checklist, then activation; or
-    the refusal, recorded."""
+    """Step 4 and 5: the Manager's Test Pack (authority) and the work-quality test (the work
+    itself), the onboarding checklist, then activation with its first measured cycle; or the
+    refusal, recorded."""
     owner = _owner(wf, aid)
     if aid != NOTES or _c(wf)["restricted_agent"] == "test_then_resume":
         policy.run_test_pack(wf, aid, _cases(wf, aid), owner)
+        against, cases = WORK_TESTS[aid]
+        _refused(wf, owner, aid, lambda: simulation.record_work_test(
+            wf, aid, {c: True for c in cases}, "hana", against))
     week = portfolio.week_of(wf.clock.now)
     _refused(wf, owner, aid, lambda: simulation.onboard(wf, aid, "hana", week))
     _refused(wf, owner, aid, lambda: simulation.activate(
         wf, aid, owner, "Every earlier step is on the record" + (
             "; both holds are clear: the central lift and the team's own passing re-test"
-            if aid == NOTES else "")))
+            if aid == NOTES else ""), first_cycle=_first_cycle(wf, aid)[1]))
     if wf.agents[aid].status == "active":
         portfolio.record_entry(wf, aid, TEAM, MODEL, portfolio.entry(wf, aid)["data"], "",
                                [wf.agents[aid].reviewer], True, "julia")
@@ -732,12 +820,12 @@ def _activate_week55(wf):
     for aid in (NOTES, PACK):
         if not _being_retired(wf, aid):
             _test_and_activate(wf, aid)
-    _admin(wf, "hana", 60, "objectives, day-90 lines, test packs and onboarding")
+    _admin(wf, "hana", 60, "objectives, day-90 lines, work tests, test packs and onboarding")
 
 
 def _activate_week56(wf):
     _test_and_activate(wf, QUESTIONS)
-    _admin(wf, "hana", 15, "question agent: test pack and onboarding", (QUESTIONS,))
+    _admin(wf, "hana", 15, "question agent: work test, test pack and onboarding", (QUESTIONS,))
 
 
 # ----- The ordinary week ------------------------------------------------------------------
@@ -993,8 +1081,13 @@ def _day30(wf):
     for aid in AGENTS:
         if wf.agents[aid].status != "active":
             continue
-        acts = simulation._kind(wf, simulation.ACTIVATION, aid)
-        start, end = acts[0].decided_at, at(57, 1)
+        act, first = simulation._kind(wf, simulation.ACTIVATION, aid)[0].decided_at, \
+            first_measured(wf, aid)
+        # C15-09: the period opens with the week of the first measured cycle (the pack agent:
+        # Week 56, its first eligible Monday after activation at 11:50 in Week 55).
+        start = act if portfolio.week_of(first) == portfolio.week_of(act) else at(
+            portfolio.week_of(first), 1)
+        end = at(57, 1)
         weeks = list(range(portfolio.week_of(start), 57))
         o = simulation.outputs(wf, aid, weeks)
         reqs = [r for r in wf.requests.values() if r.agent_id == aid and start <= r.submitted_at
@@ -1387,11 +1480,20 @@ def _net_value(wf):
         nv = simulation.net_value(wf, aid, weeks)
         usage = sum(economics.usage_price(x) for x in wf.runs if x.get("what") == "usage"
                     and wf.requests[x["request_id"]].agent_id == aid)
+        first = min(portfolio.week_of(r.submitted_at) for r in wf.requests.values()
+                    if r.agent_id == aid)
         rows += [f"{aid} gross time saved: {nv['gross']} min ({nv['evidence']})",
                  f"{aid} net released capacity: {nv['net']} min over Weeks {weeks[0]} to "
-                 f"{weeks[-1]}",
+                 f"{weeks[-1]}, its full weeks of operation",
                  f"{aid} realized financial savings: none: no expenditure was avoided",
-                 f"{aid} usage: ${usage} (measured from the first day, fictional prices)"]
+                 f"{aid} usage: ${usage} (measured, fictional prices) for every request from "
+                 f"its first, in Week {first}, to now; a different period from the net time",
+                 f"{aid} business value: " + (
+                     "not measured; owner hana, to be answered at the Week 78 review"
+                     if aid == NOTES else "not demonstrated: " + (
+                         "the pack's ready time" if aid == PACK else "store managers' turnaround")
+                     + " is an operational measure, with no link to the client's outcomes "
+                     "shown")]
     if rows:
         record_decision(wf, "net_value_worksheet", TEAM, "Four lines for 90 days, never added",
                         "Saving time is not the same as creating value (Chapter 13)", "hana",
@@ -1405,6 +1507,17 @@ def _net_value(wf):
             incidents.report_outcome(wf, aid, period, card["outcomes"][0]["measure"], value,
                                      "the pack's ready time" if aid == PACK else
                                      "the team mailbox, Weeks 57 to 63", _owner(wf, aid), True)
+    if _live(wf, NOTES) and wf.agents[NOTES].owner == "hana":
+        # C15-11: the notes agent's unmeasured value gets an owner and a date on the record.
+        review.record_owned(wf, {
+            "kind": "deferred_decision", "subject": NOTES, "owner": "hana", "due_week": 78,
+            "choice": "The notes agent's value to the trading call: not measured by Week 64; "
+                      "Hana owns the question, to be answered at the Week 78 review",
+            "rationale": "What is not measured is reported as unknown, with an owner and a date "
+                         "(Chapter 13)",
+            "evidence": ["Day-30 scorecard outcome: visit notes used in the trading call, as "
+                         "the client's head of stores judges them; not yet measured",
+                         "Net Value Worksheet, Week 64"]}, "hana")
     _admin(wf, "hana", 30, "net value worksheet")
 
 
@@ -1445,12 +1558,30 @@ def _preference(wf):
                                      "hours on more visits than on writing", "hana")
 
 
+def first_measured(wf, aid):
+    """C15-09: the moment of the agent's first measured cycle, read from its activation record
+    (the next eligible production cycle after activation), or None if it was never activated."""
+    acts = simulation._kind(wf, simulation.ACTIVATION, aid)
+    if not acts:
+        return None
+    text = safeguard.line(acts[0], "First measured cycle")
+    if not text:
+        return acts[0].decided_at
+    w, rest = text.split(", ")[0], text.split(", ")[1]
+    day = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday").index(rest.split(" ")[0]) + 1
+    hh, mm = rest.split(" ")[1].split(":")
+    return at(int(w.split(" ")[1]), day, int(hh), int(mm))
+
+
 def _operating(wf, aid):
-    """The agent's full weeks of operation up to the last full measured week before day 90."""
+    """The agent's full weeks of operation up to the last full measured week before day 90:
+    from the week after activation, and never before its first measured cycle (C15-09)."""
     acts = simulation._kind(wf, simulation.ACTIVATION, aid)
     if not acts:
         return []
-    return list(range(portfolio.week_of(acts[0].decided_at) + 1, 65))
+    first = max(portfolio.week_of(acts[0].decided_at) + 1,
+                portfolio.week_of(first_measured(wf, aid)))
+    return list(range(first, 65))
 
 
 def specs(wf):
@@ -1542,6 +1673,13 @@ def _duty_note(wf, aid, person, note):
     return note
 
 
+def _usage(wf, aid):
+    """Usage priced so far for every request the agent has made (fictional prices)."""
+    return economics.money(sum(economics.usage_price(x) for x in wf.runs
+                               if x.get("what") == "usage"
+                               and wf.requests[x["request_id"]].agent_id == aid))
+
+
 def _record90(wf, choices):
     s = wf.ch15
     sup = simulation.supported(wf, specs(wf))
@@ -1557,20 +1695,26 @@ def _record90(wf, choices):
                    "net released capacity": "baseline-based estimate, minutes: " + (
                        ", ".join(levels["net released capacity"]) or "not measured"),
                    "realized financial savings": "none demonstrated: no expenditure avoided",
-                   "business value": "measured: " + (", ".join(
-                       f"{r['agent_id']} {r['measure']} {r['value']}" for r in
-                       wf.outcome_reports if r["agent_id"] in AGENTS) or "none") +
-                   "; the rest not measured"},
+                   "business value": "not demonstrated: operational measures only (" + (
+                       ", ".join(f"{r['agent_id']} {r['measure']} {r['value']}" for r in
+                                 wf.outcome_reports if r["agent_id"] in AGENTS) or "none") +
+                   "), with no link to the client's outcomes shown; rt01 not measured, owner "
+                   "hana, review Week 78"},
         "carry": [f"{p}: Week 64 measured "
                   f"{portfolio.reviewer_load(wf, p, 64)['combined']['measured']} "
                   f"of {portfolio.capacity_of(wf, p, 64)[0]}, in working hours" for p in PEOPLE],
         "lines": [f"{aid} supported: {sorted(v['supported']) or 'none'}"
-                  for aid, v in sorted(sup["agents"].items())],
+                  + (f"; blocked: {', '.join(v['blocked'])}" if v["blocked"] else "")
+                  for aid, v in sorted(sup["agents"].items())] +
+                 [f"{b['agent_id']} breach, {b['what']}, Week {b['week']}: {b['class']}"
+                  for v in sup["agents"].values() for b in v["breaches"]] +
+                 [f"Usage at day 90: " + ", ".join(
+                     f"{aid} ${_usage(wf, aid)}" for aid in AGENTS if _usage(wf, aid)) +
+                  "; every request from each agent's first to now, a longer period than the "
+                  "net-time figures, which cover the full weeks of operation"],
         "would_change": "Queue work outside working hours again; a balancing measure missed "
                         "two weeks running; the client's files late again",
-        "rationale": f"Against the lines written in Week 55, before any evidence. {PROVISIONAL}"
-                     if s["day90"] == PROVISIONAL_DAY90 else "Against the lines written in "
-                     "Week 55, before any evidence",
+        "rationale": "Against the lines written in Week 55, before any evidence",
     }
     return record
 
@@ -1762,8 +1906,11 @@ def evidence_day90(world=CANONICAL_WORLD, choices=None):
     for aid in AGENTS:
         if aid not in s["agents"]:
             continue
-        have = s["agents"][aid]["supported"]
-        out[aid] = "keep" if "adjust" in have else "retire" if "stop" in have else "extend"
+        have, blocked = s["agents"][aid]["supported"], s["agents"][aid]["blocked"]
+        out[aid] = ("keep" if "adjust" in have and "keep" not in blocked else
+                    "restrict" if "adjust" in have and "restrict" not in blocked
+                    and "adjust" in blocked else "adjust" if "adjust" in have else
+                    "retire" if "stop" in have else "extend")
         if out[aid] == "extend":
             ext[aid] = {"question": f"Does {aid} save time against the hand baseline once it "
                                     "runs under its mandate and measures?",
@@ -1814,10 +1961,15 @@ def handover_figures(wf):
             "hana_week52": portfolio.reviewer_load(wf, "hana", 52)["combined"],
             "routing": dict(wf.routing.get("plumbline", {})),
             "reviewers": {a: wf.agents[a].reviewer for a in ("gleaner", "plumbline")},
-            "limitations": {
-                "review.holder(first_afternoon_check)": review.holder(wf,
-                                                                      "first_afternoon_check"),
-                "review.MANAGER[teodor]": review.MANAGER["teodor"]}}
+            "moved": {   # C15-08: read through review v1.0.9, from Week 53
+                "review.holder(first_afternoon_check)": review.holder(
+                    wf, "first_afternoon_check", 53),
+                "review.escalation_contact(teodor)": review.escalation_contact(
+                    wf, "teodor", 53),
+                "decisions": dict(s.get("moved", {})),
+                "capacity_checks": [d.decision_id for d in wf.decisions.values()
+                                    if d.kind == "capacity_confirmation"
+                                    and d.subject == CONSULTANT and d.decided_at >= START][1:]}}
 
 
 def capacity_paths(wf, weeks=(52, 53, 54, 59, 64)):
@@ -1880,6 +2032,28 @@ def evening_figures(wf):
             "corrections": [(d.decision_id, d.choice) for d in
                             simulation._kind(wf, simulation.CORRECTION)],
             "after": after, "turnaround": record_turnaround(wf)}
+
+
+def breach_figures(wf):
+    """C15-06: every limit breach and mandate-breach incident read at day 90, classified
+    historical, unresolved or immediate, with the correction evidence from the record."""
+    sup = day90_reading(wf)
+    return {aid: v["breaches"] for aid, v in sup["agents"].items()}
+
+
+def acceptance_table(worlds=None):
+    """C15-07: the nine marks and, separately, whether the exercise is passed, for each
+    world's evidence-supported decision and each fixed policy, in each world."""
+    worlds = list(worlds or WORLDS)
+    rows = {"evidence-supported": {w: SUPPORTED_DAY90[w] for w in worlds}}
+    rows.update({name: {w: d for w in worlds} for name, d in POLICIES.items()})
+    out = {}
+    for name, by_world in rows.items():
+        out[name] = {}
+        for w, d in by_world.items():
+            s = score(cached_run(w, day90=d))
+            out[name][w] = (s["passed"], s["accepted"], s["acceptance"])
+    return out
 
 
 def record_turnaround(wf):
