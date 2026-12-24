@@ -1,0 +1,79 @@
+CHAPTER 14 LOCK RECORD
+Managing the Agentic Workforce, Chapter 14 "Scaling Without Losing Control", v1.0 (Part IV)
+Locked December 23, 2026, on the author's final acceptance review of v0.2 (MAW-D115, 9.6/10): C14-11, C14-12 and C14-14 pass; one capacity clarification, C14-15, applied and locked here. No further review cycle: the clarification does not change the laboratory's conclusions. No structural rewrite, no research cycle, no new framework. All people, organizations, agents, prices and figures in the Kellbrook story are fictional.
+
+Accepted rulings (MAW-D108 to MAW-D115):
+  MAW-D108 and addendum: Blueprint approved and frozen at v0.2; central message "A firm-wide view shows what the agents share. It does not take responsibility for what any one of them does away from the team that uses it."; retirement message "Switching an agent off is not retirement. Retirement is complete when its work is accounted for and its access is removed."; staged retirement canonical; Relay's missing mandate confirmed by the record; five teams; paid extended support kept distinct from running unsupported; Part A acceptance checks (no retirement on an empty record; a central lift never clears an unrelated hold; authority from evidence).
+  MAW-D109: Part A rulings: reminders cannot_be_established; INC002 not opened; Hana 471 of 480; Teodor's combined overload resolved inside Procurement with verified capacity; Maud's choice a stated assumption.
+  MAW-D110: Part A v0.2 (C14-06 to C14-10) applied and accepted.
+  MAW-D111: v0.1 drafted (4,287 prose words).
+  MAW-D112: v0.1 review, 9.52/10; C14-11 to C14-14 authorized.
+  MAW-D113: subtitle adopted (book level; no Chapter 14 text affected).
+  MAW-D114: v0.2 produced (4,438 prose words; ch14.md 12be7a4b09f9, ch14.docx 4862c662fc93).
+  MAW-D115: final acceptance of v0.2; C14-15 authorized; lock at v1.0.
+  CANONICAL_CHOICES = {"retirement": "staged", "reminders": "cannot_be_established"}, unchanged.
+
+Corrections C14-01 to C14-15:
+  C14-01: correct output does not establish permission; Relay's authority decided from the record in three branches, never invented.
+  C14-02: one shared retirement safeguard (maw/core/safeguard.py) consulted by registry.retire, mandate.change_status(retired) and portfolio.complete_retirement; code-only release v1.0.7, rule in force from Week 49; emergency suspension untouched.
+  C14-03: a shared reviewer judged on combined load against capacity, planned, projected and measured (portfolio.reviewer_load).
+  C14-04: the platform team may impose a firm-wide safety restriction; resuming needs both the central lift and the team's passing re-test.
+  C14-05: the parallel run shows five things: duties covered, outputs meet the standard, users receive what they need, the replacement's workload fits approved capacity, nothing undocumented and external carried over.
+  C14-06: Teodor's overload resolved: the Procurement review transferred to the team's senior analyst (capacity 120, recorded by the team on Chapter 6's basis, verified first), with a handover; Teodor back within 255.
+  C14-07: Teodor's development plan review and Gleaner's and Plumbline's mandate and objectives reviews completed; recurring checks deferred accountably to Week 53.
+  C14-08: 14 of 14 outputs requiring review assessed against Relay's.
+  C14-09: extended support labeled noncompliant: running without a mandate (vendor support is not authority to operate).
+  C14-10: the two engineering limits recorded (below); no claim of universal enforcement.
+  C14-11: "without being able to establish whether it had permission to do so"; the template's origin recorded as unknown, not permitted.
+  C14-12: every permissible continuation of Relay requires a mandate (keep temporarily under Frances with a new mandate, tests and a fixed date; decline and complete the retirement; transfer to the requesting team under its own mandate, testing and verified capacity).
+  C14-13: where Frances's 40 minutes a week of Scribe review come from, and the 20-minute weekly comparisons and the 10-minute final step kept in the one-time retirement cost.
+  C14-14: "Nobody had intended to leave the work unaccounted for."; "Shared dependencies can expose several teams to the same failure."
+  C14-15 (v1.0): Frances's capacity is no longer derived as 2,400 available minutes less the 180 that Chapter 3's plan carries (2,220): Chapter 3's map covers selected activities, not her whole week, and unrecorded work is not available capacity (Chapter 9). Prose ("Running beside Relay") now reads: "Before approving, he had confirmed with Frances that her week had room for the 40 minutes of recurring review, plus 20 minutes in each week of the run for comparing the two agents and 10 for the final retirement step. The 20 minutes a week and the 10 belonged to the procedure's one-time cost, not to Scribe's workload." Notes ("Frances's minutes.") state the bounded fictional assumption (Edmund verified room for 40 a week, plus 20 in each of Weeks 51 and 52, plus 10 in Week 52), that the record holds no full plan of her week so no capacity figure is derived for her, the measured figures unchanged (60 and 70; Week 49's 115 of retirement steps; projected 175, the 115 noted as one-time steps done before the run), and the 20s and the 10 counted once in the one-time 445 minutes ($741.67). 2,220 and the 2,400 less 180 derivation for Frances removed everywhere; Teodor's (2,400 less 2,145, 255) and the analyst's (2,400 less 2,280, 120) figures unchanged. Full before and after: artifacts/MAW_Ch14_v1.0_Change_Register.md.
+
+Laboratory (C14-15 check): no lab code, test fixture or output computed or printed 2,220 as Frances's capacity. The parallel run's fourth test (portfolio.parallel_results) already compares measured minutes with the recorded approval (Edmund, Week 50, Friday 11:00, 40 a week): scribe Week 51 and Week 52, frances 40 of 40, pass. reviewer_load and capacity_of give Frances no capacity (not in the plan: capacity not established); kellbrook_ch14 and the canonical exercise output never mention 2,220. No laboratory code changed; five of five parallel-run tests still pass in Weeks 51 and 52; the lab's conclusions are unchanged. Canonical Chapter 14 log 774f3d57bc521783eb35b75920efe3bfb80fc9775c9af5ee87441318758ed8b9 (6,879 events), unchanged from v0.1 and v0.2. Every Part I and Chapter 4 to 13 canonical event log unchanged (no earlier code touched).
+
+Tests: 877 of 877 pass, 0 failures, 0 errors, 0 skipped, through tmp/maw_loader.py run_all(). Split: 743 earlier (342 Parts I and II, 79 Chapter 9, 84 Chapter 10, 16 Chapter 11, 136 Chapter 12 with the Part III v1.0.1 correction, 86 Chapter 13), unchanged; Chapter 14 134 (test_portfolio 17, test_release_v1_0_7 22, test_ch14_figures 8, test_integration_ch14 18, test_ch14_corrections 19, test_ch14_prose_figures 40, test_listings_ch14 8, test_docx_listings_ch14 2). v0.2: 876. Changed at v1.0: test_c14_13_frances_capacity_from_the_record replaced by test_c14_13_frances_minutes_a_stated_assumption (no derived capacity; approval, measured, planned and projected figures; the verified assumption; the fourth parallel-run test against the approval; one-time 445 kept apart; new wording pinned); new test_c14_15_no_derived_capacity_for_frances (2,220, "2220" and the old derivation banned in ch14.md, the Word text and the Chapter 14 lab sources and canonical output; Teodor's and the analyst's lines kept); test_word_range 4,433; test_word_edition header v1.0; tests/test_docx_listings_ch14.py pins the new wording and bans 2,220.
+
+Manuscript: manuscript/ch14.md sha256 baeac3aab5e11246d5c4ce676bd94f88ad9b47b9ea9d6e8c77accd3253db2e3a
+            manuscript/ch14.docx sha256 1cb0534d157b843d4b9b76c49bffeb089b9f387e0133504cc0b8db34b4c95ece
+Word edition: no JavaScript runtime in this session, so ch14.docx was rebuilt from v0.2 by regenerating exactly the two changed paragraphs (document paragraphs 126 and 294, single plain runs, the Notes paragraph keeping its bold lead run) and the header text: "Managing the Agentic Workforce  |  Chapter 14 v1.0, locked, not for circulation". Every other zip member byte-identical to v0.2; styles.xml, settings.xml, footer1.xml, numbering.xml byte-identical to ch13.docx (tested). md and docx identical in content: 210 Markdown lines (every paragraph, bullet, caption, code line and table cell) found in the Word text, 0 mismatches; 304 Word paragraphs, 2 changed.
+Prose words (tests/test_ch14_prose_figures.py prose_words): 4,433 (v0.2 4,438; v0.1 4,287; range 4,200 to 4,500). Digest scene (sha256 e4274c1b46aa...), both central messages and every other passage unchanged; diff against v0.2: lines 133 and 314 only.
+
+Fingerprints (28): Chapters 1 to 13, 26 of 26 match their current LOCKS.md rows (Chapters 1 to 8 v1.0.2, Chapters 9 to 12 Part III v1.0.1, Chapter 13 Part IV):
+  manuscript/ch01.md  852511b56898b3eecc9818a417a36534b50139c0bbff23af8a4310da68fd67fa  match
+  manuscript/ch01.docx  73bf212152060c027f30d9fcd2ed18ad14936ab7e41e5a59ea933dd4bef9823f  match
+  manuscript/ch02.md  4b08545c3ee9cbdfdc57a91df19a6f37b2c1ad27f349cb9d7c35c8f600074fc5  match
+  manuscript/ch02.docx  cd82a7018163d467b380ef0dd24eaab9cfb4c8234a9de6dd7c5250a6a72c064d  match
+  manuscript/ch03.md  9d1612de2cf37f81e31f2105b374a5f514d093a1e69e1b9c5b51a3978100c5ae  match
+  manuscript/ch03.docx  2d7bc1550a49dbf118d7cad07159a1bbfb240d2c476756dd605d153567811c74  match
+  manuscript/ch04.md  2c4eddb3a8ba71d7b302b3d452f2c9ec415cf9f33aa9480e6b7af7ed8ca0cb5e  match
+  manuscript/ch04.docx  35e03411e3cd02c5f91ad020bd034af48bab9c2c8c4d243b704abae50a3e1805  match
+  manuscript/ch05.md  c1d0acd87cf2d632e4757119a9f58930e37912cd2082b87ac072566a4d73541a  match
+  manuscript/ch05.docx  ae5408eeac23a1ea6bb4f55e9bfcca9e4bcdf0208fe4cb95368964cb5034b1b2  match
+  manuscript/ch06.md  bb1a61b07b37e22653c06d03c99814102046c021f30bdb406e9dbc968a91370b  match
+  manuscript/ch06.docx  69ffaa1d818f6afc4d06b93a43b47d2c369a3d138d4cd7052cbead5119e452df  match
+  manuscript/ch07.md  a81afad507b6cd8bca208db50d39e8eb0ab3b0248799647df0f97c688b676dfc  match
+  manuscript/ch07.docx  d402cb0b14899df2d3633df53c2eebb0150485388f0662b76cce84141736392d  match
+  manuscript/ch08.md  7c273a44753f3a9ff3b785da857110aeef75dc2ce079911eaa9a56c790865b76  match
+  manuscript/ch08.docx  7fe2201cf9025d46fe0105d45d2f311beb4cfbb102a2082516d0d2cb743be5a0  match
+  manuscript/ch09.md  d197bc6eb5e51cf134cd884f9d2b2ab196ea045acfb44c9b65f3ea660cd8948f  match
+  manuscript/ch09.docx  e62fd0a200e2816789a9421591e61ddd759f73bb5d9c6d10640509ec3485c917  match
+  manuscript/ch10.md  939ed52532fc89cbdce32d9b28c362ee28ebd8271d1ebe3343cb3ec5f3526de9  match
+  manuscript/ch10.docx  8ceeb3e0f26596ae3133ded7efddc78286d4b963a504cf6261fa5fc3c0a930c6  match
+  manuscript/ch11.md  7136ec5dd0d65bd5eb72bf23e84c5b5adca662d672acb82aba1985243cd1b926  match
+  manuscript/ch11.docx  1dc0786ba4db1495f55d42a8e189d41178c0cc7a087ee2f130609677278b3d5c  match
+  manuscript/ch12.md  c6a1386c6905318366f07d74c9088cd17f8be31bab7e64f1f3a461f4241412fb  match
+  manuscript/ch12.docx  f93bed3d20dbea1cd225e3d0a534a80bec213de7c31324e515d432ca009b027b  match
+  manuscript/ch13.md  8dfe6d07c749a36cf85328079e97607e98548babf32bdcd8b2ff3da8d1bbacf5  match
+  manuscript/ch13.docx  50247803576786d9c45a5f1a4defae8222247ad02448504fe69a756751f0c6d7  match
+  manuscript/ch14.md  baeac3aab5e11246d5c4ce676bd94f88ad9b47b9ea9d6e8c77accd3253db2e3a  new, v1.0
+  manuscript/ch14.docx  1cb0534d157b843d4b9b76c49bffeb089b9f387e0133504cc0b8db34b4c95ece  new, v1.0
+
+Known limits (C14-10; recorded, not fixed; pinned by tests/test_ch14_corrections.py C1410KnownLimitations):
+  1. Chapter 8's locked incident code cannot classify or close an incident for an agent with no mandate (incidents.missing and incidents.required_status read mandate.stopping_rule); in the alternative that treats Relay's reminders as not authorized, INC002 stays open and unclassified. The canonical run opens no incident.
+  2. The restoration safeguard does not cover Chapter 1's resume path for workflows and assistants (registry.resume does not consult safeguard.outstanding); portfolio.central_restriction accepts agent entries only.
+
+Files changed at v1.0 (all Chapter 14): manuscript/ch14.md, manuscript/ch14.docx, tests/test_ch14_prose_figures.py, tests/test_docx_listings_ch14.py; records LOCKS.md (Part IV row and line), README.md (status line), results/CH14_LOCK_RECORD.txt (added). Every other repository file sha256-identical to v0.2.
+Locked copies: artifacts/Managing_the_Agentic_Workforce_Ch14_Scaling_Without_Losing_Control_v1.0.docx and artifacts/REVIEW_COPY_MAW_Ch14_v1.0.docx, byte-identical to manuscript/ch14.docx.
+Backups: tmp/ch14v10_backup/ (v0.2 ch14.md, ch14.docx and the two test files).
+Next: Chapter 15 (MAW-D115).

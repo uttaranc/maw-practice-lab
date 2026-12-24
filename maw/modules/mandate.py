@@ -3,6 +3,9 @@
 v1.0.6: once Kellbrook has recorded the authority rule (require_authority_review), no
 agent's mandate widens except through an approved authority review bound to the exact
 change. Before the rule is on the record, issuance is unchanged, as Chapters 4 to 11 tell it.
+
+v1.0.7: once the retirement rule is on the record, a change of status to retired consults the
+shared retirement safeguard (safeguard.retirement_holds). Suspension is untouched.
 """
 import hashlib
 import json
@@ -213,6 +216,9 @@ def change_status(wf, agent_id, status, decided_by, rationale, evidence=()):
     if status == "active" and agent.status in ("restricted", "suspended"):
         # Chapter 8 v0.2: the shared restoration safeguard, on every path back to active.
         safeguard.check_reactivation(wf, agent_id)
+    if status == "retired":
+        # v1.0.7: the shared retirement safeguard, once the retirement rule is on the record.
+        safeguard.check_retirement(wf, agent_id)
     decision = record_decision(wf, "agent_status", agent_id, status, rationale, decided_by, evidence)
     wf.record("agent_status_changed", decided_by, agent_id, status=status,
               decision_id=decision.decision_id)

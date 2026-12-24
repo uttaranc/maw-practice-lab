@@ -7,6 +7,11 @@ obligations that belong to no single agent (mandate reviews, preventive actions,
 not yet measured, deferred decisions). Nothing here changes an agent's status, widens a
 mandate or grants an approval. Every allocation, mandate review and review decision is an
 ordinary recorded decision, so the whole of it can be replayed from the event record.
+
+v1.0.8 (Chapter 15, code only): once a role change is recorded for a person, it supersedes
+their Chapter 3 plan line from its week. From then on the plan line read for them is the
+capacity their new team recorded for the new role, or none (not established); never the old
+line. Before a role change is on the record, every figure here is as Chapters 9 to 14 print it.
 """
 import re
 
@@ -141,9 +146,14 @@ def owner_and_due(decision):
 
 def projected(wf, person, week):
     """The base projection, changed only by recorded allocate and protected-time decisions.
-    One person's spare minutes are never credited to another here."""
-    total, moved = PROJECTION_BASE.get(person), False
+    One person's spare minutes are never credited to another here. v1.0.8: once a recorded
+    role change is in effect for the person, the Week 26 base and every allocation recorded
+    before the role change belong to the old role and no longer apply."""
+    changed = role_change(wf, person, week)
+    total, moved = (None if changed else PROJECTION_BASE.get(person)), False
     for d in sorted(wf.decisions.values(), key=lambda d: d.decision_id):
+        if changed is not None and d.decided_at < changed.decided_at:
+            continue
         if d.kind == "capacity_allocation":
             if not in_effect(d, week):
                 continue
@@ -200,11 +210,14 @@ def over_plan(wf, week):
     """Who in the team is over plan on the latest full measured week before the week given
     (recurring minutes); on the projection if no week is measured yet."""
     weeks = [w for w in range(FIRST_FULL_WEEK, week) if measured(wf, "hana", w) is not None]
+    members = team_members(wf, week)        # v1.0.8: TEAM, less anyone who has changed role
     if weeks:
-        load = {p: measured(wf, p, weeks[-1])["recurring"] for p in TEAM}
+        load = {p: measured(wf, p, weeks[-1])["recurring"] for p in members}
+        plan = {p: plan_line(wf, p, weeks[-1])[0] for p in members}
     else:
-        load = {p: projected(wf, p, week) or 0 for p in TEAM}
-    return [p for p in TEAM if load[p] > PLANNED[p]]
+        load = {p: projected(wf, p, week) or 0 for p in members}
+        plan = {p: plan_line(wf, p, week)[0] for p in members}
+    return [p for p in members if plan[p] is not None and load[p] > plan[p]]
 
 
 # LISTING 9.1 START
@@ -236,11 +249,13 @@ def workforce_view(wf, week):
     rows = {}
     for p in sorted(people):
         m = measured(wf, p, week)
-        rows[p] = {"planned": PLANNED.get(p), "projected": projected(wf, p, week),
+        planned, planned_basis = plan_line(wf, p, week)     # v1.0.8
+        rows[p] = {"planned": planned, "projected": projected(wf, p, week),
                    "measured": m["total"] if m else None, "measured_detail": m,
-                   "planned_basis": "Chapter 3 plan" if p in PLANNED else "not in the plan",
+                   "planned_basis": planned_basis,
                    "measured_window": window_text(lo, hi) if m else _why_not(wf, week)}
-    team = load_by_person(rows)
+    members = team_members(wf, week)
+    team = load_by_person(rows, members)
     flags = []
     for basis, t in team.items():
         if t and t["team_fits_person_does_not"]:
@@ -248,7 +263,8 @@ def workforce_view(wf, week):
         elif t and not t["team_fits"]:
             flags.append(f"{basis}: team does not fit ({', '.join(t['over'])} over)")
     return {"week": week, "window": window_text(lo, hi), "rows": rows, "team": team,
-            "team_members": list(TEAM), "flags": flags, "last_measured": last_measured(wf, week)}
+            "team_members": list(members), "flags": flags,
+            "last_measured": last_measured(wf, week)}
 
 
 def _why_not(wf, week):
@@ -263,8 +279,8 @@ def last_measured(wf, week):
     for w in range(week - 1, FIRST_FULL_WEEK - 1, -1):
         if measured(wf, "hana", w) is not None:
             lo, hi = window(w)
-            rows = {p: {"measured": measured(wf, p, w)["total"], "planned": PLANNED.get(p)}
-                    for p in sorted(PLANNED)}
+            rows = {p: {"measured": measured(wf, p, w)["total"],
+                        "planned": plan_line(wf, p, w)[0]} for p in sorted(PLANNED)}
             return {"window": window_text(lo, hi), "weeks": 1, "source": f"Week {w}", "rows": rows}
     cards = [c for c in wf.scorecards.values() if "capacity" in c]
     if not cards:
@@ -890,3 +906,53 @@ def review_development_plan(wf, person, decided_by, outcome, rationale, evidence
     return record_decision(wf, "development_plan_review", person, outcome, rationale,
                            decided_by, list(evidence),
                            f"Owner {decided_by}; Next review Week {next_review_week}")
+
+
+# ----- v1.0.8 (Chapter 15): a recorded role change supersedes the Chapter 3 plan line --------
+
+ROLE_CHANGE = "role_change"
+# The capacity a team records for one of its people (portfolio.record_capacity, Chapter 14).
+RECORDED_CAPACITY = "reviewer_capacity"
+_MINUTES_FOR_AGENT_WORK = "Minutes a week for agent work: "
+
+
+def _from_week(decision):
+    found = [int(m.group(1)) for m in map(_FROM.match, decision.evidence) if m]
+    return found[0] if found else None
+
+
+def role_change(wf, person, week):
+    """The latest recorded role change in effect for the person in the week given, or None.
+    A role change is in force only once it is on the record, and only from its own week."""
+    found = [d for d in sorted(wf.decisions.values(), key=lambda d: d.decision_id)
+             if d.kind == ROLE_CHANGE and d.subject == person and in_effect(d, week)]
+    return found[-1] if found else None
+
+
+def team_members(wf, week):
+    """Chapter 9's team, less anyone whose recorded role change is in effect that week."""
+    return tuple(p for p in TEAM if role_change(wf, p, week) is None)
+
+
+def plan_line(wf, person, week):
+    """The minutes a week the person has for agent work in the week given, and the basis.
+    Before any role change: the Chapter 3 plan line (PLANNED), exactly as before. After one:
+    the capacity the new team recorded for the new role from the role change's week on, or
+    None while it is not established. The old plan line is never carried into a new role."""
+    changed = role_change(wf, person, week)
+    if changed is None:
+        return PLANNED.get(person), ("Chapter 3 plan" if person in PLANNED else
+                                     "not in the plan")
+    start = _from_week(changed)
+    rows = [d for d in sorted(wf.decisions.values(), key=lambda d: d.decision_id)
+            if d.kind == RECORDED_CAPACITY and d.subject == person and in_effect(d, week)
+            and (_from_week(d) or 0) >= start]
+    if not rows:
+        return None, (f"not established in the new role (role change {changed.decision_id}, "
+                      f"from Week {start}, supersedes the Chapter 3 plan line)")
+    d = rows[-1]
+    value = [x[len(_MINUTES_FOR_AGENT_WORK):] for x in d.evidence
+             if x.startswith(_MINUTES_FOR_AGENT_WORK)][0]
+    return int(value), (f"the new role: recorded by {d.decided_by} ({d.decision_id}) from "
+                        f"Week {_from_week(d)}, on the new team's plan (role change "
+                        f"{changed.decision_id})")

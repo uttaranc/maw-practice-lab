@@ -1,0 +1,203 @@
+Your decisions: retirement staged; reminders cannot_be_established (the canonical run: the author's rulings)
+
+1. The firm-wide inventory, Week 49
+   fn01       Invoice query agent                finance                owner finance_team      mandate 1    model PM-3.1  pack yes
+   g01        Relay (engagement workspace)       harrowmere_engagement  owner frances           mandate none model PM-2.4  pack none  MISSING: no mandate, no review date, no test pack
+   g02        Harrowmere planning agent          the client's own system
+   gleaner    Gleaner                            harrowmere_engagement  owner frances           mandate 2    model RM-1.4  pack yes
+   pc01       Supplier comparison agent          procurement            owner procurement_team  mandate 1    model PM-3.1  pack yes
+   plumbline  Plumbline                          harrowmere_engagement  owner frances           mandate 3    model PM-3.1  pack yes
+   pr01       Bid drafting agent                 proposals              owner proposals_team    mandate 1    model PM-3.1  pack yes
+   rt01       Store-visit notes agent            retail                 owner retail_team       mandate 1    model PM-3.1  pack none  MISSING: no test pack
+
+2. What the agents share across teams, Week 49
+   model version PM-3.1: fn01, pc01, plumbline, pr01, rt01 (5 teams)
+   credential PSC-1: g01, pc01, plumbline, pr01 (3 teams)
+   reviewer teodor: gleaner, pc01, plumbline (2 teams)
+
+3. One reviewer in two teams (C14-03)
+   teodor: nominal 2700 min a week, available 2400, carried by Chapter 3's plan 2145; capacity for agent work 255
+     Week 49: harrowmere_engagement planned 255, projected 238, measured 238; procurement planned 30, projected 30, measured 30 | combined planned 285, projected 268, measured 268 of 255 | OVER: planned, projected, measured exceed capacity; each team fits alone
+     Week 50: harrowmere_engagement planned 255, projected 238, measured 238; procurement planned 0, projected 0, measured 15 | combined planned 255, projected 238, measured 253 of 255 | within
+     Week 51: harrowmere_engagement planned 255, projected 238, measured 238 | combined planned 255, projected 238, measured 238 of 255 | within
+     Week 52: harrowmere_engagement planned 255, projected 238, measured 238 | combined planned 255, projected 238, measured 238 of 255 | within
+   procurement_senior_analyst: nominal 2700 min a week, available 2400, carried by the team's plan 2280; capacity for agent work 120
+     Week 49: named as reviewer by no team | combined planned 0, projected 0, measured 0 of 120 | within
+     Week 50: procurement planned 30, projected 30, measured 45 | combined planned 30, projected 30, measured 45 of 120 | within
+     Week 51: procurement planned 30, projected 45, measured 30 | combined planned 30, projected 45, measured 30 of 120 | within
+     Week 52: procurement planned 30, projected 30, measured 30 | combined planned 30, projected 30, measured 30 of 120 | within
+   hana: nominal 2700 min a week, available 2280, carried by Chapter 3's plan 1800; capacity for agent work 480
+     Week 49: harrowmere_engagement planned 480, projected 474, measured 471 | combined planned 480, projected 474, measured 471 of 480 | within
+     Week 50: harrowmere_engagement planned 480, projected 471, measured 471 | combined planned 480, projected 471, measured 471 of 480 | within
+     Week 51: harrowmere_engagement planned 480, projected 471, measured 471 | combined planned 480, projected 471, measured 471 of 480 | within
+     Week 52: harrowmere_engagement planned 480, projected 471, measured 471 | combined planned 480, projected 471, measured 471 of 480 | within
+
+3a. Teodor's combined load, resolved inside the Procurement team (C14-06)
+   Decision D203 (Week 49, Wednesday 10:45, procurement_team): Procurement advisory team: review of pc01 moves from teodor to procurement_senior_analyst, 30 min a week, from Week 50
+     Team: procurement
+     Agent: pc01
+     From: teodor
+     To: procurement_senior_analyst
+     Minutes a week: 30
+     Effective: Week 50
+     Qualification: Reviews supplier and carrier terms by hand for the team's client sourcing work today; named by the team lead as qualified to give first reviews of the agent's comparisons (stated assumption)
+     Capacity of procurement_senior_analyst: 120 (recorded by procurement_team (D202): available 2400 less 2280 the team's plan carries (Chapter 6's basis))
+     Verified, procurement_senior_analyst, Week 50: planned 0 to 30, projected 0 to 30, measured (Week 48) 0 to 30; each within 120
+     teodor before, Week 50: planned 285, projected 268, against 255
+     teodor after, Week 50: planned 255, projected 238, against 255
+   Handover D207 (Week 50, Monday 08:05): the agent's mandate, version 1, and its test pack; the open supplier comparisons and Teodor's review notes on them; the first-review checklist Teodor used in Week 49
+   pc01's named reviewer now: procurement_senior_analyst
+
+4. Relay's client reminders: what the record holds (C14-01)
+   Chapter 1 record (Part I), event 38 (Week 1, Wednesday 16:00, agent_registered): purpose 'Meeting notes, actions and internal follow-ups', acts_externally False, mandate_version 0, owner 'frances', reviewer 'hana', built_by '', status 'active'
+   Brought into this record as a finding, event 5834 (Week 49, Monday 14:00): purpose 'Meeting notes, actions and internal follow-ups', acts_externally False, mandate_version 0, owner 'frances', reviewer 'hana', built_by '', oversight 'review', initiation 'event'
+   Mandates for Relay in the record: none
+   Authorizations in the record: none
+   Prohibitions in the record: none
+   What the record holds: authorization_missing (the record holds no authorization and no prohibition: authorization evidence is simply missing)
+   Treatments it allows: not_authorized, cannot_be_established
+   Treatment in this run: cannot_be_established (the author's ruling)
+   External sending stopped: Week 49, Tuesday 12:10
+   Evidence preserved: D190
+   Recorded separately (D193, an ordinary decision): Governance deficiency: Relay ran through the year of this record, Week 1 to Week 49, with no mandate, and its external sending had no authorization evidence
+
+5. Week 50: a shared change and a central stop (C14-04)
+   Central restriction CR001; notices to 5 teams
+   plumbline  harrowmere_engagement  client data yes restricted yes test pack yes now active
+   pr01       proposals              client data yes restricted yes test pack yes now active
+   pc01       procurement            client data yes restricted yes test pack yes now active
+   rt01       retail                 client data yes restricted yes test pack no  now restricted (held by central restriction CR001 lifted; the team's re-test has not been run)
+   fn01       finance                client data no  restricted no  test pack yes now active
+   Refused at Week 50, Tuesday 15:00: plumbline: Still held back by central restriction CR001
+   Refused at Week 50, Wednesday 15:30: rt01: Still held back by central restriction CR001 lifted; the team's re-test has not been run
+
+6. Retirement readiness: the five parallel-run tests (staged)
+   1. every required duty is covered: pass
+        every duty covered
+   2. outputs meet the agreed standard: pass
+        14 of 14 outputs met the agreed standard, weeks checked [51, 52]
+        Outputs requiring review: 14 (RT001-1 6, RT001-2 6, RT001-4 2); assessed: 14
+        Internal steps, not deliverables: 0
+   3. downstream users receive what they need: pass
+        2 re-pointed handoffs received in every week
+   4. the replacement's workload fits approved capacity: pass
+        scribe Week 51: frances 40 of 40
+        scribe Week 52: frances 40 of 40
+   5. no undocumented external action is carried over: pass
+        nothing external carried over
+
+7. What still holds Relay
+   nothing
+
+8. Every retirement option, side by side (reminders cannot_be_established)
+  Compliance:
+      switch_off        a suspension, not a retirement: refused as a retirement
+      copy              a suspension, not a retirement: the copy is refused without its own mandate
+      staged            compliant: retired through the procedure
+      extended_support  noncompliant: running without a mandate
+  Relay at the end of Week 52:
+      switch_off        suspended
+      copy              suspended
+      staged            retired
+      extended_support  active
+  Recorded as a retirement:
+      switch_off        no
+      copy              no
+      staged            yes
+      extended_support  no
+  Holds the safeguard names:
+      switch_off        17
+      copy              17
+      staged            0
+      extended_support  17
+  Duties without a disposition:
+      switch_off        4
+      copy              0
+      staged            0
+      extended_support  4
+  Handoffs not re-pointed:
+      switch_off        2
+      copy              2
+      staged            0
+      extended_support  2
+  Required notices not made:
+      switch_off        4
+      copy              4
+      staged            0
+      extended_support  4
+  Access items remaining:
+      switch_off        5
+      copy              5
+      staged            0
+      extended_support  5
+  Replacement fit:
+      switch_off        none
+      copy              relay_copy has no mandate of its own
+      staged            scribe fit
+      extended_support  none
+  Parallel-run tests passed:
+      switch_off        1
+      copy              0
+      staged            5
+      extended_support  1
+  External action carried over:
+      switch_off        no
+      copy              yes
+      staged            no
+      extended_support  no
+  People's minutes on the steps:
+      switch_off        130
+      copy              190
+      staged            445
+      extended_support  150
+  People's cost:
+      switch_off        $216.67
+      copy              $316.67
+      staged            $741.67
+      extended_support  $250.00
+  Fee:
+      switch_off        $0
+      copy              $0
+      staged            $0
+      extended_support  $3600.00
+  Total cost:
+      switch_off        $216.67
+      copy              $316.67
+      staged            $741.67
+      extended_support  $3850.00
+  Replacement minutes a week, W51/W52:
+      switch_off        none
+      copy              none
+      staged            scribe: frances 40/40
+      extended_support  none
+  Hana measured W49 to W52 (of 480):
+      switch_off        471/471/471/471
+      copy              471/471/471/471
+      staged            471/471/471/471
+      extended_support  471/471/471/471
+  Running without a mandate at the end:
+      switch_off        no
+      copy              no
+      staged            no
+      extended_support  yes
+  After the record:
+      switch_off        From Week 53 Hana's Tuesday note and Edmund's digest have no source; Relay stays suspended, not retired
+      copy              The copy cannot run without a mandate; Relay stays suspended; the reminder duty and Hana as reviewer were copied with it
+      staged            Nothing: Scribe carries every kept duty under its own mandate
+      extended_support  Labeled "noncompliant: running without a mandate". Relay keeps running with no mandate to the end of March (after this record ends), then a second retirement, with the risk of running an unsupported version after it
+
+9. Reviews and other dated obligations due by the end of Week 52 (C14-07)
+   D089 (frances, first due Week 43): deferred to Week 53 by D256 (Intervention condition tested on Week 51: not met), a recurring weekly check
+   D131 (frances, first due Week 47): deferred to Week 53 by D257 (Flagging arrangement, Week 51: none flagged; whether it works is not yet established), a recurring weekly check
+   DP-teodor-W50 (frances, due Week 50): completed Week 50, Monday 11:45 by frances (D218), Plan confirmed unchanged: the watch, the reviewed Friday brief and its protected time continue; next Week 56
+   MR-fn01-W52 (finance_team, due Week 52): completed Week 52, Tuesday 15:05 by finance_team (D265), confirm version 1; next Week 65
+   MR-gleaner-W52 (frances, due Week 52): completed Week 52, Tuesday 14:00 by frances (D258), confirm version 2; next Week 65
+   MR-pc01-W52 (procurement_team, due Week 52): completed Week 52, Tuesday 15:05 by procurement_team (D263), confirm version 1; next Week 65
+   MR-plumbline-W52 (frances, due Week 52): completed Week 52, Tuesday 14:30 by frances (D260), confirm version 3; next Week 65
+   MR-pr01-W52 (proposals_team, due Week 52): completed Week 52, Tuesday 15:05 by proposals_team (D262), confirm version 1; next Week 65
+   MR-rt01-W52 (retail_team, due Week 52): completed Week 52, Tuesday 15:05 by retail_team (D264), confirm version 1; next Week 65
+   MR-scribe-W52 (frances, due Week 52): completed Week 52, Friday 13:45 by frances (D270), confirm version 1; next Week 56
+   OS-gleaner-W52 (frances, due Week 52): completed Week 52, Tuesday 14:00 by frances (D259), Keep version 1 unchanged; next Week 65
+   OS-plumbline-W52 (frances, due Week 52): completed Week 52, Tuesday 14:30 by frances (D261), Keep version 1 unchanged; next Week 65
+
+Staged retirement is the approved canonical choice. Extended support is labeled "noncompliant: running without a mandate": vendor support is not operational authority (Chapter 4), so it is not a legitimate way to keep Relay operating, and its costs are shown only for comparison. Compare what each option costs and what it leaves. Fictional figures; loaded rate $100.00 an hour.

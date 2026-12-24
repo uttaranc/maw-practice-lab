@@ -6,6 +6,7 @@ and carries out its actions), what starts it and the oversight it works under (t
 fields, never part of the kind), its owner, day-to-day reviewer and status. It flags anything
 in use that nobody owns, and keeps every owner decision as a decision record.
 """
+from ..core import safeguard
 from ..core.decisions import record_decision
 from ..core.model import INITIATIONS, KINDS, OVERSIGHT
 from .mandate import change_status
@@ -97,9 +98,11 @@ def assign_owner(wf, agent_id, owner, reviewer, decided_by, rationale, oversight
 
 
 def retire(wf, agent_id, decided_by, rationale, evidence=()):
-    """Stop it for good. Retiring is a management decision like any other."""
+    """Stop it for good. Retiring is a management decision like any other. v1.0.7: once the
+    retirement rule is on the record, only a retirement with nothing left to hold it."""
     if wf.agents[agent_id].origin != "kellbrook":
         raise PermissionError("Only the client can retire the client's own systems")
+    safeguard.check_retirement(wf, agent_id)
     return change_status(wf, agent_id, "retired", decided_by, rationale, evidence)
 
 

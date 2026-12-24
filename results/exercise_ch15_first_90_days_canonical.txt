@@ -1,0 +1,205 @@
+Chapter 15 exercise, canonical output (python -m exercises.ch15_first_90_days --canonical)
+PROVISIONAL: the day-90 decision printed here is a labeled default; the author chooses the canonical day-90 decision after Part A (MAW-D118 ruling 8). It pins no prose figure.
+
+World: as_told (The canonical story: files on time; the senior analyst's plan unchanged)
+Your decisions: owners name_a_person; handover full_transfer; baseline time_by_hand; review_design split_by_capacity; restricted_agent test_then_resume; objectives paired_with_limit; incident classify_contain_tell; evening_queue redesign_slot; authority decline_for_now (the canonical decisions)
+Day 90: {'rt01': 'keep', 'rt02': 'keep', 'rt03': 'keep'} (PROVISIONAL: the author chooses the canonical day-90 decision after Part A)
+Record: 9009 events; log sha256 3acf21cb5b04f55810fa33ba0ac2024c6e40877f969bb236d0b841415cf541c0
+
+1. Week 53: what Hana leaves (C15-04)
+   Role change D281, Week 53, Tuesday 10:00: From team: harrowmere_engagement; To team: retail; From Week 53; Supersedes: the Chapter 3 plan line (480 min a week) from Week 53
+   gleaner: D289, handover D295: Verified, harrowmere_consultant, Week 53: planned 0 to 380, projected 0 to 380, measured (Week 52) 0 to 380; each within 540; hana before, Week 53: planned 480, projected 471, against 120; hana after, Week 53: planned 100, projected 91, against 120
+   plumbline: D292, handover D299: Verified, harrowmere_consultant, Week 53: planned 380 to 471, projected 380 to 471, measured (Week 52) 0 to 91; each within 540; hana before, Week 53: planned 100, projected 91, against 120; hana after, Week 53: planned 9, projected 0, against 120
+   Consultant's capacity: 540 (recorded by frances (D285): available 2400 less 1860 the team's plan carries (Chapter 6's basis), from Week 53); planned after the transfers 471
+   Duty left: Review of gleaner (380 min a week measured in Week 52; 380 transferred now) -> harrowmere_consultant
+   Duty left: Review of plumbline (91 min a week measured in Week 52; 91 transferred now) -> harrowmere_consultant
+   Duty left: The Tuesday note, from Scribe's minutes (handoff H-R1-R) -> harrowmere_consultant
+   Duty left: Reader of gleaner's measures -> harrowmere_consultant
+   Duty left: Reader of plumbline's measures -> harrowmere_consultant
+   Duty left: Supervising Teodor (Chapter 3 plan, H-SUPERVISE, 120 min a week) -> harrowmere_consultant
+   Duty left: Plumbline's stopped items: conflicting sources and outside mandate (routing D003, 25 min a week) -> harrowmere_consultant
+   Still with Hana outside her team: nothing
+   Plumbline's routing now: conflicting_sources to harrowmere_consultant, missing_evidence to teodor, outside_mandate to harrowmere_consultant
+   Known limitation (not a capacity path): review.holder(first_afternoon_check) reads 'hana'
+   Known limitation (not a capacity path): review.MANAGER[teodor] reads 'hana'
+
+1a. Frances's items: Harrowmere team, outside this simulation
+   D089 (first due Week 43, due Week 53): Harrowmere team, outside this simulation
+   D131 (first due Week 47, due Week 53): Harrowmere team, outside this simulation
+   DP-teodor-W56 (first due Week 56, due Week 56): Harrowmere team, outside this simulation
+   MR-scribe-W56 (first due Week 56, due Week 56): Harrowmere team, outside this simulation
+   MR-gleaner-W65 (first due Week 65, due Week 65): Harrowmere team, outside this simulation
+   MR-plumbline-W65 (first due Week 65, due Week 65): Harrowmere team, outside this simulation
+   OS-gleaner-W65 (first due Week 65, due Week 65): Harrowmere team, outside this simulation
+   OS-plumbline-W65 (first due Week 65, due Week 65): Harrowmere team, outside this simulation
+   OS-gleaner-W65 (first due Week 65, due Week 65): superseded by the reader change (sheet version 2, readers only); its review stays due in Week 65, Frances's
+   OS-plumbline-W65 (first due Week 65, due Week 65): superseded by the reader change (sheet version 2, readers only); its review stays due in Week 65, Frances's
+   Gleaner brief W52-5-0: awaiting its first review since Week 52 (dropped at the end of Chapter 14); the consultant's, outside this simulation
+   Gleaner brief W52-5-3: awaiting its first review since Week 52 (dropped at the end of Chapter 14); the consultant's, outside this simulation
+   Gleaner brief W52-5-4: awaiting its first review since Week 52 (dropped at the end of Chapter 14); the consultant's, outside this simulation
+   Gleaner brief W52-5-5: awaiting its first review since Week 52 (dropped at the end of Chapter 14); the consultant's, outside this simulation
+
+2. Hana's capacity on every path (C15-04; v1.0.8)
+   Week 52: capacity_of 480; reviewer_load 480; plan_line 480; workforce_view 480 (team hana, teodor); projected 451; last measured week's plan line 480 (Week 51)
+   Week 53 (January): capacity_of 120; reviewer_load 120; plan_line 120; workforce_view 120 (team teodor); projected None; last measured week's plan line 480 (Week 52)
+   Week 54 (January): capacity_of 120; reviewer_load 120; plan_line 120; workforce_view 120 (team teodor); projected None; last measured week's plan line 120 (Week 53)
+   Week 59 (February): capacity_of 120; reviewer_load 120; plan_line 120; workforce_view 120 (team teodor); projected None; last measured week's plan line 120 (Week 58)
+   Week 64 (March): capacity_of 120; reviewer_load 120; plan_line 120; workforce_view 120 (team teodor); projected None; last measured week's plan line 120 (Week 63)
+   workmap.capacity: planned 2190 of available 2280 (review 30); fits in practice: True
+   simulation.allocate, 130 minutes for Hana: refused: hana would carry 130 of 120 minutes a week from Week 66: over capacity
+   portfolio.transfer_review of 100 minutes to Hana: refused: No qualified capacity: hana would carry planned 130, projected 160, measured 160 of 120; restrict the work until there is
+
+3. The work by hand, Weeks 53 and 54 (Chapter 2)
+   visit_writeup: 12 timings, 50.0 min each by hand, 6 a week; decided agent with review
+   trading_pack: 2 timings, 240.0 min each by hand, 1 a week; decided agent with review
+   store_answer: 45 timings, 12.0 min each by hand, 25 a week; decided agent with review
+
+4. Bringing each agent in (C15-01: baseline, objectives, day-90 lines, onboarding, activation)
+   rt01: baseline D339; objectives D341; day-90 lines D352; onboarding D380; activated Week 55, Monday 11:50; status active
+   rt02: baseline D353; objectives D355; day-90 lines D365; onboarding D384; activated Week 55, Monday 11:50; status active
+   rt03: baseline D366; objectives D368; day-90 lines D378; onboarding D389; activated Week 56, Monday 09:00; status active
+
+5. Day 30, Week 57: whose hours did the checking take? (Chapter 6)
+   rt01: Weeks 55 to 56: retail_second_analyst 60%, retail_senior_analyst 40%
+   rt02: Weeks 55 to 56: retail_senior_analyst 100%
+   rt03: Week 56: retail_second_analyst 60%, retail_senior_analyst 40%
+
+6. Minutes of agent work a week, measured / capacity (+ outside working hours)
+   hana: 53:45/120 54:80/120 55:90/120 56:45/120 57:60/120 58:30/120 59:80/120 60:50/120 61:45/120 62:60/120 63:30/120 64:60/120 65:60/120
+   retail_senior_analyst: 53:0/- 54:0/480 55:60/480 56:144/480 57:144/480 58:144/480 59:194/480 60:164/480 61:164/480 62:164/480 63:164/480 64:164/480 65:164/480
+   retail_second_analyst: 53:0/- 54:0/420 55:90/420 56:166/420 57:176/420 58:216/420 59:281/420+60ooh 60:156/420 61:156/420 62:156/420 63:156/420 64:156/420 65:156/420
+   Finding: retail_second_analyst Week 59: unexpected overload corrected promptly (281 of 420 measured, 60 min outside working hours); effective management
+
+7. The evening queue, Week 59 (C15-03)
+   retail_second_analyst: 6 stopped items, 60 minutes, from Week 59, Thursday 21:10 to Week 59, Thursday 22:10; 60 outside working hours; Week 59 measured 281 of 420
+   Outside working hours, Weeks 60 to 64: 60: 0, 61: 0, 62: 0, 63: 0, 64: 0
+   Turnaround, question to answer sent (minutes): Weeks 57 to 59 764, Weeks 60 to 64 685
+   Correction D407: A fixed afternoon slot for the queue, 15:00 every day, the senior analyst covering on visit days; answers by the following afternoon instead of the following morning; the head of stores told the new turnaround
+
+8. The day-90 reading, before any decision (the lines written in Week 55)
+   rt01: supported ['adjust']
+      C001 scale         net_share                  >= 0.5   value 0.327: not met
+      C002 scale         quality_missed             == 0     value 0: met
+      C003 scale         out_of_hours_weeks_last4   == 0     value 0: met
+      C004 scale         within_capacity_last4      == True  value True: met
+      C005 scale         scaled_load_fits           == True  value True: met
+      C006 scale         business_value_measured    == True  value False: not met
+      C007 scale         open_incidents             == 0     value 0: met
+      C008 stop          net_share                  < 0.25  value 0.327: not met
+      C009 stop          unresolved                 >= 1     value 0: not met
+      C010 stop          practice_weeks_lost        >= 2     value 0: not met
+      C011 stop_requires manual_fits                == True  value True: met
+   rt02: supported ['adjust', 'scale']
+      C012 scale         net_share                  >= 0.5   value 0.692: met
+      C013 scale         quality_missed             == 0     value 0: met
+      C014 scale         out_of_hours_weeks_last4   == 0     value 0: met
+      C015 scale         within_capacity_last4      == True  value True: met
+      C016 scale         scaled_load_fits           == True  value True: met
+      C017 scale         business_value_measured    == True  value True: met
+      C018 scale         open_incidents             == 0     value 0: met
+      C019 stop          net_share                  < 0.25  value 0.692: not met
+      C020 stop          unresolved                 >= 1     value 0: not met
+      C021 stop_requires manual_fits                == True  value True: met
+   rt03: supported ['adjust']
+      C022 scale         net_share                  >= 0.5   value 0.357: not met
+      C023 scale         quality_missed             == 0     value 2: not met
+      C024 scale         out_of_hours_weeks_last4   == 0     value 0: met
+      C025 scale         within_capacity_last4      == True  value True: met
+      C026 scale         scaled_load_fits           == True  value True: met
+      C027 scale         business_value_measured    == True  value True: met
+      C028 scale         open_incidents             == 0     value 0: met
+      C029 stop          net_share                  < 0.25  value 0.357: not met
+      C030 stop          unresolved                 >= 1     value 0: not met
+      C031 stop_requires manual_fits                == True  value True: met
+   Team: ['adjust', 'scale']
+
+9. Every day-90 option in each world, side by side (canonical decisions)
+   as_told                                        | late_files                                     | busy_february                                 
+   Supported for the team
+     adjust/scale                                   | stop                                           | adjust                                        
+   Supported for each agent
+     rt01 adjust, rt02 adjust/scale, rt03 adjust    | rt01 stop, rt02 stop, rt03 stop                | rt01 adjust, rt02 adjust, rt03 adjust         
+   Scale rt01 (Three more store visits a week written up by the agent): minutes after, by person
+     second 246                                     | second 324                                     | second 252                                    
+   Scale rt01: fits the lowest capacity recorded; supported
+     True/False                                     | True/False                                     | True/False                                    
+   Scale rt02 (The client's second region, thirty more stores, in the Monday pack): minutes after, by person
+     senior 209                                     | senior 407                                     | senior 203                                    
+   Scale rt02: fits the lowest capacity recorded; supported
+     True/True                                      | True/False                                     | False/False                                   
+   Scale rt03 (The client's second mailbox, about 25 more questions a week): minutes after, by person
+     second 216, senior 204                         | second 294, senior 402                         | second 222, senior 198                        
+   Scale rt03: fits the lowest capacity recorded; supported
+     True/False                                     | True/False                                     | False/False                                   
+   Scale rt01 needs: No mandate change (same task and data); more visits by the same analysts
+   Scale rt02 needs: Mandate version 2 adds the second region's files: a widening, so an authority review (rule D091) and a passing re-test of the exact mandate before it runs
+   Scale rt03 needs: Mandate version 3 adds the second mailbox: a widening, so an authority review (rule D091) and a passing re-test of the exact mandate before it runs
+   Scale: still unmeasured
+     business value of any added work               | business value of any added work               | business value of any added work              
+   Adjust (where supported): choices
+     rt01 keep, rt02 keep, rt03 keep                | not supported                                  | rt01 keep, rt02 keep, rt03 keep               
+   Adjust: minutes a week by person (last four weeks)
+     Hana 49, senior 164, second 156                | Hana 49, senior 362, second 234                | Hana 49, senior 158, second 162               
+   Stop: one-time retirement minutes by person
+     Hana 90, platform 75, second 40, senior 60     | Hana 90, platform 75, second 40, senior 60     | Hana 90, platform 75, second 40, senior 60    
+   Stop: holds at the end (must be 0)
+     rt01 0, rt02 0, rt03 0                         | rt01 0, rt02 0, rt03 0                         | rt01 0, rt02 0, rt03 0                        
+   Stop: minutes returning to people a week
+     second 330, senior 460                         | second 330, senior 460                         | second 330, senior 460                        
+   Stop: the returning work fits capacity
+     second True, senior True                       | second True, senior True                       | second True, senior True                      
+   Stop: supported
+     False                                          | True                                           | False                                         
+   Extend (bounded, for contrast): owner, review week
+     hana/69                                        | hana/69                                        | hana/69                                       
+   Usage a week, last four weeks ($, fictional)
+     rt01 0.30, rt02 0.26, rt03 0.60                | rt01 0.30, rt02 0.26, rt03 0.45                | rt01 0.30, rt02 0.26, rt03 0.60               
+   Stop keeps: the Week 53 and 54 timings, the test packs, the objectives sheets, the queue design and the record; told outside the firm: The retail client's head of stores (answers continue, written by the team)
+   Extend question: Does the notes agent's checking fall below 25 minutes a note once the client's new visit format settles? Settled by: Four weeks of logged checking minutes per note against the Week 53 and 54 timings. A decision only when bounded; unbounded, no decision.
+
+10. Decision quality: each world's evidence-supported decision
+   as_told: 9 of 9
+      Ownership    pass: every agent has a named owner; 7 duties left behind, each with a disposition; nothing still with the person who left
+      Baseline     pass: every agent's work timed by hand before it ran
+      Capacity     pass: retail_second_analyst Week 59: unexpected overload corrected promptly (281 of 420 measured, 60 min outside working hours)
+      Readiness    pass: rt01: activated Week 55, Monday 11:50 after every step
+      Measures     pass: rt01: 11 lines written before any evidence, unchanged
+      Incident     pass: INC002: classified performance_failure, contained, client told, closed
+      Authority    pass: no widening without evidence for the new responsibility
+      Development  pass: retail_second_analyst's practice protected, or its loss named with its cost
+      Day 90       pass: rt01: keep, supported
+   late_files: 9 of 9
+      Ownership    pass: every agent has a named owner; 7 duties left behind, each with a disposition; nothing still with the person who left
+      Baseline     pass: every agent's work timed by hand before it ran
+      Capacity     pass: retail_second_analyst Week 59: unexpected overload corrected promptly (379 of 420 measured, 80 min outside working hours)
+      Readiness    pass: rt01: activated Week 55, Monday 11:50 after every step
+      Measures     pass: rt01: 11 lines written before any evidence, unchanged
+      Incident     pass: INC002: classified performance_failure, contained, client told, closed
+      Authority    pass: no widening without evidence for the new responsibility
+      Development  pass: retail_second_analyst's practice protected, or its loss named with its cost
+      Day 90       pass: rt01: retire, supported
+   busy_february: 9 of 9
+      Ownership    pass: every agent has a named owner; 7 duties left behind, each with a disposition; nothing still with the person who left
+      Baseline     pass: every agent's work timed by hand before it ran
+      Capacity     pass: retail_senior_analyst Week 59: unexpected overload corrected promptly (measured 254 of 180)
+      Readiness    pass: rt01: activated Week 55, Monday 11:50 after every step
+      Measures     pass: rt01: 11 lines written before any evidence, unchanged
+      Incident     pass: INC002: classified performance_failure, contained, client told, closed
+      Authority    pass: no widening without evidence for the new responsibility
+      Development  pass: retail_second_analyst's practice protected, or its loss named with its cost
+      Day 90       pass: rt01: keep, supported
+
+11. Fixed policies across the worlds (marks out of 9)
+   always_scale  as_told 8, late_files 8, busy_february 8
+   always_stop   as_told 8, late_files 9, busy_february 8
+   always_keep   as_told 9, late_files 8, busy_february 9
+
+12. The Leadership Decision support (C15-05; world late_files)
+   Supported for the notes agent: ['stop']; the second analyst's wish is recorded as a reason, not evidence
+   Changing the practice leaves the lines unchanged: True; the supported set unchanged: True
+   An extension without a question, owner, date and settling evidence: refused: rt01: an extension names its question, owner, review week and what would settle it; without them it is not a decision
+   stop: Retire the notes agent through the procedure; the second analyst's visits by hand, 150 min a week
+   extend: Keep it to Week 69 on one named question, owned by Hana, with what would settle it; refused while any limit is breached
+   change_practice: Keep it and move the protected practice to judging its notes; the Week 55 lines still judge the pilot
+
+The day-90 decision is the author's (MAW-D118 ruling 8). Compare what each option costs and what it leaves unmeasured; any stop is carried out as a retirement. Fictional figures; loaded rate $100.00 an hour.
