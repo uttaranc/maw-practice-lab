@@ -469,7 +469,7 @@ class Rulings(unittest.TestCase):
         self.assertEqual(CHAPTER.count(CENTRAL), 1)
         self.assertEqual(CHAPTER.count("Saving time is not the same as creating value"), 1)
         self.assertEqual(CHAPTER.count(QUESTION), 1)
-        self.assertIn("That is the question this chapter takes up: " + QUESTION, BODY)
+        self.assertIn("Behind that one number lay this chapter's question: " + QUESTION, BODY)   # copyedit v1.0.1, F-06
         turn = section("What the money shows")
         self.assertTrue(turn.rstrip().endswith(CENTRAL))
         self.assertLess(BODY.index(CENTRAL), BODY.index("### Cost per accepted outcome"))

@@ -93,7 +93,7 @@ class Chapter7Figures(unittest.TestCase):
         self.phrases("she issued version 2 of the mandate", "Nine of the ten cases", "at 15 minutes each",
                      "Six cited a summary", "Friday's fifth brief", "Hana spent 45 minutes",
                      "Across all 18 briefs drafted since the update, 12 had cited a summary for at least one "
-                     "key figure, 18 of 72 key figures in all", "he rechecked the nine briefs")
+                     "key figure, 18 of 72 key figures in all", "Teodor rechecked the nine briefs")
 
     def test_restoration(self):
         c, f = self.wf.changes["C002"], self.f

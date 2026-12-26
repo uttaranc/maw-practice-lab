@@ -1,0 +1,7 @@
+Book copyedit release v1.0.1 (MAW-D150), December 24, 2026. Full suite, sandbox loader run after the copyedits, test updates, LOCKS.md and README.md.
+Ran 1136 tests in 320.013s
+OK (failures 0, errors 0, skipped 0)
+
+Final run after the integrated edition was built (repository unchanged since the run above):
+Ran 1136 tests in 322.072s
+OK (failures 0, errors 0, skipped 0)

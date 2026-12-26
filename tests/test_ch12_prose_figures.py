@@ -451,7 +451,9 @@ class Rulings(unittest.TestCase):
         # B2 and S8 reviews with their two qualifications, m10) could not be absorbed within the
         # same paragraphs without dropping substance. The count is pinned, not waived: 109 over
         # the ceiling, awaiting the author's ruling. Any further drift fails.
-        self.assertEqual(prose_words(CHAPTER), 4609)
+        # Copyedit v1.0.1 (MAW-D150, F-06 and ND-5): word-neutral signpost; the Week 40 paragraph
+        # leads with its implication, 2 words fewer. Still pinned, still within the approved 4,609.
+        self.assertEqual(prose_words(CHAPTER), 4607)
         self.assertTrue(4200 <= prose_words(CHAPTER) <= 4500 + V101_PENDING_OVERAGE)
 
     def test_word_edition(self):

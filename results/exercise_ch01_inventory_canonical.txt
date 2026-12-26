@@ -13,27 +13,27 @@ Storyline: canonical  (the book follows the canonical storyline)
    No owner: 7  Could reach the client unseen: 2
 
 2. The register after your decisions (Week 2): name, kind, started by, oversight, status, owner, reviewer
-   Harrowmere planning agent            agent      schedule  approval  active    Maud Hartigan              none named
-   Harrowmere customer-service agent    agent      event     none      active    Harrowmere customer service lead none named
-   Harrowmere carrier-booking agent     agent      event     review    active    Harrowmere carrier lead    none named
-   Depot dwell-time extract             workflow   schedule  none      active    Harrowmere IT service desk none named
-   Relay (engagement workspace)         agent      event     review    active    Frances Arden              Hana Liu
-   Gleaner                              agent      person    approval  proposed  Frances Arden              Hana Liu
-   Plumbline                            agent      schedule  approval  proposed  Frances Arden              Hana Liu
-   Drafting assistant (Frances)         assistant  person    approval  active    Frances Arden              Frances Arden
-   Drafting assistant (Hana)            assistant  person    approval  active    Hana Liu                   Hana Liu
-   Drafting assistant (Teodor)          assistant  person    approval  active    Teodor Corwin              Teodor Corwin
-   Drafting assistant (Edmund)          assistant  person    approval  active    Edmund Pryor               Edmund Pryor
-   Interview transcription assistant    assistant  person    approval  active    Hana Liu                   Hana Liu
-   Spreadsheet assistant                assistant  person    approval  active    Teodor Corwin              Teodor Corwin
-   Slide formatting assistant           assistant  person    approval  active    Hana Liu                   Hana Liu
-   Translation assistant                assistant  person    approval  active    Teodor Corwin              Teodor Corwin
-   Nightly copy of shipment data        workflow   schedule  review    active    Frances Arden              Teodor Corwin
-   Friday status chase reminder         workflow   schedule  none      active    Hana Liu                   Hana Liu
-   Carrier rate-sheet watcher           workflow   schedule  review    active    Frances Arden              Teodor Corwin
-   Timesheet reminder                   workflow   schedule  none      active    Kellbrook platform team    Kellbrook platform team
-   Fuel-surcharge table refresh         workflow   schedule  review    active    Frances Arden              Teodor Corwin
-   Engagement folder backup             workflow   schedule  none      active    Kellbrook platform team    Kellbrook platform team
+   Harrowmere planning agent            agent      schedule  approval  active    Maud Hartigan                     none named
+   Harrowmere customer-service agent    agent      event     none      active    Harrowmere customer service lead  none named
+   Harrowmere carrier-booking agent     agent      event     review    active    Harrowmere carrier lead           none named
+   Depot dwell-time extract             workflow   schedule  none      active    Harrowmere IT service desk        none named
+   Relay (engagement workspace)         agent      event     review    active    Frances Arden                     Hana Liu
+   Gleaner                              agent      person    approval  proposed  Frances Arden                     Hana Liu
+   Plumbline                            agent      schedule  approval  proposed  Frances Arden                     Hana Liu
+   Drafting assistant (Frances)         assistant  person    approval  active    Frances Arden                     Frances Arden
+   Drafting assistant (Hana)            assistant  person    approval  active    Hana Liu                          Hana Liu
+   Drafting assistant (Teodor)          assistant  person    approval  active    Teodor Corwin                     Teodor Corwin
+   Drafting assistant (Edmund)          assistant  person    approval  active    Edmund Pryor                      Edmund Pryor
+   Interview transcription assistant    assistant  person    approval  active    Hana Liu                          Hana Liu
+   Spreadsheet assistant                assistant  person    approval  active    Teodor Corwin                     Teodor Corwin
+   Slide formatting assistant           assistant  person    approval  active    Hana Liu                          Hana Liu
+   Translation assistant                assistant  person    approval  active    Teodor Corwin                     Teodor Corwin
+   Nightly copy of shipment data        workflow   schedule  review    active    Frances Arden                     Teodor Corwin
+   Friday status chase reminder         workflow   schedule  none      active    Hana Liu                          Hana Liu
+   Carrier rate-sheet watcher           workflow   schedule  review    active    Frances Arden                     Teodor Corwin
+   Timesheet reminder                   workflow   schedule  none      active    Kellbrook platform team           Kellbrook platform team
+   Fuel-surcharge table refresh         workflow   schedule  review    active    Frances Arden                     Teodor Corwin
+   Engagement folder backup             workflow   schedule  none      active    Kellbrook platform team           Kellbrook platform team
    In use: 19  Retired: 4  Proposed: 2  In use with no owner: 0
 
 3. Weeks 3 to 9

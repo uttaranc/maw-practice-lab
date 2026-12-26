@@ -582,7 +582,7 @@ class ProseFigures(unittest.TestCase):
 class Rulings(unittest.TestCase):
     def test_central_question_and_messages(self):
         self.assertEqual(CHAPTER.count(QUESTION), 1)
-        self.assertIn("That is the question this chapter takes up: " + QUESTION, BODY)
+        self.assertIn("Julia's problem, put generally, runs through this chapter: " + QUESTION, BODY)   # copyedit v1.0.1, F-06
         self.assertEqual(CHAPTER.count(CENTRAL), 1)
         self.assertEqual(CHAPTER.count(RETIREMENT), 1)
         self.assertEqual(CHAPTER.count("A firm-wide view shows what the agents share"), 1)
@@ -759,7 +759,7 @@ class Rulings(unittest.TestCase):
         self.assertIn("exercises/ch14_portfolio.py", NOTES)
 
     def test_word_range(self):
-        self.assertEqual(prose_words(CHAPTER), 4433)
+        self.assertEqual(prose_words(CHAPTER), 4436)   # copyedit v1.0.1, ND-7: implication sentence leads (+3)
         self.assertTrue(4200 <= prose_words(CHAPTER) <= 4500)
 
     def test_word_edition(self):

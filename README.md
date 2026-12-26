@@ -1,8 +1,9 @@
 # Managing the Agentic Workforce: practice laboratory (Stage 1)
 
 Companion software for *Managing the Agentic Workforce* by Uttaran Chakrabarti (Writ & Ledger Books).
-Private repository. Educational and illustrative only; not production-ready or certified. Release timing
-is the author's decision. All people, organizations, agents and figures are fictional.
+This repository will be published with the book, with a release tag that matches the edition (this
+release candidate: `book-v1.0-rc1`). Educational and illustrative only; not production-ready or
+certified. All people, organizations, agents and figures are fictional.
 
 Requirements: Python 3.11 or later. No other packages, accounts or internet connection.
 
@@ -18,17 +19,28 @@ Requirements: Python 3.11 or later. No other packages, accounts or internet conn
     python -m exercises.ch08_incidents     # Chapter 8: when Plumbline gets it wrong
     python -m exercises.ch09_review        # Chapter 9: the hybrid team meeting
     python -m exercises.ch10_disagreement  # Chapter 10: when humans and agents disagree
+    python -m exercises.ch12_authority     # Chapter 12: when to widen, keep or narrow authority
     python -m exercises.ch13_economics     # Chapter 13: the economics of your agentic team
-    python -m exercises.ch14_portfolio     # Chapter 14: scaling without losing control (Part A)
-    python -m exercises.ch15_first_90_days # Chapter 15: your first 90 days (Part A)
+    python -m exercises.ch14_portfolio     # Chapter 14: scaling without losing control
+    python -m exercises.ch15_first_90_days # Chapter 15: your first 90 days
 
 Each exercise asks for the manager's decisions, or takes them as options (see the top of each file).
 
+Chapter 11 has no exercise by design.
+
 ## Run every test
 
-    python -m unittest discover -s tests -t .
+From this folder, in a clean environment (Python 3.11 or later, nothing else installed):
 
-Expected at the Parts I and II final release v1.0.2: 330 tests, all passing (308 chapter tests, 20
+    python3 -m unittest discover -s tests -t .
+
+Expected for this edition (book copyedit release v1.0.1, integrated edition v1.0 RC): 1,136 tests,
+all passing (0 failures, 0 errors, 0 skipped). The manuscript fingerprints the tests check are in
+`LOCKS.md`, section "Copyedit release v1.0.1".
+
+## Release history
+
+Parts I and II final release v1.0.2: 330 tests, all passing (308 chapter tests, 20
 cross-chapter integration tests in `tests/test_integration_parts1_2.py`, and 2 release tests for the
 Chapter 6 capacity ruling in `tests/test_release_v1_0_2.py`).
 Release v1.0.3 adds 1 test (`tests/test_release_v1_0_3.py`): 331 in all for Parts I and II.
@@ -66,12 +78,21 @@ as before: all 437 earlier canonical and variant records are byte-identical.
   Chapter 9 review; Chapter 10 conflicts; Chapter 12 authority; Chapter 13 economics; Chapter 14
   portfolio; Chapter 15 simulation (the 90-day pilot: sequence, day-90 reading, decision, score)
 - `maw/sim`: the Kellbrook story (`kellbrook_part1` Weeks 1 to 9, `kellbrook` Chapter 4, then `kellbrook_ch5`
-  to `kellbrook_ch8`)
+  to `kellbrook_ch15`)
 - `exercises`, `tests`
-- `manuscript`: the locked chapter text, used by the tests that check every printed listing against the code
+- `manuscript`: the locked text of the Introduction, Chapters 1 to 15 and the Closing, used by the tests that
+  check every printed listing and figure against the code
 - `results`: lock records and canonical exercise outputs
 
 ## Status
+
+Book copyedit release v1.0.1 (December 24, 2026): controlled production copyedits to the text of
+Chapters 1 to 15 (US English, one pronoun, one repeated sentence, two set phrases, reference page
+ranges, the opening signposts of Chapters 11 to 15, and seven localized edits to number-dense
+passages). No laboratory code, canonical output or event log changed. 1,136 tests, all passing.
+The locked originals are kept in `results/locked_v1.0_originals/`. See `LOCKS.md`.
+
+Earlier status, kept as history:
 
 Parts I and II (Chapters 1 to 8) frozen at v1.0.2, the integrated final release (v1.0 and v1.0.1 kept as
 historical baselines). See `LOCKS.md` for fingerprints.

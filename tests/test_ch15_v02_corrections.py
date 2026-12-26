@@ -181,7 +181,8 @@ class C1507Acceptance(unittest.TestCase):
         self.assertEqual(len(simulation.CRITERIA), 9)
         s = ch15.score(ch15.cached_run(day90=ch15.CANONICAL_DAY90))
         self.assertEqual((s["of"], len(s["criteria"])), (9, 9))
-        src = open(os.path.join(ROOT, "maw", "modules", "simulation.py"), encoding="utf-8").read()
+        with open(os.path.join(ROOT, "maw", "modules", "simulation.py"), encoding="utf-8") as fh:
+            src = fh.read()
         section = src.split("# SCORING START")[1].split("# SCORING END")[0]
         self.assertIn("def acceptance(", section)
 
@@ -254,7 +255,8 @@ class C1508NothingLeftWithHana(unittest.TestCase):
         self.assertEqual(review.escalation_contact(b, "teodor", 53), "hana")
 
     def test_the_readme_has_no_limitation_for_these_two(self):
-        readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
         known = readme.split("## Known limitations")[1]
         self.assertNotIn("still names Hana", known)
         self.assertNotIn('holder("first_afternoon_check")` still', known)

@@ -185,5 +185,5 @@ def owner_report(wf):
         reviewer = wf.people[a.reviewer].name if a.reviewer else "none named"
         started = a.initiation or "?"
         watched = a.oversight or "?"
-        lines.append(f"{a.name:<36} {a.kind:<10} {started:<9} {watched:<9} {a.status:<9} {owner:<26} {reviewer}")
+        lines.append(f"{a.name:<36} {a.kind:<10} {started:<9} {watched:<9} {a.status:<9} {owner:<33} {reviewer}")
     return lines

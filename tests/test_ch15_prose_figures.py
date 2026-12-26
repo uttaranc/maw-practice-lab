@@ -409,9 +409,9 @@ class ProseFigures(unittest.TestCase):
         out = kind(wf, "disagreement_outcome")[0]
         self.assertIn("Reopen if: A week of till data at the lunchtime peak", out.evidence)
         self.assertEqual(out.rationale, "The decision is the client's")
-        self.printed("with six lines out of stock", "two tills closed at the lunchtime peak",
+        self.printed("with six lines out of stock", "two registers closed at the lunchtime peak",   # v1.0.1, F-03
                      "four of the six lines had been out of stock, which settled neither view",
-                     "a week of till data at the lunchtime peak")
+                     "a week of register data at the lunchtime peak")
 
     def test_development(self):
         wf = self.wf
@@ -666,7 +666,7 @@ class Rulings(unittest.TestCase):
 
     def test_central_question_once(self):
         self.assertEqual(CHAPTER.count(QUESTION), 1)
-        self.assertIn("That is the question this chapter takes up: " + QUESTION, section("What she inherits"))
+        self.assertIn("Every new manager in Hana's place faces this: " + QUESTION, section("What she inherits"))   # v1.0.1, F-06
 
     def test_keep_is_a_decision_not_a_default(self):
         d = section("Day 90")

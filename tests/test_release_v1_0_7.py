@@ -350,7 +350,8 @@ class Fingerprints(unittest.TestCase):
         rows = {}
         for section, chapters in (("## v1.0.2 (current)", range(1, 9)),
                                   ("## Part III v1.0.1", range(9, 13)),
-                                  ("## Part IV", (13,))):
+                                  ("## Part IV", (13,)),
+                                  ("## Copyedit release v1.0.1 (Dec 2026, MAW-D150)", range(1, 14))):  # supersedes
             block = text[text.index(section):]
             for ch in chapters:
                 row = [x for x in block.splitlines() if x.startswith(f"| {ch} |")][0]

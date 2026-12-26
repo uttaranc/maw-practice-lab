@@ -54,7 +54,8 @@ class NoAdoptionBias(unittest.TestCase):
         self.assertEqual(failed(wf), ["Day 90"])
 
     def test_the_scoring_source_reads_no_adoption(self):
-        src = open(os.path.join(ROOT, "maw", "modules", "simulation.py"), encoding="utf-8").read()
+        with open(os.path.join(ROOT, "maw", "modules", "simulation.py"), encoding="utf-8") as fh:
+            src = fh.read()
         section = src.split("# SCORING START")[1].split("# SCORING END")[0]
         code = "\n".join(x for x in section.splitlines() if not x.strip().startswith("#"))
         for banned in ("IN_USE", "in_use", "registry.", "net_value", "gross", "outputs(",
@@ -163,7 +164,8 @@ class ReadOnly(unittest.TestCase):
             self.assertEqual((simulation.log_hash(wf), len(wf.log)), (before, n))
 
     def test_the_scoring_section_records_no_decision(self):
-        src = open(os.path.join(ROOT, "maw", "modules", "simulation.py"), encoding="utf-8").read()
+        with open(os.path.join(ROOT, "maw", "modules", "simulation.py"), encoding="utf-8") as fh:
+            src = fh.read()
         section = src.split("# SCORING START")[1].split("# SCORING END")[0]
         self.assertFalse(re.search(r"record_decision|\.record\(", section))
 

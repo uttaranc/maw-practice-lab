@@ -72,7 +72,8 @@ def locked():
     row = re.compile(r"^\| (\d+) \| ([0-9a-f]{64}) \| ([0-9a-f]{64}) \|$", re.M)
     out = {}
     for head, chapters in (("## v1.0.2 (current)", range(1, 9)),
-                           ("## Part III v1.0.1", range(9, 13)), ("## Part IV", (13, 14))):
+                           ("## Part III v1.0.1", range(9, 13)), ("## Part IV", (13, 14)),
+                           ("## Copyedit release v1.0.1 (Dec 2026, MAW-D150)", range(1, 15))):  # supersedes
         part = text.split(head)[1].split("\n## ")[0]
         for m in row.finditer(part):
             if int(m.group(1)) in chapters:
